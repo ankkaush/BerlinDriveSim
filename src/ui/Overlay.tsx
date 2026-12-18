@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useViewStore } from '../app/viewStore';
+import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
 
 export function Overlay() {
@@ -28,10 +29,13 @@ export function Overlay() {
           <LanguageSwitch />
         </div>
       </header>
+      <Instruments />
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-4 text-xs text-white/85">
-        <p className="rounded-md bg-slate-950/70 px-3 py-1.5">
-          {t('help.look')} · {t('help.camera')}
-        </p>
+        <ul className="rounded-md bg-slate-950/70 px-3 py-1.5">
+          {(['drive', 'gears', 'view', 'reset'] as const).map((key) => (
+            <li key={key}>{t(`help.${key}`)}</li>
+          ))}
+        </ul>
         <p className="max-w-md rounded-md bg-slate-950/70 px-3 py-1.5">{t('disclaimer')}</p>
       </footer>
     </>

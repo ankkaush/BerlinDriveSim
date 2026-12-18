@@ -1,0 +1,80 @@
+/** Owns the live simulation. No React and no Three.js, so it can be tested headless. */
+import { advanceFixedStep, SIM_STEP_SECONDS } from '../sim/loop/fixedStep';
+import type { VehicleParams } from '../sim/vehicle/params';
+import type { VehiclePose } from '../sim/vehicle/pose';
+import {
+  createVehicle,
+  shiftGear,
+  type ControlInput,
+  type Gear,
+  type ShiftRefusal,
+  type VehicleState,
+} from '../sim/vehicle/vehicle';
+import type { Obb } from '../sim/world/collision';
+import { driveStep } from '../sim/world/drive';
+
+/** Below this an obstacle contact is a touch, not worth announcing again. */
+const IMPACT_REPORT_SPEED = 0.15;
+
+export class DriveSession {
+  private previous: VehicleState;
+  private current: VehicleState;
+  private accumulator = 0;
+  /** Interpolated state for drawing. */
+  view: VehicleState;
+
+  private readonly params: VehicleParams;
+  private readonly obstacles: readonly Obb[];
+  private readonly start: VehiclePose;
+
+  constructor(params: VehicleParams, obstacles: readonly Obb[], start: VehiclePose) {
+    this.params = params;
+    this.obstacles = obstacles;
+    this.start = start;
+    this.previous = this.current = this.view = createVehicle(start);
+  }
+
+  get state(): VehicleState {
+    return this.current;
+  }
+
+  /** Advances by one rendered frame. Returns true if the car hit something. */
+  update(frameSeconds: number, input: ControlInput): boolean {
+    const { steps, alpha, state } = advanceFixedStep({ accumulator: this.accumulator }, frameSeconds);
+    this.accumulator = state.accumulator;
+    let hit = false;
+    for (let i = 0; i < steps; i++) {
+      this.previous = this.current;
+      const result = driveStep(this.current, input, this.params, this.obstacles, SIM_STEP_SECONDS);
+      this.current = result.state;
+      if (result.impact !== null && result.impact > IMPACT_REPORT_SPEED) hit = true;
+    }
+    const a = this.previous;
+    const b = this.current;
+    const mix = (from: number, to: number) => from + (to - from) * alpha;
+    this.view = {
+      ...b,
+      x: mix(a.x, b.x),
+      z: mix(a.z, b.z),
+      heading: mix(a.heading, b.heading),
+      speed: mix(a.speed, b.speed),
+      steerAngle: mix(a.steerAngle, b.steerAngle),
+    };
+    return hit;
+  }
+
+  shift(gear: Gear): ShiftRefusal | null {
+    const { state, refused } = shiftGear(this.current, gear);
+    this.current = state;
+    return refused;
+  }
+
+  toggleHandbrake() {
+    this.current = { ...this.current, handbrake: !this.current.handbrake };
+  }
+
+  reset() {
+    this.previous = this.current = this.view = createVehicle(this.start);
+    this.accumulator = 0;
+  }
+}

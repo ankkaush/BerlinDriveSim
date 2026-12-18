@@ -26,7 +26,7 @@ React re-renders; Zustand holds only UI-rate state.
 | UI / build | React 19.3, Vite 8, Tailwind 4 | Current and compatible |
 | Language | TypeScript **6.0**, strict | 7.1 exists, but typescript-eslint supports <6.1 |
 | 3D | three 0.187, R3F 9.8 (WebGL2), drei sparingly | R3F 9 requires React <19.4; v10 is pre-release |
-| Vehicle physics | **Own kinematic/dynamic bicycle model** | Low-speed parking and creep must be predictable and unit-testable |
+| Vehicle physics | **Own kinematic bicycle model** (dynamic tyres deferred) | Low-speed parking and creep must be predictable and unit-testable |
 | Collisions | Own 2D box tests first; Rapier only if 3D physics is needed | The world is essentially flat; fewer moving parts |
 | State | Zustand 5 | Small, usable outside React |
 | i18n | i18next + react-i18next, typed keys | EN/DE, UI language separate from examiner language |
@@ -68,15 +68,14 @@ The renderer only reads state: `VehiclePose` and `HeadPose`. Replaceable on thei
 | Environment | `render/environment/*`, fed by `content/maps` | textures, props, lane graph |
 
 ## Vehicle model
-- Fixed 120 Hz step with render interpolation.
-- Kinematic bicycle model at low speed, blended to a simple dynamic tyre model above ~5 m/s.
-- Automatic gearbox first (P R N D, creep, handbrake, grade). Manual with clutch and stalling later.
-- Keyboard input is ramped; steering rate and self-centring depend on speed.
+See [vehicle-physics.md](vehicle-physics.md). Kinematic bicycle model with a speed-dependent
+steering limit; the live simulation is `app/driveSession.ts`, stepped once per frame before drawing.
+React state only receives the few values the on-screen display shows.
 
 ## Controls
 `event.code` is used so German QWERTZ keyboards behave the same. All inputs write one ControlState.
-C (camera) works now. Planned: W/S/A/D, Q/E indicators, Space handbrake, and
-arrow keys look left/right/mirrors, Shift+left/right shoulder check, 1-4 = P R N D, H horn, L lights, Esc pause.
+Driving keys and C work (see README). Planned: Q/E indicators, and
+arrow keys look left/right/mirrors, Shift+left/right shoulder check, H horn, L lights, Esc pause.
 
 ## Folder structure (folders appear as they are needed)
     src/

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useDrivingKeys } from '../input/useDrivingKeys';
 import { useDragLook, useViewKeys } from '../input/useViewControls';
 import { Scene } from '../render/Scene';
 import { Overlay } from '../ui/Overlay';
@@ -8,6 +9,7 @@ export function App() {
   const { t } = useTranslation();
   const dragLook = useDragLook();
   useViewKeys();
+  useDrivingKeys();
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-slate-950">
       <div className="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing" {...dragLook}>

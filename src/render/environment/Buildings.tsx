@@ -45,11 +45,13 @@ export function Buildings({ buildings }: { buildings: Building[] }) {
       <InstancedBoxes boxes={cornices} color="#e6e1d6" castShadow />
       <InstancedBoxes boxes={frames} color="#f0eee8" />
       <InstancedBoxes boxes={windows} color="#2b3a47" roughness={0.25} />
-      {/* closes the view at the end of the street */}
-      <mesh position={[0, 8, STREET.zEnd - 6]}>
-        <boxGeometry args={[BUILDING_LINE * 2 + DEPTH * 2, 16, 10]} />
-        <meshStandardMaterial color="#c2b8a6" />
-      </mesh>
+      {/* walls closing both ends of the street */}
+      {[STREET.zEnd - 6, STREET.zStart + 6].map((z) => (
+        <mesh key={z} position={[0, 8, z]}>
+          <boxGeometry args={[BUILDING_LINE * 2 + DEPTH * 2, 16, 10]} />
+          <meshStandardMaterial color="#c2b8a6" />
+        </mesh>
+      ))}
     </group>
   );
 }

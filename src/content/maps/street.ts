@@ -3,6 +3,8 @@
  * Widths and marking lengths are plausible urban values, not yet checked against
  * the German road design guidelines (planned for Milestone 4).
  */
+import type { Obb } from '../../sim/world/collision';
+
 export const STREET = {
   zStart: 60,
   zEnd: -260,
@@ -19,6 +21,13 @@ export const STREET = {
 export const ROAD_HALF_WIDTH = STREET.laneWidth + STREET.parkingWidth;
 export const BUILDING_LINE = ROAD_HALF_WIDTH + STREET.cycleWidth + STREET.sidewalkWidth + 1;
 export const START_POSE = { x: STREET.laneWidth / 2, z: 0, heading: 0 };
+/** Parked cars and trees stand in the parking lane at this distance from the centre. */
+export const PARKING_X = ROAD_HALF_WIDTH - STREET.parkingWidth / 2;
+export const LAMP_X = ROAD_HALF_WIDTH + STREET.cycleWidth + 0.4;
+export const LAMPS = Array.from({ length: 10 }, (_, i) => ({
+  side: (i % 2 === 0 ? 1 : -1) as -1 | 1,
+  z: STREET.zStart - 20 - i * 30,
+}));
 
 export type Side = -1 | 1;
 
@@ -84,4 +93,26 @@ export function buildStreet(seed = 7) {
     }
   }
   return { parkedCars, trees, buildings };
+}
+
+/** Everything solid, derived from the same data the renderer draws. */
+export function streetObstacles(layout: ReturnType<typeof buildStreet>): Obb[] {
+  const box = (x: number, z: number, halfWidth: number, halfLength: number): Obb => ({
+    x,
+    z,
+    halfWidth,
+    halfLength,
+    heading: 0,
+  });
+  const middle = (STREET.zStart + STREET.zEnd) / 2;
+  const halfRun = (STREET.zStart - STREET.zEnd) / 2 + 12;
+  return [
+    ...layout.parkedCars.map((c) => box(c.side * PARKING_X, c.z, 0.92, 2.18)),
+    ...layout.trees.map((t) => box(t.side * PARKING_X, t.z, 0.18, 0.18)),
+    ...LAMPS.map((l) => box(l.side * LAMP_X, l.z, 0.1, 0.1)),
+    // building fronts, then the walls closing both ends of the street
+    ...[-1, 1].map((side) => box(side * (BUILDING_LINE + 4.94), middle, 5, halfRun)),
+    box(0, STREET.zEnd - 6, BUILDING_LINE + 10, 5),
+    box(0, STREET.zStart + 6, BUILDING_LINE + 10, 5),
+  ];
 }

@@ -1,8 +1,12 @@
-import { Quaternion, Vector3 } from 'three';
+import { useFrame } from '@react-three/fiber';
+import { useRef } from 'react';
+import { Quaternion, Vector3, type Group } from 'three';
+import { params, session } from '../../app/session';
+import { Speedometer } from './Speedometer';
 
 /**
- * Static interior outline for a sense of place. No working instruments or mirrors
- * yet; a detailed cockpit model replaces this component in Milestone 3.
+ * Simple interior with a working speedometer and steering wheel. No mirrors or
+ * other instruments yet; a detailed cockpit model replaces this in Milestone 3.
  */
 const TRIM = '#444a53';
 
@@ -40,6 +44,10 @@ function Panel({
 const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
 
 export function CockpitShell({ paint }: { paint: string }) {
+  const wheel = useRef<Group>(null);
+  useFrame(() => {
+    if (wheel.current) wheel.current.rotation.z = session.view.steerAngle * params.steeringRatio;
+  });
   return (
     <group>
       <pointLight position={[-0.1, 1.45, 0.35]} intensity={0.7} distance={2.5} color="#fff4e6" />
@@ -47,15 +55,20 @@ export function CockpitShell({ paint }: { paint: string }) {
       <Panel position={[0, 0.84, -1.5]} size={[1.66, 0.08, 1.35]} color={paint} />
       <Panel position={[0, 0.86, -0.66]} size={[1.7, 0.2, 0.34]} />
       <Panel position={[-0.36, 0.975, -0.6]} size={[0.42, 0.05, 0.16]} color="#262a30" />
+      <Speedometer position={[-0.36, 0.912, -0.46]} />
       {/* steering wheel */}
       <group position={[-0.36, 0.86, -0.34]} rotation-x={-0.38}>
-        <mesh>
-          <torusGeometry args={[0.185, 0.022, 12, 48]} />
-          <meshStandardMaterial color="#2b2e33" roughness={0.5} />
-        </mesh>
-        <Panel position={[0, 0, 0]} size={[0.35, 0.045, 0.025]} />
-        <Panel position={[0, -0.09, 0]} size={[0.045, 0.18, 0.025]} />
-        <Panel position={[0, 0, 0.005]} size={[0.11, 0.09, 0.04]} />
+        <group ref={wheel}>
+          <mesh>
+            <torusGeometry args={[0.185, 0.022, 12, 48]} />
+            <meshStandardMaterial color="#2b2e33" roughness={0.5} />
+          </mesh>
+          {/* top marker shows the wheel position */}
+          <Panel position={[0, 0.185, 0.018]} size={[0.018, 0.04, 0.012]} color="#d8b24a" />
+          <Panel position={[0, 0, 0]} size={[0.35, 0.035, 0.02]} />
+          <Panel position={[0, -0.09, 0]} size={[0.035, 0.18, 0.02]} />
+          <Panel position={[0, 0, 0.005]} size={[0.09, 0.065, 0.03]} />
+        </group>
       </group>
       {/* pillars, roof, doors, rear */}
       {[-1, 1].map((s) => (

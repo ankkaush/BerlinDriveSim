@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, Vector3 } from 'three';
 import { useViewStore } from '../../app/viewStore';
-import type { VehiclePose } from '../../sim/vehicle/pose';
+import { session } from '../../app/session';
 
 /** Driver's eye in car coordinates: left-hand drive. */
 const EYE = new Vector3(-0.36, 1.27, 0.2);
@@ -11,8 +11,9 @@ const UP = new Vector3(0, 1, 0);
 const scratch = new Vector3();
 const origin = new Vector3();
 
-export function CameraRig({ pose }: { pose: VehiclePose }) {
+export function CameraRig() {
   useFrame(({ camera }, delta) => {
+    const pose = session.view;
     const { cameraMode, head, looking, setHead } = useViewStore.getState();
     const toWorld = (local: Vector3) =>
       scratch.copy(local).applyAxisAngle(UP, pose.heading).add(origin.set(pose.x, 0, pose.z));

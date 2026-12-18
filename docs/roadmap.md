@@ -5,7 +5,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | # | Milestone | Done when |
 |---|---|---|
 | 1 | Foundation and first 3D scene | **Done 2026-12-18** |
-| 2 | Drivable vehicle | Automatic car accelerates, brakes, steers, reverses; physics unit tests pass |
+| 2 | Drivable vehicle | **Done 2026-12-18** (speedometer and basic collisions included) |
 | 3 | Cockpit and controls | Speedometer, mirrors, indicators, glances, keyboard and on-screen input share one state |
 | 4 | Road environment | Lane graph, junctions, lights, markings, first set of German signs |
 | 5 | Traffic and rules | Right-before-left, red light, stop sign, speed, zebra crossing detected and tested |

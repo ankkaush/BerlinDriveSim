@@ -1,14 +1,38 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Early preview: the car does not drive yet"
+    "stage": "Early preview: free driving on one street"
   },
-  "language": { "label": "Interface language" },
-  "camera": { "cockpit": "Driver's view", "chase": "Outside view", "toggle": "Change view" },
+  "language": {
+    "label": "Interface language"
+  },
+  "camera": {
+    "cockpit": "Driver's view",
+    "chase": "Outside view",
+    "toggle": "Change view"
+  },
   "help": {
-    "look": "Drag to look around",
-    "camera": "C: change view"
+    "drive": "W accelerate · S brake · Shift + W/S pedal fully · A/D steer",
+    "gears": "Gears: 1 P · 2 R · 3 N · 4 D · Space handbrake",
+    "view": "Drag to look around · C change view",
+    "reset": "Backspace: back to the start"
   },
   "disclaimer": "A practice aid. It does not replace professional driving lessons or real driving practice.",
-  "error": { "webgl": "The 3D view could not start. Check that your browser supports WebGL 2 and hardware acceleration is on." }
+  "error": {
+    "webgl": "The 3D view could not start. Check that your browser supports WebGL 2 and hardware acceleration is on."
+  },
+  "hud": {
+    "speed": "Speed",
+    "gear": "Gear",
+    "handbrake": "Handbrake on"
+  },
+  "hint": {
+    "selectGear": "Hold S and press 4 to select D",
+    "releaseHandbrake": "Press Space to release the handbrake"
+  },
+  "message": {
+    "needBrake": "Hold the brake (S) to leave P",
+    "stillMoving": "Stop the car before selecting this gear",
+    "collision": "You hit an obstacle"
+  }
 }
