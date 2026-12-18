@@ -42,7 +42,8 @@
     "controls": "Bedienelemente",
     "log": "Fahrprotokoll",
     "alertsOn": "Hinweise an",
-    "alertsOff": "Hinweise aus"
+    "alertsOff": "Hinweise aus",
+    "practice": "Üben"
   },
   "control": {
     "wheel": "Lenkrad",
@@ -122,5 +123,69 @@
   "log": {
     "empty": "Noch nichts vermerkt.",
     "note": "Diese Prüfungen sind begrenzt und ersetzen keinen Prüfer. Ein leeres Protokoll heißt nicht, dass die Fahrt bestanden wäre."
+  },
+  "practice": {
+    "title": "Grundfahraufgaben",
+    "back": "Zurück ins Viertel",
+    "finish": "Fertig und prüfen",
+    "restart": "Neu beginnen",
+    "exit": "Übung verlassen",
+    "moving": "Erst anhalten",
+    "clean": "Diese Prüfungen fanden keine Fehler",
+    "errors": "Gefundene Fehler: {{count}}",
+    "own": "Simulator-Regel",
+    "brake": "Jetzt bremsen!",
+    "note": "Übungshilfe. Ein Prüfer bewertet mehr, und einige Grenzwerte hier sind unsere eigenen.",
+    "examiner": "Prüfer"
+  },
+  "manoeuvre": {
+    "reverseCorner": {
+      "title": "Rückwärts nach rechts um die Ecke",
+      "say": "Fahren Sie bitte nach rechts rückwärts in die Einmündung und halten Sie parallel zum Bordstein.",
+      "task": "Fahren Sie in möglichst engem Bogen rückwärts in die Einmündung rechts hinter Ihnen. Nicht auf den Bordstein, parallel und nah am Rand anhalten. Höchstens 2 Korrekturzüge.",
+      "german": "Fahren Sie bitte nach rechts rückwärts in die Einmündung und halten Sie parallel zum Bordstein."
+    },
+    "parallelPark": {
+      "title": "Rückwärts längs einparken",
+      "say": "Parken Sie bitte rückwärts in die Lücke am rechten Fahrbahnrand ein.",
+      "task": "Neben das vordere Fahrzeug fahren, dann rückwärts in die etwa 8 m lange Lücke. Parallel, höchstens 30 cm vom Bordstein, ohne ihn zu berühren. Höchstens 2 Korrekturzüge.",
+      "german": "Parken Sie bitte rückwärts in die Lücke am rechten Fahrbahnrand ein."
+    },
+    "bayPark": {
+      "title": "Quer einparken",
+      "say": "Parken Sie bitte in die freie Parkfläche rechts ein, vorwärts oder rückwärts.",
+      "task": "In die freie Parkfläche zwischen den beiden Fahrzeugen einparken. Das ganze Fahrzeug muss innerhalb der Markierung stehen. Höchstens 2 Korrekturzüge.",
+      "german": "Parken Sie bitte in die freie Parkfläche rechts ein, vorwärts oder rückwärts."
+    },
+    "turnAround": {
+      "title": "Umkehren",
+      "say": "Bitte kehren Sie an einer geeigneten Stelle um.",
+      "task": "Wählen Sie Stelle und Methode selbst, zum Beispiel mit der Einfahrt rechts. Am Ende in Gegenrichtung auf der rechten Fahrbahnseite stehen.",
+      "german": "Bitte kehren Sie an einer geeigneten Stelle um."
+    },
+    "hardBrake": {
+      "title": "Gefahrbremsung",
+      "say": "Beschleunigen Sie auf mindestens 30 km/h. Auf mein Kommando bremsen Sie mit höchstmöglicher Verzögerung.",
+      "task": "Vor der weißen Linie mindestens 30 km/h erreichen. Auf das Kommando schlagartig und voll bremsen und die Spur halten. Taste: S.",
+      "german": "Beschleunigen Sie auf mindestens 30 km/h. Auf mein Kommando bremsen Sie mit höchstmöglicher Verzögerung."
+    }
+  },
+  "check": {
+    "observation": "Schulterblick vor dem Start und Kontrolle beim Rangieren",
+    "contact": "Nichts berührt",
+    "kerb": "Bordstein nicht befahren",
+    "parallel": "Annähernd parallel",
+    "reverseFinish": "Endstellung rückwärts erreicht",
+    "wideArc": "Enger Bogen, nah am rechten Rand",
+    "corrections": "Höchstens 2 Korrekturzüge (benötigt: {{value}})",
+    "inGap": "Rückwärts vollständig in der Lücke",
+    "kerbDistance": "Höchstens 30 cm vom Bordstein ({{value}} cm)",
+    "inBay": "Fahrzeug vollständig in der Parkfläche",
+    "turned": "In Gegenrichtung",
+    "keepRight": "Auf der rechten Seite angehalten",
+    "startSpeed": "Mindestens 30 km/h beim Bremsen ({{value}} km/h)",
+    "abrupt": "Schlagartig gebremst",
+    "deceleration": "Ausreichende Verzögerung ({{value}} m/s²)",
+    "line": "Fahrlinie gehalten"
   }
 }

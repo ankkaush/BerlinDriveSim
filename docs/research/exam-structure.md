@@ -30,6 +30,6 @@ The catalogue also covers vehicle operation / eco driving: UNVERIFIED (section n
 
 ## Open questions
 - Technical knowledge questions during the drive: exact content UNVERIFIED.
-- Dimensions and tolerances of the class B basic manoeuvres: UNVERIFIED. Research before Milestone 6.
+- Class B basic manoeuvre criteria: see [manoeuvres.md](manoeuvres.md).
 - Whether the 2021 guideline copies are the current version: UNVERIFIED.
 - Local practice in Berlin (test sites, routes): UNVERIFIED. Routes are chosen by the examiner; the app must not claim to reproduce real ones.

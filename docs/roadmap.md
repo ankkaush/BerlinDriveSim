@@ -9,7 +9,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | 3 | Cockpit and controls | **Done 2026-12-18** (mirrors, indicators, glances, on-screen controls) |
 | 4 | Road environment | **Done 2026-12-18** (see [district](district.md)) |
 | 5 | Traffic and rules | **Done 2026-12-18** (see [traffic and rules](traffic-and-rules.md)) |
-| 6 | Manoeuvres | The class B basic manoeuvres (research tolerances first) |
+| 6 | Manoeuvres | **Done 2026-12-18** (see [manoeuvres](manoeuvres.md)) |
 | 7 | Scenarios and feedback | JSON missions, EN/DE explanations |
 | 8 | Gamification | XP, badges, local progress |
 | 9 | Mock exam | German instructions, no hints, report |

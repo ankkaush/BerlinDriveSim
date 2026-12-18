@@ -36,9 +36,9 @@ export class DriveSession {
   view: VehicleState;
 
   private readonly params: VehicleParams;
-  private readonly obstacles: readonly Obb[];
-  private readonly start: VehiclePose;
-  private readonly world: World | null;
+  private obstacles: readonly Obb[];
+  private start: VehiclePose;
+  private world: World | null;
 
   constructor(
     params: VehicleParams,
@@ -51,6 +51,14 @@ export class DriveSession {
     this.obstacles = obstacles;
     this.start = start;
     this.previous = this.current = this.view = createVehicle(start);
+  }
+
+  /** Moves to another place (district or practice ground) and starts afresh there. */
+  load(obstacles: readonly Obb[], start: VehiclePose, world: World | null) {
+    this.obstacles = obstacles;
+    this.start = start;
+    this.world = world;
+    this.reset();
   }
 
   get state(): VehicleState {

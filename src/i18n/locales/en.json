@@ -42,7 +42,8 @@
     "controls": "On-screen controls",
     "log": "Driving log",
     "alertsOn": "Alerts on",
-    "alertsOff": "Alerts off"
+    "alertsOff": "Alerts off",
+    "practice": "Practice"
   },
   "control": {
     "wheel": "Steering wheel",
@@ -122,5 +123,69 @@
   "log": {
     "empty": "Nothing noted yet.",
     "note": "These checks are limited and are not an examiner. An empty log does not mean a drive would pass."
+  },
+  "practice": {
+    "title": "Basic manoeuvres",
+    "back": "Back to the district",
+    "finish": "Finish and check",
+    "restart": "Start again",
+    "exit": "Leave practice",
+    "moving": "Stop the car first",
+    "clean": "No errors found by these checks",
+    "errors": "Errors found: {{count}}",
+    "own": "simulator rule",
+    "brake": "Brake now!",
+    "note": "Practice aid. An examiner judges more than this, and some limits here are our own.",
+    "examiner": "Examiner"
+  },
+  "manoeuvre": {
+    "reverseCorner": {
+      "title": "Reverse right around the corner",
+      "say": "Please reverse to the right into the side road and stop parallel to the kerb.",
+      "task": "Reverse in a tight arc into the side road behind you on the right. Stay off the kerb, finish parallel and close to it, facing back the way you turned. At most 2 corrections.",
+      "german": "Fahren Sie bitte nach rechts rückwärts in die Einmündung und halten Sie parallel zum Bordstein."
+    },
+    "parallelPark": {
+      "title": "Reverse parallel parking",
+      "say": "Please reverse into the gap at the right-hand kerb.",
+      "task": "Drive up beside the front car, then reverse into the gap (about 8 m). Finish parallel, no more than 30 cm from the kerb, without touching it. At most 2 corrections.",
+      "german": "Parken Sie bitte rückwärts in die Lücke am rechten Fahrbahnrand ein."
+    },
+    "bayPark": {
+      "title": "Bay parking",
+      "say": "Please park in the free bay on the right, forwards or backwards.",
+      "task": "Park in the empty bay between the two cars. The whole car must be inside the lines. At most 2 corrections.",
+      "german": "Parken Sie bitte in die freie Parkfläche rechts ein, vorwärts oder rückwärts."
+    },
+    "turnAround": {
+      "title": "Turning around",
+      "say": "Please turn around at a suitable place.",
+      "task": "Choose your own method, for example using the entrance on the right. Finish facing the other way, on the right-hand side of the road.",
+      "german": "Bitte kehren Sie an einer geeigneten Stelle um."
+    },
+    "hardBrake": {
+      "title": "Maximum braking",
+      "say": "Accelerate to at least 30 km/h. On my command, brake as hard as possible.",
+      "task": "Reach at least 30 km/h before the white line. When told to brake, hit the brake at once and fully, and keep straight. Keys: S.",
+      "german": "Beschleunigen Sie auf mindestens 30 km/h. Auf mein Kommando bremsen Sie mit höchstmöglicher Verzögerung."
+    }
+  },
+  "check": {
+    "observation": "Looked: shoulder before starting, again while manoeuvring",
+    "contact": "Touched nothing",
+    "kerb": "Stayed off the kerb",
+    "parallel": "Roughly parallel",
+    "reverseFinish": "End position reached in reverse",
+    "wideArc": "Tight arc, close to the right-hand kerb",
+    "corrections": "At most 2 corrections (used: {{value}})",
+    "inGap": "Reversed fully into the gap",
+    "kerbDistance": "At most 30 cm from the kerb ({{value}} cm)",
+    "inBay": "Whole car inside the bay",
+    "turned": "Facing the opposite direction",
+    "keepRight": "Finished on the right-hand side",
+    "startSpeed": "At least 30 km/h when braking ({{value}} km/h)",
+    "abrupt": "Brake applied at once",
+    "deceleration": "Strong enough deceleration ({{value}} m/s²)",
+    "line": "Kept the line"
   }
 }

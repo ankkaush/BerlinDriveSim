@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHudStore } from '../app/hudStore';
+import { usePracticeStore } from '../app/practice';
 import { useViewStore } from '../app/viewStore';
 import { DriveControls } from './controls/DriveControls';
 import { LookButtons } from './controls/LookButtons';
@@ -9,6 +10,7 @@ import { SteeringControl } from './controls/SteeringControl';
 import { DriveLog, FeedbackToast } from './Feedback';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
+import { PracticeMenu, PracticePanel } from './Practice';
 
 const HELP = ['drive', 'gears', 'indicators', 'look', 'view', 'reset'] as const;
 
@@ -35,6 +37,8 @@ export function Overlay() {
   const [log, setLog] = useState(false);
   const [alerts, setAlerts] = useState(true);
   const count = useHudStore((s) => s.events.length);
+  const [menu, setMenu] = useState(false);
+  const practising = usePracticeStore((s) => s.active !== null);
   return (
     <>
       {/* Stacked on narrow windows; from xl the readout sits between the two header panels. */}
@@ -50,6 +54,9 @@ export function Overlay() {
             </HeaderButton>
             <HeaderButton pressed={controls} onClick={() => setControls(!controls)}>
               {t('menu.controls')}
+            </HeaderButton>
+            <HeaderButton pressed={menu} onClick={() => setMenu(!menu)}>
+              {t('menu.practice')}
             </HeaderButton>
             <HeaderButton onClick={toggleCamera}>{t(`camera.${mode}`)}</HeaderButton>
             <LanguageSwitch />
@@ -73,15 +80,22 @@ export function Overlay() {
 
         {/* Feedback sits at the left, clear of the road ahead. */}
         <div className="flex max-w-full flex-col gap-2 self-start">
-          <div className="pointer-events-auto flex gap-1 self-start rounded-lg bg-slate-950/70 p-1">
-            <HeaderButton pressed={log} onClick={() => setLog(!log)}>
-              {t('menu.log')} ({count})
-            </HeaderButton>
-            <HeaderButton pressed={alerts} onClick={() => setAlerts(!alerts)}>
-              {t(alerts ? 'menu.alertsOn' : 'menu.alertsOff')}
-            </HeaderButton>
-          </div>
-          {log ? <DriveLog /> : alerts && <FeedbackToast />}
+          {menu && <PracticeMenu onChoose={() => setMenu(false)} />}
+          {practising ? (
+            <PracticePanel />
+          ) : (
+            <>
+            <div className="pointer-events-auto flex gap-1 self-start rounded-lg bg-slate-950/70 p-1">
+              <HeaderButton pressed={log} onClick={() => setLog(!log)}>
+                {t('menu.log')} ({count})
+              </HeaderButton>
+              <HeaderButton pressed={alerts} onClick={() => setAlerts(!alerts)}>
+                {t(alerts ? 'menu.alertsOn' : 'menu.alertsOff')}
+              </HeaderButton>
+            </div>
+            {log ? <DriveLog /> : alerts && <FeedbackToast />}
+            </>
+          )}
         </div>
       </div>
 
