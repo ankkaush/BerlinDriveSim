@@ -18,7 +18,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 ## After the milestones
 | Phase | Scope | State |
 |---|---|---|
-| 1 | Visual foundation: lighting, sky, materials, cars, trees, buildings, cockpit | **Built 2026-12-18**, awaiting review |
+| 1 | Visual foundation: lighting, sky, materials, cars, trees, buildings, cockpit | **Approved 2026-12-18** |
 
 Recommended change: draft the scenario and rule-event formats during M4-M5, so M7 does not
 force a rewrite. Manual gearbox is a later addition after M6.
