@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "BerlinDriveSim",
+    "stage": "Frühe Vorschau: Das Auto fährt noch nicht"
+  },
+  "language": { "label": "Sprache der Oberfläche" },
+  "camera": { "cockpit": "Fahrersicht", "chase": "Außenansicht", "toggle": "Ansicht wechseln" },
+  "help": {
+    "look": "Ziehen, um sich umzusehen",
+    "camera": "C: Ansicht wechseln"
+  },
+  "disclaimer": "Eine Übungshilfe. Sie ersetzt weder den Fahrunterricht noch die Fahrpraxis im echten Verkehr.",
+  "error": { "webgl": "Die 3D-Ansicht konnte nicht gestartet werden. Prüfen Sie, ob Ihr Browser WebGL 2 unterstützt und die Hardwarebeschleunigung aktiviert ist." }
+}

@@ -1,0 +1,75 @@
+import { Quaternion, Vector3 } from 'three';
+
+/**
+ * Static interior outline for a sense of place. No working instruments or mirrors
+ * yet; a detailed cockpit model replaces this component in Milestone 3.
+ */
+const TRIM = '#444a53';
+
+function Strut({ from, to, width = 0.055 }: { from: Vector3; to: Vector3; width?: number }) {
+  const direction = to.clone().sub(from);
+  const rotation = new Quaternion().setFromUnitVectors(
+    new Vector3(0, 1, 0),
+    direction.clone().normalize(),
+  );
+  return (
+    <mesh position={from.clone().add(to).multiplyScalar(0.5)} quaternion={rotation}>
+      <boxGeometry args={[width, direction.length(), width]} />
+      <meshStandardMaterial color={TRIM} roughness={0.85} />
+    </mesh>
+  );
+}
+
+function Panel({
+  position,
+  size,
+  color = TRIM,
+}: {
+  position: [number, number, number];
+  size: [number, number, number];
+  color?: string;
+}) {
+  return (
+    <mesh position={position}>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={color} roughness={0.85} />
+    </mesh>
+  );
+}
+
+const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
+
+export function CockpitShell({ paint }: { paint: string }) {
+  return (
+    <group>
+      <pointLight position={[-0.1, 1.45, 0.35]} intensity={0.7} distance={2.5} color="#fff4e6" />
+      {/* bonnet and dashboard */}
+      <Panel position={[0, 0.84, -1.5]} size={[1.66, 0.08, 1.35]} color={paint} />
+      <Panel position={[0, 0.86, -0.66]} size={[1.7, 0.2, 0.34]} />
+      <Panel position={[-0.36, 0.975, -0.6]} size={[0.42, 0.05, 0.16]} color="#262a30" />
+      {/* steering wheel */}
+      <group position={[-0.36, 0.86, -0.34]} rotation-x={-0.38}>
+        <mesh>
+          <torusGeometry args={[0.185, 0.022, 12, 48]} />
+          <meshStandardMaterial color="#2b2e33" roughness={0.5} />
+        </mesh>
+        <Panel position={[0, 0, 0]} size={[0.35, 0.045, 0.025]} />
+        <Panel position={[0, -0.09, 0]} size={[0.045, 0.18, 0.025]} />
+        <Panel position={[0, 0, 0.005]} size={[0.11, 0.09, 0.04]} />
+      </group>
+      {/* pillars, roof, doors, rear */}
+      {[-1, 1].map((s) => (
+        <group key={s}>
+          <Strut from={v(s * 0.82, 0.95, -0.78)} to={v(s * 0.66, 1.54, -0.12)} />
+          <Strut from={v(s * 0.82, 0.95, 0.62)} to={v(s * 0.68, 1.55, 0.62)} width={0.1} />
+          <Strut from={v(s * 0.8, 0.95, 1.55)} to={v(s * 0.66, 1.54, 1.15)} width={0.12} />
+          <Strut from={v(s * 0.66, 1.54, -0.12)} to={v(s * 0.66, 1.55, 1.15)} />
+          <Panel position={[s * 0.86, 0.66, 0.37]} size={[0.08, 0.6, 2.35]} />
+        </group>
+      ))}
+      <Panel position={[0, 1.58, 0.52]} size={[1.4, 0.05, 1.32]} color="#8d8f92" />
+      <Panel position={[0, 0.9, 1.62]} size={[1.7, 0.08, 0.3]} />
+      <Panel position={[0, 0.35, 0.4]} size={[1.7, 0.04, 2.5]} />
+    </group>
+  );
+}

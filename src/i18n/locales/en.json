@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "BerlinDriveSim",
+    "stage": "Early preview: the car does not drive yet"
+  },
+  "language": { "label": "Interface language" },
+  "camera": { "cockpit": "Driver's view", "chase": "Outside view", "toggle": "Change view" },
+  "help": {
+    "look": "Drag to look around",
+    "camera": "C: change view"
+  },
+  "disclaimer": "A practice aid. It does not replace professional driving lessons or real driving practice.",
+  "error": { "webgl": "The 3D view could not start. Check that your browser supports WebGL 2 and hardware acceleration is on." }
+}
