@@ -187,5 +187,57 @@
     "abrupt": "Schlagartig gebremst",
     "deceleration": "Ausreichende Verzögerung ({{value}} m/s²)",
     "line": "Fahrlinie gehalten"
+  },
+  "examiner": {
+    "left": "Bitte an der nächsten Kreuzung links abbiegen.",
+    "right": "Bitte an der nächsten Kreuzung rechts abbiegen.",
+    "straight": "Bitte an der nächsten Kreuzung geradeaus fahren.",
+    "turnAround": "Bitte kehren Sie an einer geeigneten Stelle um.",
+    "stopRight": "Bitte halten Sie am rechten Fahrbahnrand an.",
+    "roundabout": "Im Kreisverkehr bitte die {{exit}}. Ausfahrt nehmen."
+  },
+  "coach": {
+    "signal": "Ampel voraus. Bei Rot oder Rot-Gelb vor der Linie halten.",
+    "priority": "Sie sind auf der Vorfahrtstraße. Trotzdem die Kreuzung beobachten.",
+    "yield": "Vorfahrt gewähren: langsamer werden und Vorfahrtberechtigte durchlassen. Beim Einfahren in den Kreisverkehr nicht blinken.",
+    "stop": "STOP-Schild: vor der Linie vollständig anhalten.",
+    "rightBeforeLeft": "Keine Schilder: rechts vor links. Langsam heranfahren und nach rechts schauen.",
+    "turn": "Abbiegen: Spiegel, früh blinken, Schulterblick. Radfahrer und Fußgänger durchlassen.",
+    "leaveRoundabout": "In der Fahrschule lernt man, kurz vor der Ausfahrt rechts zu blinken und über die Schulter zu schauen.",
+    "zone30": "Tempo-30-Zone: höchstens 30 km/h.",
+    "zebra": "Zebrastreifen voraus. Bremsbereit sein.",
+    "finish": "Rechts blinken, umschauen und am Rand anhalten."
+  },
+  "mission": {
+    "menu": "Missionen",
+    "learn": "Lernen",
+    "exam": "Wie in der Prüfung",
+    "learnNote": "Tipps und Hinweise.",
+    "examNote": "Nur Anweisungen. Keine Tipps oder Hinweise bis zum Ende.",
+    "free": "Zurück zum freien Fahren",
+    "restart": "Neu beginnen",
+    "exit": "Mission verlassen",
+    "repeat": "Wiederholen",
+    "voiceOn": "Sprachausgabe an",
+    "voiceOff": "Sprachausgabe aus",
+    "examiner": "Prüfer",
+    "done": "Mission beendet",
+    "time": "Zeit: {{seconds}} s",
+    "detours": "Anders abgebogen als verlangt: {{count}}",
+    "clean": "Diese Prüfungen haben nichts vermerkt.",
+    "serious": "Mindestens eine dieser Fehlerarten kann eine echte Prüfung beenden.",
+    "note": "Das ist kein Prüfungsergebnis. Die Prüfungen sind begrenzt, und es gibt keine offizielle Punktzahl.",
+    "lightsAndStop": {
+      "title": "Ampel und STOP-Schild",
+      "goal": "Ampeln, Abbiegen und vollständiges Anhalten."
+    },
+    "rightBeforeLeft": {
+      "title": "Rechts vor links",
+      "goal": "Tempo-30-Zone ohne Schilder, dann der Kreisverkehr."
+    },
+    "roundabout": {
+      "title": "Kreisverkehr und Überweg",
+      "goal": "Ein- und Ausfahren im Kreisverkehr, dann ein Zebrastreifen."
+    }
   }
 }

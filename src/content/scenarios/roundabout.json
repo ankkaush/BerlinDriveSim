@@ -1,0 +1,5 @@
+{
+  "id": "roundabout",
+  "start": { "distance": 62 },
+  "route": ["B>C", "C>F", "F>E", "E>D", "D>A", "A>B"]
+}

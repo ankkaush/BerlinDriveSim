@@ -1,0 +1,5 @@
+{
+  "id": "lightsAndStop",
+  "start": { "distance": 30 },
+  "route": ["S>A", "A>D", "D>E", "E>B", "B>A", "A>S"]
+}

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHudStore } from '../app/hudStore';
+import { useMissionStore } from '../app/missionStore';
 import { usePracticeStore } from '../app/practice';
 import { useViewStore } from '../app/viewStore';
 import { DriveControls } from './controls/DriveControls';
@@ -10,6 +11,7 @@ import { SteeringControl } from './controls/SteeringControl';
 import { DriveLog, FeedbackToast } from './Feedback';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
+import { MissionMenu, MissionPanel } from './Mission';
 import { PracticeMenu, PracticePanel } from './Practice';
 
 const HELP = ['drive', 'gears', 'indicators', 'look', 'view', 'reset'] as const;
@@ -37,7 +39,10 @@ export function Overlay() {
   const [log, setLog] = useState(false);
   const [alerts, setAlerts] = useState(true);
   const count = useHudStore((s) => s.events.length);
-  const [menu, setMenu] = useState(false);
+  const [menu, setMenu] = useState<'practice' | 'missions' | null>(null);
+  const mission = useMissionStore((s) => s.active !== null);
+  // In exam style nothing is pointed out until the end.
+  const silent = useMissionStore((s) => s.active !== null && s.mode === 'exam' && !s.debrief);
   const practising = usePracticeStore((s) => s.active !== null);
   return (
     <>
@@ -55,7 +60,16 @@ export function Overlay() {
             <HeaderButton pressed={controls} onClick={() => setControls(!controls)}>
               {t('menu.controls')}
             </HeaderButton>
-            <HeaderButton pressed={menu} onClick={() => setMenu(!menu)}>
+            <HeaderButton
+              pressed={menu === 'missions'}
+              onClick={() => setMenu(menu === 'missions' ? null : 'missions')}
+            >
+              {t('mission.menu')}
+            </HeaderButton>
+            <HeaderButton
+              pressed={menu === 'practice'}
+              onClick={() => setMenu(menu === 'practice' ? null : 'practice')}
+            >
               {t('menu.practice')}
             </HeaderButton>
             <HeaderButton onClick={toggleCamera}>{t(`camera.${mode}`)}</HeaderButton>
@@ -80,20 +94,22 @@ export function Overlay() {
 
         {/* Feedback sits at the left, clear of the road ahead. */}
         <div className="flex max-w-full flex-col gap-2 self-start">
-          {menu && <PracticeMenu onChoose={() => setMenu(false)} />}
+          {menu === 'practice' && <PracticeMenu onChoose={() => setMenu(null)} />}
+          {menu === 'missions' && <MissionMenu onChoose={() => setMenu(null)} />}
+          {mission && <MissionPanel />}
           {practising ? (
             <PracticePanel />
-          ) : (
+          ) : silent ? null : (
             <>
-            <div className="pointer-events-auto flex gap-1 self-start rounded-lg bg-slate-950/70 p-1">
-              <HeaderButton pressed={log} onClick={() => setLog(!log)}>
-                {t('menu.log')} ({count})
-              </HeaderButton>
-              <HeaderButton pressed={alerts} onClick={() => setAlerts(!alerts)}>
-                {t(alerts ? 'menu.alertsOn' : 'menu.alertsOff')}
-              </HeaderButton>
-            </div>
-            {log ? <DriveLog /> : alerts && <FeedbackToast />}
+              <div className="pointer-events-auto flex gap-1 self-start rounded-lg bg-slate-950/70 p-1">
+                <HeaderButton pressed={log} onClick={() => setLog(!log)}>
+                  {t('menu.log')} ({count})
+                </HeaderButton>
+                <HeaderButton pressed={alerts} onClick={() => setAlerts(!alerts)}>
+                  {t(alerts ? 'menu.alertsOn' : 'menu.alertsOff')}
+                </HeaderButton>
+              </div>
+              {log ? <DriveLog /> : alerts && <FeedbackToast />}
             </>
           )}
         </div>

@@ -6,8 +6,9 @@ A browser-based 3D practice simulator for the German Class B practical driving e
 > and it is not an official examination tool.
 
 ## Status
-Milestone 6: a small district with traffic and driving-rule checks, and practice grounds for the
-five Class B basic manoeuvres, in English or German. There are no missions, scores or mock exam yet.
+Milestone 7: a small district with traffic and driving-rule checks, three missions with a German
+examiner and a debrief, and practice grounds for the five Class B basic manoeuvres. Interface in
+English or German. There is no scoring, saved progress or mock exam yet.
 
 ## Run it
 Needs Node.js 22.12 or newer.
@@ -49,6 +50,7 @@ control; pressing lower on a pedal presses it further.
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [The practice district](docs/district.md)
+- [Missions](docs/missions.md)
 - [Basic manoeuvres](docs/manoeuvres.md)
 - [Traffic and rule checks](docs/traffic-and-rules.md)
 - [Vehicle physics](docs/vehicle-physics.md)

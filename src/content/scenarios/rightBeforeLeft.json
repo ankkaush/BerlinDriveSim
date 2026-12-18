@@ -1,0 +1,5 @@
+{
+  "id": "rightBeforeLeft",
+  "start": { "distance": 25 },
+  "route": ["A>D", "D>E", "E>F", "F>C", "C>B"]
+}

@@ -187,5 +187,57 @@
     "abrupt": "Brake applied at once",
     "deceleration": "Strong enough deceleration ({{value}} m/s²)",
     "line": "Kept the line"
+  },
+  "examiner": {
+    "left": "Please turn left at the next junction.",
+    "right": "Please turn right at the next junction.",
+    "straight": "Please go straight on at the next junction.",
+    "turnAround": "Please turn around at a suitable place.",
+    "stopRight": "Please stop at the right-hand side of the road.",
+    "roundabout": "At the roundabout, please take exit number {{exit}}."
+  },
+  "coach": {
+    "signal": "Lights ahead. Stop before the line on red or red-amber.",
+    "priority": "You are on the priority road. Still watch the junction.",
+    "yield": "Give way: slow down and let priority traffic pass. Do not indicate when entering a roundabout.",
+    "stop": "STOP sign: come to a complete standstill before the line.",
+    "rightBeforeLeft": "No signs: traffic from the right goes first. Slow down and look right.",
+    "turn": "Turning: mirror, indicate early, shoulder check. Let cyclists and pedestrians go.",
+    "leaveRoundabout": "Driving schools teach indicating right just before your exit, with a shoulder check.",
+    "zone30": "30 zone: 30 km/h at most.",
+    "zebra": "Zebra crossing ahead. Be ready to stop for people.",
+    "finish": "Indicate right, check, and stop by the kerb."
+  },
+  "mission": {
+    "menu": "Missions",
+    "learn": "Learning",
+    "exam": "Exam style",
+    "learnNote": "Translations, tips and alerts.",
+    "examNote": "German instructions only. No tips or alerts until the end.",
+    "free": "Back to free driving",
+    "restart": "Start again",
+    "exit": "Leave mission",
+    "repeat": "Repeat",
+    "voiceOn": "Voice on",
+    "voiceOff": "Voice off",
+    "examiner": "Examiner",
+    "done": "Mission complete",
+    "time": "Time: {{seconds}} s",
+    "detours": "Other turns than asked: {{count}}",
+    "clean": "Nothing was noted by these checks.",
+    "serious": "At least one of these kinds of error can end a real exam.",
+    "note": "This is not an exam result. The checks are limited, and there is no official score.",
+    "lightsAndStop": {
+      "title": "Lights and a STOP sign",
+      "goal": "Traffic lights, turning, and a full stop."
+    },
+    "rightBeforeLeft": {
+      "title": "Right before left",
+      "goal": "The 30 zone and unsigned junctions, then the roundabout."
+    },
+    "roundabout": {
+      "title": "Roundabout and crossing",
+      "goal": "Entering and leaving the roundabout, then a zebra crossing."
+    }
   }
 }
