@@ -20,6 +20,11 @@ Simplifications: flat mirrors with a fixed viewpoint, so the picture does not sh
 moves; no adjustment; the right mirror is larger than on a real car. The view narrows while
 glancing at a mirror so that it can be read.
 
+The same pictures are also shown on screen, because a monitor is much narrower than what a driver
+can see: the right mirror from the driver's seat, all three in the outside view, and all three,
+larger, while in reverse. The **Mirrors** button turns them off. Seeing a picture on screen is not
+logged as a check; only looking (arrow keys or dragging) is.
+
 ## Observation log
 `src/sim/observation/tracker.ts` records each check: zone, start time, duration, speed, gear,
 indicator and source.

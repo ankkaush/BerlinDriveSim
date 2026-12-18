@@ -8,7 +8,7 @@ import type { VehiclePose } from '../../sim/vehicle/pose';
 import type { DrivingEvent, EventType } from '../driving/monitor';
 
 export type Instruction =
-  | { say: 'left' | 'right' | 'straight' | 'turnAround' | 'stopRight' }
+  | { say: 'left' | 'right' | 'straight' | 'followRoad' | 'turnAround' | 'stopRight' }
   | { say: 'roundabout'; exit: number };
 
 export type Coach =
@@ -138,6 +138,7 @@ export class MissionRun {
   private instructionFor(lane: Lane, next: Lane): Instruction {
     const turn = turnBetween(lane, next);
     if (lane.to.type === 'end') return { say: 'turnAround' };
+    if (lane.to.type === 'bend') return { say: 'followRoad' };
     if (lane.to.type === 'roundabout') return { say: 'roundabout', exit: EXIT[turn] };
     return { say: turn === 'uTurn' ? 'turnAround' : turn };
   }
@@ -149,7 +150,7 @@ export class MissionRun {
     if (lane.speedLimitKmh === 30) coach.push('zone30');
     if (lane.control !== 'none') coach.push(lane.control);
     if (lane.to.type === 'roundabout') coach.push('leaveRoundabout');
-    else if (turnBetween(lane, next) !== 'straight') coach.push('turn');
+    else if (lane.to.type !== 'bend' && turnBetween(lane, next) !== 'straight') coach.push('turn');
     return coach;
   }
 

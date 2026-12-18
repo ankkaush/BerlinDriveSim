@@ -4,8 +4,10 @@
  */
 import { overlaps, type Obb } from '../world/collision';
 import {
+  LANE_WIDTH,
   locateLane,
   nodeRadius,
+  pointOn,
   ROAD_HALF_WIDTH,
   successors,
   type Lane,
@@ -258,6 +260,7 @@ export class Traffic {
   private junctionGap(a: Agent, front: number, time: number, player: Player): number {
     const lane = a.lane!;
     const node = lane.to;
+    if (node.type === 'bend') return Infinity;
     const line = a.path.entry - (lane.control === 'signal' ? 2 : 0.4);
     const gap = line - front;
     if (lane.control === 'signal') {
@@ -356,8 +359,17 @@ export class Traffic {
     if (nearby.length === 0) return Infinity;
     const halfWidth = SIZES[a.kind].halfWidth;
     for (let d = 0.5; d < look; d += 0.8) {
-      if (front + d > a.path.length) break;
-      const probe: Obb = { ...poseAt(a.path, front + d), halfWidth, halfLength: 0.4 };
+      // Past the end of the path, carry on along the next lane: someone may be queueing there.
+      const beyond = front + d - a.path.length;
+      if (beyond > 0 && !a.next) break;
+      const at =
+        beyond > 0
+          ? {
+              ...pointOn(a.next!, nodeRadius(a.next!.from) + beyond, LANE_WIDTH / 2),
+              heading: a.next!.heading,
+            }
+          : poseAt(a.path, front + d);
+      const probe: Obb = { ...at, halfWidth, halfLength: 0.4 };
       if (nearby.some((b) => overlaps(probe, b))) return d - 1.5;
     }
     return Infinity;

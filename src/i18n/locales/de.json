@@ -41,6 +41,7 @@
   "menu": {
     "help": "Tasten",
     "controls": "Bedienelemente",
+    "mirrors": "Spiegel",
     "log": "Fahrprotokoll",
     "alertsOn": "Hinweise an",
     "alertsOff": "Hinweise aus",
@@ -197,6 +198,7 @@
     "left": "Bitte an der nächsten Kreuzung links abbiegen.",
     "right": "Bitte an der nächsten Kreuzung rechts abbiegen.",
     "straight": "Bitte an der nächsten Kreuzung geradeaus fahren.",
+    "followRoad": "Bitte folgen Sie dem Straßenverlauf.",
     "turnAround": "Bitte kehren Sie an einer geeigneten Stelle um.",
     "stopRight": "Bitte halten Sie am rechten Fahrbahnrand an.",
     "roundabout": "Im Kreisverkehr bitte die {{exit}}. Ausfahrt nehmen."

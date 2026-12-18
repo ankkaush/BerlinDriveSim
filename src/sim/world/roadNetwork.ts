@@ -5,7 +5,8 @@
  */
 import type { VehiclePose } from '../vehicle/pose';
 
-export type NodeType = 'end' | 'signals' | 'priority' | 'roundabout' | 'rightBeforeLeft';
+/** A `bend` is a corner where one road simply carries on round: no junction, no rules. */
+export type NodeType = 'end' | 'bend' | 'signals' | 'priority' | 'roundabout' | 'rightBeforeLeft';
 export type RoadKind = 'main' | 'street' | 'zone30';
 /** What a driver reaching the end of a lane has to observe. */
 export type LaneControl = 'none' | 'signal' | 'priority' | 'yield' | 'stop' | 'rightBeforeLeft';

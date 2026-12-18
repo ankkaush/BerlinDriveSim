@@ -31,6 +31,11 @@ export const trafficSetup: TrafficSetup = {
     { lane: 'D>A', s: 40 },
     { lane: 'E>B', s: 40 },
     { lane: 'B>A', s: 45 - nodeRadius(lane('B', 'A').from) },
+    // The outer roads.
+    { lane: 'WC>WA', s: 120 },
+    { lane: 'WA>WC', s: 60 },
+    { lane: 'XD>XE', s: 50 },
+    { lane: 'NW>N', s: 30 },
   ],
   cycleRoutes: [
     { from: { x, z: south }, to: { x, z: north }, s: 45 },

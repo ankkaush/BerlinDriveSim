@@ -38,6 +38,8 @@ export function Overlay() {
   const { t } = useTranslation();
   const mode = useViewStore((s) => s.cameraMode);
   const toggleCamera = useViewStore((s) => s.toggleCamera);
+  const mirrors = useViewStore((s) => s.screenMirrors);
+  const toggleMirrors = useViewStore((s) => s.toggleScreenMirrors);
   const [help, setHelp] = useState(false);
   const [controls, setControls] = useState(true);
   const [log, setLog] = useState(false);
@@ -103,6 +105,9 @@ export function Overlay() {
               }}
             >
               {t('exam.menu')}
+            </HeaderButton>
+            <HeaderButton pressed={mirrors} onClick={toggleMirrors}>
+              {t('menu.mirrors')}
             </HeaderButton>
             <HeaderButton onClick={toggleCamera}>{t(`camera.${mode}`)}</HeaderButton>
             <LanguageSwitch />

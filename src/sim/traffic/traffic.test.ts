@@ -6,7 +6,7 @@ import { Traffic } from './traffic';
 
 const DT = 1 / 120;
 /** A player parked far from every road user. */
-const away = { x: -60, z: 1.6, heading: -Math.PI / 2, speed: 0 };
+const away = { x: -45, z: 40, heading: -Math.PI / 2, speed: 0 };
 const awayBox = { ...away, halfWidth: 0.9, halfLength: 2.18 };
 
 function run(traffic: Traffic, seconds: number, each?: (t: number) => void) {
@@ -24,6 +24,25 @@ describe('traffic', () => {
     run(b, 30);
     expect(a.agents.map((x) => a.pose(x))).toEqual(b.agents.map((x) => b.pose(x)));
   });
+
+  it('queues behind a car standing just past a corner', () => {
+    const traffic = new Traffic(trafficSetup);
+    // Standing in the eastbound lane of the west street, shortly after its junction.
+    const standing = { x: -60, z: 1.6, heading: -Math.PI / 2, speed: 0 };
+    const box = { ...standing, halfWidth: 0.9, halfLength: 2.18 };
+    const cars = traffic.agents.filter((a) => a.kind === 'car');
+    const problems: string[] = [];
+    for (let i = 0; i < 600 / DT; i++) {
+      traffic.step(DT, i * DT, standing, box);
+      if (i % 30 !== 0) continue;
+      cars.forEach((a, n) => {
+        for (const b of cars.slice(n + 1)) {
+          if (overlaps(traffic.box(a), traffic.box(b))) problems.push(`${(i * DT).toFixed(0)}s ${a.id}/${b.id}`);
+        }
+      });
+    }
+    expect(problems.slice(0, 5)).toEqual([]);
+  }, 60000);
 
   it('keeps moving for ten minutes without cars driving into each other or the scenery', () => {
     const traffic = new Traffic(trafficSetup);

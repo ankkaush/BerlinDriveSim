@@ -1,7 +1,7 @@
 # Traffic and rule checks
 
 ## Road users
-- **Cars (8)** circulate on the lane graph, avoiding dead ends. They obey lights, signs,
+- **Cars (12)** circulate on the lane graph. They obey lights, signs,
   right-before-left and the roundabout, stop for pedestrians and keep a distance.
 - **Cyclists (3)** ride straight along the cycle tracks of the main road and stop at the lights.
 - **Pedestrians** step up to a zebra crossing as the learner approaches, at most every 8 s.

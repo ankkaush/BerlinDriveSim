@@ -1,18 +1,20 @@
 {
   "nodes": [
-    { "id": "S", "x": 0, "z": 90, "type": "end" },
+    { "id": "S", "x": 0, "z": 90, "type": "bend" },
     { "id": "A", "x": 0, "z": 0, "type": "signals" },
     { "id": "B", "x": 0, "z": -120, "type": "priority" },
     { "id": "C", "x": 0, "z": -240, "type": "roundabout" },
-    { "id": "N", "x": 0, "z": -310, "type": "end" },
-    { "id": "WA", "x": -80, "z": 0, "type": "end" },
-    { "id": "WC", "x": -80, "z": -240, "type": "end" },
+    { "id": "N", "x": 0, "z": -310, "type": "bend" },
+    { "id": "WA", "x": -80, "z": 0, "type": "rightBeforeLeft" },
+    { "id": "WC", "x": -80, "z": -240, "type": "rightBeforeLeft" },
     { "id": "D", "x": 130, "z": 0, "type": "rightBeforeLeft" },
     { "id": "E", "x": 130, "z": -120, "type": "rightBeforeLeft" },
     { "id": "F", "x": 130, "z": -240, "type": "rightBeforeLeft" },
-    { "id": "XD", "x": 195, "z": 0, "type": "end" },
-    { "id": "XE", "x": 195, "z": -120, "type": "end" },
-    { "id": "XF", "x": 195, "z": -240, "type": "end" }
+    { "id": "XD", "x": 195, "z": 0, "type": "bend" },
+    { "id": "XE", "x": 195, "z": -120, "type": "rightBeforeLeft" },
+    { "id": "XF", "x": 195, "z": -240, "type": "bend" },
+    { "id": "SW", "x": -80, "z": 90, "type": "bend" },
+    { "id": "NW", "x": -80, "z": -310, "type": "bend" }
   ],
   "roads": [
     { "a": "S", "b": "A", "kind": "main" },
@@ -28,7 +30,14 @@
     { "a": "E", "b": "F", "kind": "zone30" },
     { "a": "D", "b": "XD", "kind": "zone30" },
     { "a": "E", "b": "XE", "kind": "zone30" },
-    { "a": "F", "b": "XF", "kind": "zone30" }
+    { "a": "F", "b": "XF", "kind": "zone30" },
+    { "a": "SW", "b": "S", "kind": "street" },
+    { "a": "SW", "b": "WA", "kind": "street" },
+    { "a": "WA", "b": "WC", "kind": "street" },
+    { "a": "WC", "b": "NW", "kind": "street" },
+    { "a": "NW", "b": "N", "kind": "street" },
+    { "a": "XD", "b": "XE", "kind": "zone30" },
+    { "a": "XE", "b": "XF", "kind": "zone30" }
   ],
   "stopApproaches": [{ "at": "B", "from": "E" }],
   "zebras": [{ "a": "A", "b": "B", "distance": 62 }],

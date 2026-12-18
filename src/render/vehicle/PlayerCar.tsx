@@ -6,12 +6,14 @@ import { useViewStore } from '../../app/viewStore';
 import { CarShell } from './CarShell';
 import { CockpitShell } from './CockpitShell';
 import { IndicatorLamps } from './IndicatorLamps';
+import { Mirrors } from './Mirrors';
 
 const PAINT = '#3f6f9a';
 
 export function PlayerCar() {
   const inside = useViewStore((s) => s.cameraMode === 'cockpit');
   const car = useRef<Group>(null);
+  const shell = useRef<Group>(null);
   useFrame(() => {
     const { x, z, heading } = session.view;
     car.current?.position.set(x, 0, z);
@@ -22,11 +24,12 @@ export function PlayerCar() {
       {inside ? (
         <CockpitShell paint={PAINT} />
       ) : (
-        <>
+        <group ref={shell}>
           <CarShell color={PAINT} />
           <IndicatorLamps />
-        </>
+        </group>
       )}
+      <Mirrors inside={inside} shell={shell} />
     </group>
   );
 }

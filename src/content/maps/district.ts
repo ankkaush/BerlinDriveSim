@@ -222,7 +222,8 @@ export function buildDistrict(seed = 7) {
       }
     }
 
-    for (let at = from + 14, i = 0; at < to - 6; at += 32, i++) {
+    // Measured from the node at a bend, so that lamps stay where they were.
+    for (let at = (l.from.type === 'bend' ? 0 : from) + 14, i = 0; at < to - 6; at += 32, i++) {
       const side = i % 2 === 0 ? 1 : -1;
       lamps.push({
         ...pointOn(l, at, side * LAMP_X),

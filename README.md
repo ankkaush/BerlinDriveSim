@@ -49,6 +49,7 @@ Open http://localhost:5173. After installation it works without an internet conn
 | Space | Handbrake on / off |
 | Hold ↑ | Rear-view mirror |
 | Hold ← / → | Left / right side mirror |
+| **Mirrors** button | Mirror pictures on screen (on by default, larger in reverse) |
 | Hold , / . | Left / right shoulder check |
 | Mouse drag | Look around |
 | C | Driver's view / outside view |

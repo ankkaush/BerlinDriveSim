@@ -41,6 +41,7 @@
   "menu": {
     "help": "Keys",
     "controls": "On-screen controls",
+    "mirrors": "Mirrors",
     "log": "Driving log",
     "alertsOn": "Alerts on",
     "alertsOff": "Alerts off",
@@ -197,6 +198,7 @@
     "left": "Please turn left at the next junction.",
     "right": "Please turn right at the next junction.",
     "straight": "Please go straight on at the next junction.",
+    "followRoad": "Please follow the road.",
     "turnAround": "Please turn around at a suitable place.",
     "stopRight": "Please stop at the right-hand side of the road.",
     "roundabout": "At the roundabout, please take exit number {{exit}}."

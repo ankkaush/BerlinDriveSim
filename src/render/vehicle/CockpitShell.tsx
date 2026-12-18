@@ -5,7 +5,6 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { params, session } from '../../app/session';
 import { textures } from '../materials/textures';
 import { DashLamps } from './DashLamps';
-import { Mirrors } from './Mirrors';
 import { Speedometer } from './Speedometer';
 
 /**
@@ -108,7 +107,6 @@ export function CockpitShell({ paint }: { paint: string }) {
       <Panel position={[0.21, 0.82, -0.47]} size={[0.3, 0.09, 0.03]} color="#0c1218" />
       <Speedometer position={[-0.36, 0.912, -0.46]} />
       <DashLamps position={[-0.36, 0.912, -0.46]} />
-      <Mirrors />
       {/* rear body, seen in the side mirrors */}
       {[-1, 1].map((s) => (
         <Panel key={s} position={[s * 0.86, 0.66, 1.86]} size={[0.08, 0.6, 0.62]} color={paint} />

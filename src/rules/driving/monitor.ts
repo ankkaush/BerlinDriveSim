@@ -193,7 +193,7 @@ export class DrivingMonitor {
 
   private inside(x: number, z: number): MapNode | null {
     for (const { to: node } of this.lanes) {
-      if (node.type === 'end') continue;
+      if (node.type === 'end' || node.type === 'bend') continue;
       const within =
         node.type === 'roundabout'
           ? Math.hypot(x - node.x, z - node.z) < ROUNDABOUT.outer

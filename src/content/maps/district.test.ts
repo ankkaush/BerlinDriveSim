@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { pathFor, poseAt } from '../../sim/traffic/paths';
 import { overlaps, type Obb } from '../../sim/world/collision';
 import {
   LANE_WIDTH,
@@ -78,6 +79,22 @@ describe('district', () => {
 
   it('starts the player in a lane', () => {
     expect(locateLane(lanes, START_POSE)?.id).toBe('S>A');
+  });
+
+  it('leaves every corner free to drive round', () => {
+    for (const l of lanes.filter((x) => x.to.type === 'bend')) {
+      const next = successors(lanes, l)[0]!.lane;
+      const path = pathFor(l, next);
+      for (let s = path.entry - 3; s <= path.length; s += 0.5) {
+        const p = poseAt(path, s);
+        expect(hits(car(p.x, p.z, p.heading)), `${l.id} into ${next.id} at ${s.toFixed(1)}`).toBe(false);
+      }
+    }
+  });
+
+  it('has no dead ends', () => {
+    for (const l of lanes) expect(successors(lanes, l).length, l.id).toBeGreaterThan(0);
+    expect(lanes.some((l) => l.to.type === 'end')).toBe(false);
   });
 
   it('closes every gap, so the car cannot leave the map', () => {

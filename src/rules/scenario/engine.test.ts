@@ -60,9 +60,10 @@ describe('missions', () => {
     expect(run.instruction).toEqual({ say: 'left' }); // back on to the mission's next road
   });
 
-  it('asks to turn around in a dead end', () => {
+  it('just says to follow the road into a bend', () => {
     const run = new MissionRun(lanes, zebras, scenario('lightsAndStop').route);
-    run.update(0, on(lane('A>WA'), 40), []);
-    expect(run.instruction).toEqual({ say: 'turnAround' });
+    run.update(0, on(lane('WA>SW'), 40), []);
+    expect(run.instruction).toEqual({ say: 'followRoad' });
+    expect(run.coach).not.toContain('turn');
   });
 });

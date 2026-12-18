@@ -26,6 +26,11 @@ Its solid street furniture (advertising columns, cabinets, bicycle stands) is li
 the road, leaves at least 2.5 m of pavement, keeps clear of the junction and stops a car.
 Shop and street names are made up.
 
+## Outer roads
+No road ends at a barrier. Plain streets and two more 30 zone stretches close the edges into loops.
+Where only two roads meet, the node is a `bend`: the road just carries on, so there is no priority
+rule, no indicator or shoulder check is asked for, and the examiner says to follow the road.
+
 ## Lane graph
 Each road has one lane each way, with its speed limit and what applies at its end: signal,
 priority, yield, stop or right-before-left. `successors` gives the reachable lanes and the turn;

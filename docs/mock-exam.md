@@ -3,7 +3,7 @@
 **Mock exam** in the header. Code: `src/rules/exam/mockExam.ts`, `src/app/exam.ts`.
 
 ## What happens
-1. A drive on a random route (no dead ends), with examiner instructions in German only.
+1. A drive on a random route (any road of the district), with examiner instructions in German only.
 2. Three basic manoeuvres: one reversing task and two others (FeV Anlage 7).
 3. A report in the interface language.
 
