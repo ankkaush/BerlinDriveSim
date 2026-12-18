@@ -12,10 +12,10 @@ Dependencies point downwards only. `sim` and `rules` are pure TypeScript with no
                       content (JSON: maps, scenarios, exam config, locales)
 
 ## Data flow per tick
-    keyboard / on-screen / gamepad -> ControlState
+    keyboard / on-screen -> ControlInput
       -> sim.step(state, controls, dt=1/120)   vehicle, traffic, signals
       -> rules.evaluate(snapshot, history)     -> RuleEvent[] {ruleId, severity, data}
-      -> scenario runner (objectives, verdict) -> feedback (translation keys, never text)
+      -> mission / exam runner -> feedback and report (translation keys, never text)
 
 Renderer reads interpolated state each frame. High-frequency state is read without
 React re-renders; Zustand holds only UI-rate state.
@@ -30,7 +30,7 @@ React re-renders; Zustand holds only UI-rate state.
 | Collisions | Own 2D box tests first; Rapier only if 3D physics is needed | The world is essentially flat; fewer moving parts |
 | State | Zustand 5 | Small, usable outside React |
 | i18n | i18next + react-i18next, typed keys | EN/DE, UI language separate from examiner language |
-| Tests | Vitest; Playwright later | Rules and physics are pure functions |
+| Tests | Vitest; Playwright in the installed Chrome | Rules and physics are pure functions |
 | Persistence | localStorage / IndexedDB | No backend |
 | Content validation | Hand-written checks now; zod if scenario files need it | Reject bad JSON at load |
 
@@ -73,24 +73,21 @@ steering limit; the live simulation is `app/driveSession.ts`, stepped once per f
 React state only receives the few values the on-screen display shows.
 
 ## Controls
-`event.code` is used so German QWERTZ keyboards behave the same. All inputs write one ControlState.
-Driving keys and C work (see README). Planned: Q/E indicators, and
-arrow keys look left/right/mirrors, Shift+left/right shoulder check, H horn, L lights, Esc pause.
+`event.code` is used so German QWERTZ keyboards behave the same. Keyboard and on-screen controls
+write the same vehicle inputs. The keys are listed in the README.
 
-## Folder structure (folders appear as they are needed)
+## Folder structure
     src/
-      app/          bootstrap, game loop, routing between modes
-      sim/          vehicle/ traffic/ world/ math/
-      rules/        one file per rule + tests
-      scenarios/    runner, schema
-      render/       scene/ cockpit/ environment/ signs/ cameras/
-      input/        keyboard, on-screen, gamepad adapters
-      ui/           hud/ controls/ menus/
-      i18n/         setup, locales/en, locales/de
-      content/      maps/ scenarios/ exam/
-    public/assets/  models, textures, audio, each with a licence entry
-    docs/           architecture, roadmap, research/, ASSETS.md
-    e2e/
+      app/          game loop, stores, mode flows (practice, mission, exam)
+      sim/          vehicle, traffic, observation, world, fixed-step loop
+      rules/        driving checks, manoeuvres, missions, exam, progress
+      render/       Three.js scene, cockpit, mirrors, environment
+      input/        keyboard and on-screen input
+      ui/           React panels and controls
+      i18n/         setup and locales
+      content/      maps, manoeuvre layouts, scenarios, exam config, car
+    e2e/            browser tests
+    docs/
 
 Unit tests sit next to the code they test.
 
@@ -99,7 +96,7 @@ Unit tests sit next to the code they test.
 |---|---|---|
 | Keyboard driving feels twitchy | High | Input ramping, speed-sensitive steering, tune early in M2 |
 | Shoulder checks and mirror use awkward on desktop | High | Glance keys plus mouse look; prototype in M3 |
-| Mirrors add three extra scene renders | High | Low-resolution targets, alternate frames, reduced detail layers |
+| Mirrors add three extra scene renders | High | Low-resolution targets and a reused shadow map; measured at 60 fps on an M4 |
 | Traffic AI grows without bound | High | Scripted, deterministic actors on lane graphs |
 | Cockpit and car assets | Medium | Build simple original geometry; CC0 assets only after per-file check |
 | German signs and DIN 1451 lettering | Medium | Draw SVGs from official definitions; verify each file and font licence |

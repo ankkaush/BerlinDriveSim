@@ -40,7 +40,7 @@ export function ProgressPanel() {
     })),
   ];
   return (
-    <div className="pointer-events-auto max-h-[60vh] w-80 max-w-full space-y-2 overflow-y-auto rounded-lg bg-slate-950/95 p-3 text-xs text-white">
+    <div className="pointer-events-auto w-80 max-w-full space-y-2 overflow-y-auto rounded-lg bg-slate-950/95 p-3 text-xs text-white">
       <p className="text-sm font-semibold">{t('progress.button', { level: at.level, xp })}</p>
       <progress className="h-1.5 w-full accent-amber-400" value={at.into} max={XP.perLevel} />
       <p className="text-white/60">{t('progress.note')}</p>

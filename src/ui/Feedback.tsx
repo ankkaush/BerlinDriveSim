@@ -42,7 +42,7 @@ export function DriveLog() {
   const { t } = useTranslation();
   const events = useHudStore((s) => s.events);
   return (
-    <div className="pointer-events-auto max-h-[45vh] w-80 max-w-full space-y-1 overflow-y-auto rounded-lg bg-slate-950/90 p-2 text-white">
+    <div className="pointer-events-auto w-80 max-w-full space-y-1 overflow-y-auto rounded-lg bg-slate-950/90 p-2 text-white">
       {events.length === 0 && <p className="p-2 text-xs">{t('log.empty')}</p>}
       {[...events].reverse().map((event) => (
         <Card key={event.id} event={event} />

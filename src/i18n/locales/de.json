@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Frühe Vorschau: kleines Viertel mit Verkehr. Eine Übungshilfe, kein Ersatz für Fahrstunden."
+    "stage": "Frühe Vorschau: kleines Viertel mit Verkehr. Eine Übungshilfe, kein Ersatz für Fahrstunden.",
+    "scene": "3D-Ansicht vom Fahrersitz"
   },
   "language": {
     "label": "Sprache der Oberfläche"

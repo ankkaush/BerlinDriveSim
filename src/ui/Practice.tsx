@@ -6,7 +6,7 @@ import { keepFocus } from './controls/press';
 import { AwardNote } from './Progress';
 
 const BUTTON = 'rounded-md border border-white/20 px-2 py-1 text-left text-sm hover:bg-white/10';
-const PANEL = 'pointer-events-auto w-80 max-w-full rounded-lg bg-slate-950/90 p-2 text-white';
+const PANEL = 'pointer-events-auto w-80 max-w-full overflow-y-auto rounded-lg bg-slate-950/90 p-2 text-white';
 
 export function PracticeMenu({ onChoose }: { onChoose: () => void }) {
   const { t } = useTranslation();
@@ -35,7 +35,7 @@ export function PracticePanel() {
   if (!active) return null;
   const errors = result?.filter((c) => !c.ok).length ?? 0;
   return (
-    <div className={`${PANEL} max-h-[55vh] space-y-2 overflow-y-auto`}>
+    <div className={`${PANEL} space-y-2`}>
       <p className="text-sm font-semibold">{t(`manoeuvre.${active}.title`)}</p>
       {/* The examiner speaks German; English learners get the meaning underneath. */}
       <p className="text-xs" lang="de">

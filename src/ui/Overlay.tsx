@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { openExam } from '../app/exam';
 import { useExamStore } from '../app/examStore';
@@ -49,10 +49,24 @@ export function Overlay() {
   const silent = useMissionStore((s) => s.active !== null && s.mode === 'exam' && !s.debrief);
   const practising = usePracticeStore((s) => s.active !== null);
   const exam = useExamStore((s) => s.phase !== 'off');
+  // The intro and the report step aside for an open menu; a running exam stays visible.
+  const examIdle = useExamStore((s) => s.phase === 'intro' || s.phase === 'report');
+  // Escape closes whatever was opened from the header. It never ends a mission or an exam.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenu(null);
+      setHelp(false);
+      setLog(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
   return (
-    <>
+    // One column: header, panels, driving controls. Panels scroll rather than cover the controls.
+    <div className="pointer-events-none absolute inset-0 flex flex-col">
       {/* Stacked on narrow windows; on very wide ones the readout sits between the two header panels. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-2 sm:p-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 p-2 sm:p-3">
         <header className="flex flex-wrap items-start justify-between gap-2">
           <div className="max-w-56 rounded-lg bg-slate-950/70 px-3 py-1.5">
             <h1 className="text-sm font-semibold text-white">{t('app.name')}</h1>
@@ -111,13 +125,13 @@ export function Overlay() {
         </div>
 
         {/* Feedback sits at the left, clear of the road ahead. */}
-        <div className="flex max-w-full flex-col gap-2 self-start">
+        <div className="flex min-h-0 max-w-full flex-col gap-2 self-start">
           {menu === 'progress' && <ProgressPanel />}
           {menu === 'practice' && <PracticeMenu onChoose={() => setMenu(null)} />}
           {menu === 'missions' && <MissionMenu onChoose={() => setMenu(null)} />}
           {mission && <MissionPanel />}
           {exam ? (
-            <ExamPanel />
+            menu && examIdle ? null : <ExamPanel />
           ) : practising ? (
             <PracticePanel />
           ) : silent ? null : (
@@ -137,13 +151,13 @@ export function Overlay() {
       </div>
 
       {controls && (
-        <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-2 sm:p-3">
+        <footer className="flex shrink-0 flex-wrap items-end justify-between gap-2 p-2 sm:p-3">
           <SteeringControl />
           <div className="ml-auto">
             <DriveControls />
           </div>
         </footer>
       )}
-    </>
+    </div>
   );
 }

@@ -6,9 +6,18 @@ A browser-based 3D practice simulator for the German Class B practical driving e
 > and it is not an official examination tool.
 
 ## Status
-Milestone 9: a small district with traffic and driving-rule checks, three missions, practice
-grounds for the five Class B basic manoeuvres, XP and badges, and a mock exam with a report.
-Interface in English or German. Testing, accessibility and hardening (Milestone 10) are still to do.
+All ten planned milestones are built: a small district with traffic and driving-rule checks, three
+missions, practice grounds for the five Class B basic manoeuvres, XP and badges, and a mock exam
+with a report. Interface in English or German. It is an early version, not a finished product.
+
+## Known limitations
+- One small district, town driving only: no country roads or Autobahn.
+- Error detection is simplified and can be wrong. It does not reproduce an examiner's judgement.
+- No safety check or technical questions, no manual gearbox, no engine or road sounds.
+- Keyboard and on-screen controls only; no wheel, pedals or game controller.
+- Tested in Chrome on an Apple M4 desktop only.
+- Exam rules reflect what was checked on 2026-12-18. A reform is planned; see
+  [research](docs/research/reform-2027.md).
 
 ## Run it
 Needs Node.js 22.12 or newer.
@@ -22,10 +31,11 @@ Open http://localhost:5173. After installation it works without an internet conn
 |---|---|
 | `npm run dev` | Development server |
 | `npm test` | Unit tests |
+| `npm run test:e2e` | Browser tests, using your installed Google Chrome |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint, including layer boundaries |
 | `npm run build` | Type check and production build |
-| `npm run check` | All of the above checks |
+| `npm run check` | Type check, lint, unit tests and build |
 
 ## Controls
 | Key | Action |
@@ -41,6 +51,7 @@ Open http://localhost:5173. After installation it works without an internet conn
 | Hold , / . | Left / right shoulder check |
 | Mouse drag | Look around |
 | C | Driver's view / outside view |
+| Esc | Close an open menu |
 | Backspace | Back to the start |
 
 To drive off: hold S, press 4, press Space, release S, then W. Every action also has an on-screen
@@ -48,6 +59,8 @@ control; pressing lower on a pedal presses it further.
 
 ## Documentation
 - [Architecture](docs/architecture.md)
+- [Testing and performance](docs/testing.md)
+- [Accessibility](docs/accessibility.md)
 - [Roadmap](docs/roadmap.md)
 - [The practice district](docs/district.md)
 - [Mock exam](docs/mock-exam.md)

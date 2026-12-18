@@ -9,7 +9,7 @@ import { keepFocus } from './controls/press';
 import { AwardNote } from './Progress';
 
 const BUTTON = 'rounded-md border border-white/20 px-2 py-1 text-left text-sm hover:bg-white/10';
-const PANEL = 'pointer-events-auto w-80 max-w-full rounded-lg bg-slate-950/90 p-2 text-white';
+const PANEL = 'pointer-events-auto w-80 max-w-full overflow-y-auto rounded-lg bg-slate-950/90 p-2 text-white';
 const MODES: MissionMode[] = ['learn', 'exam'];
 
 export function MissionMenu({ onChoose }: { onChoose: () => void }) {
@@ -77,7 +77,7 @@ export function MissionPanel() {
   if (!active) return null;
   const translate = mode === 'learn' && !i18n.language.startsWith('de');
   return (
-    <div className={`${PANEL} max-h-[45vh] space-y-2 overflow-y-auto`}>
+    <div className={`${PANEL} space-y-2`}>
       <p className="text-xs text-white/60">{t(`mission.${active}.title`)}</p>
       {instruction && (
         <div role="status">

@@ -24,15 +24,17 @@ export function Instruments() {
     <div className="flex flex-col items-center gap-1.5 text-white">
       <div className="flex items-center gap-3 rounded-lg bg-slate-950/75 px-3 py-1.5">
         <Arrow side="left" />
-        <p aria-label={t('hud.speed')} className="min-w-20 text-right tabular-nums">
+        <p className="min-w-20 text-right tabular-nums">
+          <span className="sr-only">{t('hud.speed')} </span>
           <span data-testid="speed" className="text-2xl font-semibold">
             {speedKmh}
           </span>{' '}
           <span className="text-xs text-white/70">km/h</span>
         </p>
-        <p aria-label={`${t('hud.gear')} ${gear}`} className="flex gap-1.5 font-semibold">
+        <p className="flex gap-1.5 font-semibold">
+          <span className="sr-only">{`${t('hud.gear')} ${gear}`}</span>
           {GEARS.map((g) => (
-            <span key={g} className={g === gear ? 'text-amber-300' : 'text-white/35'}>
+            <span key={g} aria-hidden className={g === gear ? 'text-amber-300' : 'text-white/35'}>
               {g}
             </span>
           ))}

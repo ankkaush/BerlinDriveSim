@@ -50,11 +50,9 @@ export function SteeringControl() {
     <div className="pointer-events-auto flex items-end gap-2">
       <Indicator side="left" />
       <div
-        role="slider"
+        // A drag control for pointers. The keyboard steers with A and D.
+        role="img"
         aria-label={t('control.wheel')}
-        aria-valuemin={-100}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(steering * 100)}
         data-testid="wheel"
         className="relative size-24 cursor-grab touch-none select-none rounded-full bg-slate-950/55 active:cursor-grabbing sm:size-36"
         onPointerDown={(event) => {

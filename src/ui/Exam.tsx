@@ -35,7 +35,7 @@ function Button({ onClick, children }: { onClick: () => void; children: string }
 function Intro() {
   const { t } = useTranslation();
   return (
-    <div className={`${PANEL} max-h-[60vh] w-96 text-xs`}>
+    <div className={`${PANEL} w-96 text-xs`}>
       <p className="text-sm font-semibold">{t('exam.title')}</p>
       <p>{t('exam.intro')}</p>
       <p className="text-white/70">{t('exam.rules', { total: rules.totalMinutes, driving: rules.drivingMinutes })}</p>
@@ -97,7 +97,7 @@ function Report({ report }: { report: ExamReport }) {
   const { t } = useTranslation();
   const tone = { critical: 'text-red-300', recorded: 'text-amber-300', noneDetected: 'text-sky-200' }[report.outcome];
   return (
-    <div role="status" className={`${PANEL} max-h-[52vh] w-96 text-xs`}>
+    <div role="status" className={`${PANEL} w-96 text-xs`}>
       <p className="text-sm font-semibold">{t('exam.report')}</p>
       <p className={`text-sm font-semibold ${tone}`}>{t(`exam.${report.outcome}`)}</p>
       <p className="text-white/70">{t('exam.note')}</p>

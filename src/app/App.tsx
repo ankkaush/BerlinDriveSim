@@ -12,7 +12,12 @@ export function App() {
   useDrivingKeys();
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-slate-950">
-      <div className="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing" {...dragLook}>
+      <div
+        role="application"
+        aria-label={t('app.scene')}
+        className="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing"
+        {...dragLook}
+      >
         <SceneBoundary
           fallback={
             <p role="alert" className="grid h-full place-items-center p-8 text-center text-white">
