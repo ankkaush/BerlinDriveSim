@@ -2,8 +2,8 @@ import { expect, open, test } from './helpers';
 
 /**
  * A budget on work per frame. Frame rate depends on the machine, the number of draw calls
- * (the main view and three mirrors) does not, much. About 660: the outer roads added 40,
- * and it was 385 before the visual upgrades.
+ * (the main view and three mirrors) does not, much. About 540 at the start; the houses and
+ * street furniture are merged into a few meshes, which keeps it there as the district grows.
  */
 test('stays within the draw-call budget', async ({ page }) => {
   await page.addInitScript(() => {
@@ -27,5 +27,5 @@ test('stays within the draw-call budget', async ({ page }) => {
     return counter.draws / 60;
   });
   expect(perFrame).toBeGreaterThan(50);
-  expect(perFrame).toBeLessThan(700);
+  expect(perFrame).toBeLessThan(650);
 });

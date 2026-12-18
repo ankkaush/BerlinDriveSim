@@ -1,6 +1,10 @@
 # Phase 3 plan: the whole district
 
-Status: **proposed 2026-12-18, not approved, nothing built.**
+Status: **approved (with solid furniture) and built 2026-12-18, awaiting review.**
+[Before and after](screenshots/phase3/).
+
+One difference from the plan below: the 30 zone did not get more trees. Trees are solid, and the only
+simulation change approved was the furniture. It has more window boxes instead.
 
 ## Goal
 Every street of the practice district reads as Berlin, to the standard of the approved

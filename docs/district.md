@@ -17,14 +17,15 @@ Roads are straight and run north-south or east-west.
 | North end (C) | Roundabout, signs 205 + 215 | Giving way, going round |
 | East of the main road | 30 zone, signs 274.1 / 274.2 | Right before left, no signs or lines |
 
-## The Berlin slice
-The first junction and its blocks are drawn in more detail (`src/render/slice/`); the rest of the
-district keeps the plainer look. The area is set in `slice/area.ts`.
+## Looks
+Houses, pavements, lamps, trees, name plates and street furniture are drawn in `src/render/city/`.
+The kind of road a house faces sets its character: shops on most ground floors of the main street,
+mostly homes in the 30 zone and on the plain streets. All shop and street names are made up.
 
-Its solid street furniture (advertising columns, cabinets, bicycle stands) is listed in
-`district.ts`, in the strip between the cycle track and the walkway. Tests check that it stays off
-the road, leaves at least 2.5 m of pavement, keeps clear of the junction and stops a car.
-Shop and street names are made up.
+Solid street furniture (advertising columns, cabinets, bicycle stands) is listed in `district.ts`,
+in the strip between the cycle track and the walkway: placed by hand around the first junction, by
+rule on the other roads. Tests check that it stays off the road, leaves at least 2.5 m of pavement,
+keeps clear of junctions, crowds nothing and stops a car.
 
 ## Outer roads
 No road ends at a barrier. Plain streets and two more 30 zone stretches close the edges into loops.

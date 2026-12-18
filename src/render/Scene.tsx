@@ -4,23 +4,15 @@ import { usePracticeStore } from '../app/practice';
 import { district } from '../app/session';
 import { SimDriver } from '../app/SimDriver';
 import { CameraRig } from './cameras/CameraRig';
-import { Buildings } from './environment/Buildings';
 import { ParkedCars } from './environment/ParkedCars';
 import { PracticeGround } from './environment/PracticeGround';
 import { Road } from './environment/Road';
 import { Signs } from './environment/Signs';
-import { StreetFurniture } from './environment/StreetFurniture';
 import { TrafficLights } from './environment/TrafficLights';
 import { Daylight } from './lighting/Daylight';
 import { RoadUsers } from './traffic';
-import { inSlice } from './slice/area';
-import { BerlinSlice } from './slice/BerlinSlice';
+import { Streetscape } from './city/Streetscape';
 import { PlayerCar } from './vehicle/PlayerCar';
-
-// The prototype area is drawn by BerlinSlice; everything else keeps the plainer look.
-const outer = (p: { x: number; z: number }) => !inSlice(p);
-const outerBuildings = district.buildings.filter(outer);
-const outerStreet = { ...district, trees: district.trees.filter(outer), lamps: district.lamps.filter(outer) };
 
 export function Scene() {
   const practice = usePracticeStore((s) => s.active);
@@ -37,10 +29,8 @@ export function Scene() {
       ) : (
         <>
           <Road district={district} />
-          <Buildings buildings={outerBuildings} neighbours={district.buildings} />
           <ParkedCars cars={district.parkedCars} />
-          <StreetFurniture district={outerStreet} />
-          <BerlinSlice district={district} />
+          <Streetscape district={district} />
           <Signs signs={district.signs} />
           <TrafficLights signals={district.signals} />
           <RoadUsers />

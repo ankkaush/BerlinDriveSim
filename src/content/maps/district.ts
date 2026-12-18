@@ -4,7 +4,7 @@
  * Widths, marking sizes and spacings are plausible values, not taken from the
  * German road design guidelines.
  */
-import type { Obb } from '../../sim/world/collision';
+import { overlaps, type Obb } from '../../sim/world/collision';
 import {
   buildLanes,
   LANE_WIDTH,
@@ -98,8 +98,9 @@ export const FURNITURE_SIZE: Record<FurnitureKind, { halfWidth: number; halfLeng
 export const FURNITURE_X = 7.6;
 
 /**
- * Around the first junction only: which arm (the road from A towards this node), how far
- * from the junction, which side as seen going away from it, and what.
+ * Around the first junction, placed by hand: which arm (the road from A towards this node),
+ * how far from the junction, which side as seen going away from it, and what. The other
+ * roads are filled by `moreFurniture`.
  */
 const FURNITURE: readonly (readonly [arm: string, along: number, side: 1 | -1, kind: FurnitureKind])[] = [
   ['S', 16, 1, 'column'],
@@ -114,6 +115,42 @@ const FURNITURE: readonly (readonly [arm: string, along: number, side: 1 | -1, k
   ['D', 22, 1, 'stands'],
   ['D', 36, -1, 'cabinet'],
 ];
+
+/** What stands along the other roads, in turn. Columns belong to the main street. */
+const ALONG_MAIN: readonly FurnitureKind[] = ['stands', 'cabinet', 'column', 'cabinet', 'stands'];
+const ALONG_SIDE: readonly FurnitureKind[] = ['cabinet', 'stands', 'stands'];
+const FURNITURE_EVERY = { main: 24, street: 34, zone30: 30 } as const;
+/** Free pavement left at each end of a road, so that nobody is hidden on the way into a junction. */
+const clearOfNode = (node: MapNode) => (node.type === 'roundabout' ? 24 : 14);
+
+/**
+ * Furniture for every road but the four at the first junction. A place is skipped if
+ * anything solid is already within a metre of it along the street.
+ */
+function moreFurniture(solid: readonly Obb[]): Furniture[] {
+  const found: Furniture[] = [];
+  let main = 0;
+  let side = 0;
+  for (const road of map.roads) {
+    if (road.a === 'A' || road.b === 'A') continue;
+    const l = lane(road.a, road.b);
+    const to = l.length - clearOfNode(l.to);
+    for (let at = clearOfNode(l.from) + 3, i = 0; at < to; at += FURNITURE_EVERY[road.kind], i++) {
+      const kind =
+        road.kind === 'main'
+          ? ALONG_MAIN[main % ALONG_MAIN.length]!
+          : ALONG_SIDE[side % ALONG_SIDE.length]!;
+      const item = { kind, ...pointOn(l, at, (i % 2 === 0 ? 1 : -1) * FURNITURE_X), heading: l.heading };
+      const size = FURNITURE_SIZE[kind];
+      const room: Obb = { ...item, halfWidth: size.halfWidth, halfLength: size.halfLength + 1 };
+      if (solid.some((o) => overlaps(room, o))) continue;
+      found.push(item);
+      if (road.kind === 'main') main++;
+      else side++;
+    }
+  }
+  return found;
+}
 
 /** Small seeded generator so the district is identical on every run. */
 function seeded(seed: number): () => number {
@@ -346,7 +383,7 @@ export function buildDistrict(seed = 7) {
     return { kind, ...pointOn(l, along, side * FURNITURE_X), heading: l.heading };
   });
 
-  return {
+  const district = {
     furniture,
     asphalt,
     surfaces,
@@ -359,6 +396,8 @@ export function buildDistrict(seed = 7) {
     barriers,
     roundabouts,
   };
+  district.furniture.push(...moreFurniture(districtObstacles(district)));
+  return district;
 }
 
 function square(node: MapNode, size: number): Rect {

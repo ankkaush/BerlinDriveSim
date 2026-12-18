@@ -1,13 +1,13 @@
-/** Pavement, tree pits, lindens, lamps, name plates and the solid street furniture. */
+/** Pavements, tree pits, lindens, lamps, name plates and the solid street furniture. */
 import { CylinderGeometry, Matrix4, MeshStandardMaterial, PlaneGeometry, SphereGeometry, TorusGeometry, BoxGeometry } from 'three';
-import { BUILDING_LINE, DIMENSIONS, type District, type Furniture } from '../../content/maps/district';
-import { ROAD_HALF_WIDTH } from '../../sim/world/roadNetwork';
+import { BUILDING_LINE, DIMENSIONS, lanes, map, type District, type Furniture } from '../../content/maps/district';
+import { ROAD_HALF_WIDTH, type Lane, type MapNode } from '../../sim/world/roadNetwork';
 import { crownGeometry, trunkGeometry } from '../environment/foliage';
 import { surfaces } from '../materials/surfaces';
 import { textures } from '../materials/textures';
 import { cell, flat, sliceArt } from './art';
 import { frame, type Batch } from './batch';
-import { inSlice } from './area';
+import { EAST_WEST, NORTH_SOUTH, STREET_NAMES } from './places';
 
 const CYCLE_EDGE = ROAD_HALF_WIDTH + DIMENSIONS.cycleWidth;
 const SLABS = { from: 8.2, to: 10.3 };
@@ -25,22 +25,30 @@ function lay(batch: Batch, material: Parameters<Batch['add']>[0], x0: number, x1
 function pavements(batch: Batch) {
   const mosaic = surfaces.mosaic();
   const granite = surfaces.granite();
-  // [axis of the arm, its direction, how far it goes, whether it has cycle tracks]
-  const arms = [
-    ['z', 1, 75, true],
-    ['z', -1, 62, true],
-    ['x', -1, 80, false],
-    ['x', 1, 62, false],
-  ] as const;
-  for (const [axis, way, extent, cycle] of arms) {
+  const roadTowards = (node: MapNode, x: number, z: number) =>
+    lanes.some((l) => l.from === node && l.dir.x === x && l.dir.z === z);
+  const lane = (from: string, to: string): Lane => lanes.find((l) => l.id === `${from}>${to}`)!;
+
+  for (const road of map.roads) {
+    const l = lane(road.a, road.b);
     for (const side of [-1, 1]) {
-      const band = (material: typeof mosaic, near: number, far: number, from: number, y: number) => {
-        const [across0, across1] = side > 0 ? [near, far] : [-far, -near];
-        const [along0, along1] = way > 0 ? [from, extent] : [-extent, -from];
-        if (axis === 'z') lay(batch, material, across0, across1, along0, along1, y);
-        else lay(batch, material, along0, along1, across0, across1, y);
+      // Away from the road's centre, on this side.
+      const out = { x: -l.dir.z * side || 0, z: l.dir.x * side || 0 };
+      /** Where a band starts, measured from a node: short of the side road, or right past it. */
+      const start = (node: MapNode, inner: number, outer: number) =>
+        roadTowards(node, out.x, out.z) ? inner : node.type === 'bend' ? -outer : 0;
+      const band = (material: typeof mosaic, near: number, far: number, inner: number, y: number) => {
+        const from = start(l.from, inner, far);
+        const to = l.length - start(l.to, inner, far);
+        const at = (along: number, across: number) => ({
+          x: l.from.x + l.dir.x * along + out.x * across,
+          z: l.from.z + l.dir.z * along + out.z * across,
+        });
+        const p = at(from, near);
+        const q = at(to, far);
+        lay(batch, material, Math.min(p.x, q.x), Math.max(p.x, q.x), Math.min(p.z, q.z), Math.max(p.z, q.z), y);
       };
-      band(mosaic, cycle ? CYCLE_EDGE : ROAD_HALF_WIDTH + 0.08, BUILDING_LINE, ROAD_HALF_WIDTH, -0.008);
+      band(mosaic, road.kind === 'main' ? CYCLE_EDGE : ROAD_HALF_WIDTH + 0.08, BUILDING_LINE, ROAD_HALF_WIDTH, -0.008);
       band(granite, SLABS.from, SLABS.to, SLABS.from, -0.002);
     }
   }
@@ -51,7 +59,7 @@ function trees(batch: Batch, district: District) {
   const leaves = ['#6f9a3c', '#83a945', '#628c38'].map(
     (color) => new MeshStandardMaterial({ color, vertexColors: true, roughness: 1 }),
   );
-  district.trees.filter(inSlice).forEach((t, i) => {
+  district.trees.forEach((t, i) => {
     const at = frame(t.x, t.z, i * 2.4);
     batch.add(bark, trunkGeometry().scale(1, 1.15, 1), at, true);
     // Lindens: an upright crown, raised so that lights and signs stay in view below it.
@@ -69,7 +77,7 @@ function trees(batch: Batch, district: District) {
 function lamps(batch: Batch, district: District) {
   const iron = flat('#26392f', 0.45, 0.5);
   const glow = flat('#efe9d4', 0.2);
-  for (const lamp of district.lamps.filter(inSlice)) {
+  for (const lamp of district.lamps) {
     const at = frame(lamp.x, lamp.z, lamp.heading);
     batch.add(iron, new CylinderGeometry(0.13, 0.17, 0.7, 10).translate(0, 0.35, 0), at, true);
     batch.add(iron, new CylinderGeometry(0.055, 0.085, 3.8, 10).translate(0, 2.55, 0), at, true);
@@ -80,17 +88,27 @@ function lamps(batch: Batch, district: District) {
   }
 }
 
-function namePlates(batch: Batch) {
+/** Plates on the corner houses of every junction, one for each street. */
+function namePlates(batch: Batch, district: District) {
   const art = sliceArt();
   const line = BUILDING_LINE - 0.28;
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      const along = BUILDING_LINE + 1.4;
-      const plate = (name: number, x: number, z: number, turn: number) => {
-        batch.add(art.names, cell(1.9, 0.42, 0, name, 1, 2), frame(x, z, turn).premultiply(new Matrix4().makeTranslation(0, 3.6, 0)));
-      };
-      plate(0, sx * line, sz * along, (-sx * Math.PI) / 2);
-      plate(1, sx * along, sz * line, sz > 0 ? Math.PI : 0);
+  const along = BUILDING_LINE + 1.4;
+  const houseAt = (x: number, z: number) =>
+    district.buildings.some((b) => Math.abs(x - b.x) < b.width / 2 && Math.abs(z - b.z) < b.depth / 2);
+  /** On a wall facing (nx, nz), if there is a house there to carry it. */
+  const plate = (street: string | undefined, x: number, z: number, nx: number, nz: number) => {
+    if (!street || !houseAt(x - nx * 0.6, z - nz * 0.6)) return;
+    const face = cell(1.9, 0.42, 0, STREET_NAMES.indexOf(street), 1, STREET_NAMES.length);
+    const at = frame(x, z, Math.atan2(nx, nz)).premultiply(new Matrix4().makeTranslation(0, 3.6, 0));
+    batch.add(art.names, face, at);
+  };
+  for (const node of map.nodes) {
+    if (node.type === 'bend' || node.type === 'end') continue;
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        plate(NORTH_SOUTH[node.x], node.x + sx * line, node.z + sz * along, -sx, 0);
+        plate(EAST_WEST[node.z], node.x + sx * along, node.z + sz * line, 0, -sz);
+      }
     }
   }
 }
@@ -146,6 +164,6 @@ export function street(batch: Batch, district: District): void {
   pavements(batch);
   trees(batch, district);
   lamps(batch, district);
-  namePlates(batch);
+  namePlates(batch, district);
   district.furniture.forEach((item, i) => furnish(batch, item, i));
 }

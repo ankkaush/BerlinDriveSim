@@ -3,6 +3,7 @@
  * Original work; the business names are made up.
  */
 import { CanvasTexture, DoubleSide, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, type Material } from 'three';
+import { STREET_NAMES } from './places';
 
 type G = CanvasRenderingContext2D;
 
@@ -32,12 +33,13 @@ function glass(g: G, x: number, y: number, w: number, h: number) {
   g.fillRect(x, y, w, h);
 }
 
-const text = (g: G, value: string, x: number, y: number, size: number, color: string, weight = 700) => {
+/** Centred; squeezed to `max` pixels if it would be wider. */
+const text = (g: G, value: string, x: number, y: number, size: number, color: string, weight = 700, max?: number) => {
   g.fillStyle = color;
   g.font = `${weight} ${size}px Georgia, 'Times New Roman', serif`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillText(value, x, y);
+  g.fillText(value, x, y, max);
 };
 
 /** A plane showing one cell of a picture sheet. */
@@ -81,7 +83,7 @@ function windowSheet() {
   });
 }
 
-type Kind = 'bread' | 'boxes' | 'bottles' | 'cafe' | 'flowers' | 'books';
+type Kind = 'bread' | 'boxes' | 'bottles' | 'cafe' | 'flowers' | 'books' | 'fruit' | 'clothes';
 
 const oval = (g: G, color: string, x: number, y: number, rx: number, ry: number) => {
   g.fillStyle = color;
@@ -136,6 +138,28 @@ function display(g: G, kind: Kind, goods: readonly string[], x: number, y: numbe
         rect(g, 'rgba(255,255,255,0.55)', cx + 1, y + top - 28, 13, 11);
       }
     });
+  } else if (kind === 'fruit') {
+    [92, 162, 232].forEach((top, row) => {
+      for (let n = 0; n < 4; n++) {
+        const left = x + 6 + n * 77;
+        rect(g, '#9c7a4e', left, y + top - 28, 70, 28);
+        for (let k = 0; k < 9; k++) oval(g, colour(n + row), left + 9 + (k % 5) * 13, y + top - 30 - (k > 4 ? 10 : 0), 8, 8);
+        rect(g, 'rgba(0,0,0,0.25)', left, y + top - 16, 70, 3);
+      }
+    });
+  } else if (kind === 'clothes') {
+    rect(g, '#4a3f38', x, y + 24, 314, 4);
+    for (const [n, cx] of [46, 118, 196, 268].entries()) {
+      oval(g, '#d9c7b4', x + cx, y + 70, 12, 15);
+      g.fillStyle = colour(n);
+      g.beginPath();
+      g.moveTo(x + cx - 14, y + 88);
+      g.lineTo(x + cx + 14, y + 88);
+      g.lineTo(x + cx + 32, y + 186);
+      g.lineTo(x + cx - 32, y + 186);
+      g.fill();
+      rect(g, '#3b3430', x + cx - 3, y + 186, 6, 42);
+    }
   } else if (kind === 'boxes') {
     [90, 160, 228].forEach((top, row) => {
       shelf(top);
@@ -166,17 +190,23 @@ export const SHOPS = [
   { name: 'Café Morgenrot', kind: 'cafe' as Kind, paint: '#7c2f2b', goods: ['#e9ddc4', '#c98f5a', '#8a5a3a'] },
   { name: 'Blumen Winkler', kind: 'flowers' as Kind, paint: '#2f4d3a', goods: ['#d8546a', '#e9c23f', '#8a6fc0'] },
   { name: 'Buchladen Ostwind', kind: 'books' as Kind, paint: '#2d2d30', goods: ['#a4483a', '#3b6a8c', '#c9b583'] },
+  { name: 'Obst & Gemüse Gartenkorb', kind: 'fruit' as Kind, paint: '#3d5a2e', goods: ['#e08a2c', '#c2362f', '#8cae3b'] },
+  { name: 'Schneiderei Fadenlauf', kind: 'clothes' as Kind, paint: '#4b3a5e', goods: ['#a63d52', '#2f6b7a', '#c69a3f'] },
+  { name: 'Schreibwaren Tintenfass', kind: 'books' as Kind, paint: '#1f4a5c', goods: ['#e2c14d', '#c85b3c', '#e9e4d6'] },
+  { name: 'Weinhaus Rebstock', kind: 'bottles' as Kind, paint: '#4a1f2b', goods: ['#57202d', '#2f4a32', '#b08a3a'] },
+  { name: 'Eisdiele Polarstern', kind: 'cafe' as Kind, paint: '#3f7f8c', goods: ['#f3d6e0', '#d9a679', '#cfe3d6'] },
+  { name: 'Optik Weitblick', kind: 'boxes' as Kind, paint: '#d9d5cb', goods: ['#3c4650', '#8a6a4a', '#5b7a8c'] },
 ] as const;
 
 function shopSheet() {
-  return canvasTexture(1024, 1152, (g) => {
+  return canvasTexture(1024, (SHOPS.length / 2) * 384, (g) => {
     SHOPS.forEach((shop, i) => {
       const x = (i % 2) * 512;
       const y = Math.floor(i / 2) * 384;
-      const light = shop.paint === '#e9e6dd';
+      const light = shop.paint === '#e9e6dd' || shop.paint === '#d9d5cb';
       rect(g, shop.paint, x, y, 512, 384);
       rect(g, 'rgba(0,0,0,0.25)', x + 14, y + 14, 484, 66);
-      text(g, shop.name, x + 256, y + 48, 40, light ? '#7a1f24' : '#f6efdc');
+      text(g, shop.name, x + 256, y + 48, 40, light ? '#7a1f24' : '#f6efdc', 700, 460);
       // display window on the left, glazed door on the right
       glass(g, x + 22, y + 96, 330, 236);
       glass(g, x + 374, y + 96, 116, 270);
@@ -235,10 +265,8 @@ function posterSheet() {
   });
 }
 
-export const STREET_NAMES = ['Morgensternstraße', 'Rotbuchenstraße'] as const;
-
 function nameSheet() {
-  return canvasTexture(512, 224, (g) => {
+  return canvasTexture(512, STREET_NAMES.length * 112, (g) => {
     STREET_NAMES.forEach((name, i) => {
       rect(g, '#f4f3ee', 0, i * 112, 512, 112);
       rect(g, '#17181a', 0, i * 112, 512, 6);
