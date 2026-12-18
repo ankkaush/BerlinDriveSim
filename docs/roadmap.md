@@ -20,6 +20,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 |---|---|---|
 | 1 | Visual foundation: lighting, sky, materials, cars, trees, buildings, cockpit | **Approved 2026-12-18** |
 | 2 | Berlin slice: first junction and its blocks ([plan](phase2-plan.md)) | **Approved** 2026-12-18 |
+| 3 | Whole district ([plan](phase3-plan.md)) | Plan proposed 2026-12-18 |
 
 Recommended change: draft the scenario and rule-event formats during M4-M5, so M7 does not
 force a rewrite. Manual gearbox is a later addition after M6.
