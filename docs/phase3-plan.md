@@ -1,6 +1,6 @@
 # Phase 3 plan: the whole district
 
-Status: **approved (with solid furniture) and built 2026-12-18, awaiting review.**
+Status: **built (with solid furniture) and approved 2026-12-18.**
 [Before and after](screenshots/phase3/).
 
 One difference from the plan below: the 30 zone did not get more trees. Trees are solid, and the only
