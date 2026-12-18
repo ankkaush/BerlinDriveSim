@@ -7,7 +7,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | 1 | Foundation and first 3D scene | **Done 2026-12-18** |
 | 2 | Drivable vehicle | **Done 2026-12-18** (speedometer and basic collisions included) |
 | 3 | Cockpit and controls | **Done 2026-12-18** (mirrors, indicators, glances, on-screen controls) |
-| 4 | Road environment | Lane graph, junctions, lights, markings, first set of German signs |
+| 4 | Road environment | **Done 2026-12-18** (see [district](district.md)) |
 | 5 | Traffic and rules | Right-before-left, red light, stop sign, speed, zebra crossing detected and tested |
 | 6 | Manoeuvres | The class B basic manoeuvres (research tolerances first) |
 | 7 | Scenarios and feedback | JSON missions, EN/DE explanations |

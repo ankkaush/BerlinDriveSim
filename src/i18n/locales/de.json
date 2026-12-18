@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Frühe Vorschau: Bedienung und Verkehrsbeobachtung. Eine Übungshilfe, kein Ersatz für Fahrstunden."
+    "stage": "Frühe Vorschau: freies Fahren in einem kleinen Viertel. Eine Übungshilfe, kein Ersatz für Fahrstunden."
   },
   "language": {
     "label": "Sprache der Oberfläche"

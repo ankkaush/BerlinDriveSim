@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Early preview: controls and observation practice. A practice aid, not a replacement for driving lessons."
+    "stage": "Early preview: free driving in a small district. A practice aid, not a replacement for driving lessons."
   },
   "language": {
     "label": "Interface language"

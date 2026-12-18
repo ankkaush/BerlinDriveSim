@@ -1,0 +1,36 @@
+{
+  "nodes": [
+    { "id": "S", "x": 0, "z": 90, "type": "end" },
+    { "id": "A", "x": 0, "z": 0, "type": "signals" },
+    { "id": "B", "x": 0, "z": -120, "type": "priority" },
+    { "id": "C", "x": 0, "z": -240, "type": "roundabout" },
+    { "id": "N", "x": 0, "z": -310, "type": "end" },
+    { "id": "WA", "x": -80, "z": 0, "type": "end" },
+    { "id": "WC", "x": -80, "z": -240, "type": "end" },
+    { "id": "D", "x": 130, "z": 0, "type": "rightBeforeLeft" },
+    { "id": "E", "x": 130, "z": -120, "type": "rightBeforeLeft" },
+    { "id": "F", "x": 130, "z": -240, "type": "rightBeforeLeft" },
+    { "id": "XD", "x": 195, "z": 0, "type": "end" },
+    { "id": "XE", "x": 195, "z": -120, "type": "end" },
+    { "id": "XF", "x": 195, "z": -240, "type": "end" }
+  ],
+  "roads": [
+    { "a": "S", "b": "A", "kind": "main" },
+    { "a": "A", "b": "B", "kind": "main" },
+    { "a": "B", "b": "C", "kind": "main" },
+    { "a": "C", "b": "N", "kind": "main" },
+    { "a": "WA", "b": "A", "kind": "street" },
+    { "a": "WC", "b": "C", "kind": "street" },
+    { "a": "A", "b": "D", "kind": "zone30" },
+    { "a": "B", "b": "E", "kind": "zone30" },
+    { "a": "C", "b": "F", "kind": "zone30" },
+    { "a": "D", "b": "E", "kind": "zone30" },
+    { "a": "E", "b": "F", "kind": "zone30" },
+    { "a": "D", "b": "XD", "kind": "zone30" },
+    { "a": "E", "b": "XE", "kind": "zone30" },
+    { "a": "F", "b": "XF", "kind": "zone30" }
+  ],
+  "stopApproaches": [{ "at": "B", "from": "E" }],
+  "zebras": [{ "a": "A", "b": "B", "distance": 62 }],
+  "start": { "a": "S", "b": "A", "distance": 30 }
+}

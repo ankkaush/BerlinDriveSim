@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { START_POSE } from '../content/maps/street';
+import { START_POSE } from '../content/maps/district';
 import { COMPACT_AUTOMATIC } from '../sim/vehicle/params';
 import { DriveSession } from './driveSession';
 

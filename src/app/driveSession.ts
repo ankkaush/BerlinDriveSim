@@ -21,6 +21,8 @@ export class DriveSession {
   private previous: VehicleState;
   private current: VehicleState;
   private accumulator = 0;
+  /** Simulated seconds since the start; traffic lights follow it. */
+  time = 0;
   /** Interpolated state for drawing. */
   view: VehicleState;
 
@@ -46,6 +48,7 @@ export class DriveSession {
     let hit = false;
     for (let i = 0; i < steps; i++) {
       this.previous = this.current;
+      this.time += SIM_STEP_SECONDS;
       const result = driveStep(this.current, input, this.params, this.obstacles, SIM_STEP_SECONDS);
       this.current = result.state;
       if (result.impact !== null && result.impact > IMPACT_REPORT_SPEED) hit = true;
@@ -81,5 +84,6 @@ export class DriveSession {
   reset() {
     this.previous = this.current = this.view = createVehicle(this.start);
     this.accumulator = 0;
+    this.time = 0;
   }
 }

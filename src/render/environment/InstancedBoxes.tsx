@@ -1,9 +1,9 @@
-import { useLayoutEffect, useRef } from 'react';
-import { InstancedMesh, Object3D } from 'three';
+import { Instanced, type Placement } from './Instanced';
 
 export interface Box {
   position: [number, number, number];
   size: [number, number, number];
+  heading?: number;
 }
 
 /** Many boxes of one material in a single draw call. */
@@ -18,30 +18,15 @@ export function InstancedBoxes({
   roughness?: number;
   castShadow?: boolean;
 }) {
-  const ref = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const mesh = ref.current;
-    if (!mesh) return;
-    const dummy = new Object3D();
-    boxes.forEach((box, i) => {
-      dummy.position.set(...box.position);
-      dummy.scale.set(...box.size);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [boxes]);
-
+  const items: Placement[] = boxes.map((b) => ({
+    position: b.position,
+    scale: b.size,
+    ...(b.heading !== undefined && { heading: b.heading }),
+  }));
   return (
-    <instancedMesh
-      ref={ref}
-      args={[undefined, undefined, boxes.length]}
-      castShadow={castShadow}
-      receiveShadow
-    >
+    <Instanced items={items} castShadow={castShadow}>
       <boxGeometry />
       <meshStandardMaterial color={color} roughness={roughness} />
-    </instancedMesh>
+    </Instanced>
   );
 }

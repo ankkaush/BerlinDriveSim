@@ -1,57 +1,57 @@
 import { useMemo } from 'react';
-import { BUILDING_LINE, STREET, type Building } from '../../content/maps/street';
+import type { Building } from '../../content/maps/district';
 import { InstancedBoxes, type Box } from './InstancedBoxes';
 
-const DEPTH = 10;
+const STOREY = 3.2;
+const BAY = 2.4;
 
 export function Buildings({ buildings }: { buildings: Building[] }) {
-  const { windows, frames, plinths, cornices } = useMemo(() => {
+  const parts = useMemo(() => {
+    const walls = new Map<string, Box[]>();
     const windows: Box[] = [];
     const frames: Box[] = [];
     const plinths: Box[] = [];
     const cornices: Box[] = [];
     for (const b of buildings) {
-      const face = b.side * BUILDING_LINE;
-      const proud = (d: number) => face - b.side * d;
-      plinths.push({ position: [proud(0.03), 1.6, b.z], size: [0.06, 3.2, b.length - 0.15] });
-      cornices.push({ position: [proud(0.2), b.height, b.z], size: [0.5, 0.35, b.length] });
-      const columns = Math.floor((b.length - 1.2) / 2.4);
-      const first = b.z - ((columns - 1) * 2.4) / 2;
-      for (let y = 1.7; y < b.height - 1; y += 3.2) {
+      const list = walls.get(b.color) ?? [];
+      list.push({ position: [b.x, b.height / 2, b.z], size: [b.width, b.height, b.depth] });
+      walls.set(b.color, list);
+
+      // The street face, described as "along" it and "out" from it.
+      const facesX = b.front.x !== 0;
+      const length = facesX ? b.depth : b.width;
+      const half = (facesX ? b.width : b.depth) / 2;
+      const place = (along: number, y: number, out: number, w: number, h: number, d: number): Box => ({
+        position: facesX
+          ? [b.x + b.front.x * (half + out), y, b.z + along]
+          : [b.x + along, y, b.z + b.front.z * (half + out)],
+        size: facesX ? [d, h, w] : [w, h, d],
+      });
+
+      plinths.push(place(0, 1.6, 0.03, length - 0.15, 3.2, 0.06));
+      cornices.push(place(0, b.height, 0.2, length, 0.35, 0.5));
+      const columns = Math.floor((length - 1.2) / BAY);
+      const first = -((columns - 1) * BAY) / 2;
+      for (let y = 1.7; y < b.height - 1; y += STOREY) {
         for (let c = 0; c < columns; c++) {
-          const z = first + c * 2.4;
-          frames.push({ position: [proud(0.08), y, z], size: [0.06, 1.85, 1.25] });
-          windows.push({ position: [proud(0.12), y, z], size: [0.04, 1.65, 1.05] });
+          const along = first + c * BAY;
+          frames.push(place(along, y, 0.08, 1.25, 1.85, 0.06));
+          windows.push(place(along, y, 0.12, 1.05, 1.65, 0.04));
         }
       }
     }
-    return { windows, frames, plinths, cornices };
+    return { walls: [...walls], windows, frames, plinths, cornices };
   }, [buildings]);
 
   return (
     <group>
-      {buildings.map((b) => (
-        <mesh
-          key={`${b.side}:${b.z}`}
-          position={[b.side * (BUILDING_LINE + DEPTH / 2), b.height / 2, b.z]}
-          castShadow
-          receiveShadow
-        >
-          <boxGeometry args={[DEPTH, b.height, b.length - 0.04]} />
-          <meshStandardMaterial color={b.color} roughness={0.95} />
-        </mesh>
+      {parts.walls.map(([color, boxes]) => (
+        <InstancedBoxes key={color} boxes={boxes} color={color} roughness={0.95} castShadow />
       ))}
-      <InstancedBoxes boxes={plinths} color="#77716a" />
-      <InstancedBoxes boxes={cornices} color="#e6e1d6" castShadow />
-      <InstancedBoxes boxes={frames} color="#f0eee8" />
-      <InstancedBoxes boxes={windows} color="#2b3a47" roughness={0.25} />
-      {/* walls closing both ends of the street */}
-      {[STREET.zEnd - 6, STREET.zStart + 6].map((z) => (
-        <mesh key={z} position={[0, 8, z]}>
-          <boxGeometry args={[BUILDING_LINE * 2 + DEPTH * 2, 16, 10]} />
-          <meshStandardMaterial color="#c2b8a6" />
-        </mesh>
-      ))}
+      <InstancedBoxes boxes={parts.plinths} color="#77716a" />
+      <InstancedBoxes boxes={parts.cornices} color="#e6e1d6" castShadow />
+      <InstancedBoxes boxes={parts.frames} color="#f0eee8" />
+      <InstancedBoxes boxes={parts.windows} color="#2b3a47" roughness={0.25} />
     </group>
   );
 }

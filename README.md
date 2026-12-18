@@ -6,9 +6,10 @@ A browser-based 3D practice simulator for the German Class B practical driving e
 > and it is not an official examination tool.
 
 ## Status
-Milestone 3: a drivable automatic car on one street with indicators, working mirrors, shoulder
-checks, on-screen controls, an observation log and an English/German interface. There are no road
-signs, traffic, rules or scoring yet.
+Milestone 4: free driving in a small district with traffic lights, a priority road with a stop
+junction, a roundabout, a zebra crossing and a right-before-left 30 zone. Indicators, mirrors,
+shoulder checks, on-screen controls and an English/German interface are in place. There is no
+traffic, rule checking or scoring yet.
 
 ## Run it
 Needs Node.js 22.12 or newer.
@@ -49,6 +50,7 @@ control; pressing lower on a pedal presses it further.
 ## Documentation
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
+- [The practice district](docs/district.md)
 - [Vehicle physics](docs/vehicle-physics.md)
 - [Controls, mirrors and observation](docs/controls-and-observation.md)
 - [Research](docs/research/README.md)
