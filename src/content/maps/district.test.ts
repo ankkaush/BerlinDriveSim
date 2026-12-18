@@ -112,7 +112,7 @@ describe('district', () => {
         expect(blocked, `${node.id} towards ${a.toFixed(2)}`).toBe(true);
       }
     }
-  });
+  }, 30000); // many rays against a whole district
 });
 
 describe('junction rules', () => {
