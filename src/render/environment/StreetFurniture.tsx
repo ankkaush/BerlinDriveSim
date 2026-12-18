@@ -1,7 +1,11 @@
 import { useMemo } from 'react';
 import type { District } from '../../content/maps/district';
+import { textures } from '../materials/textures';
+import { crownGeometry, trunkGeometry } from './foliage';
 import { Instanced, type Placement } from './Instanced';
 import { InstancedBoxes, type Box } from './InstancedBoxes';
+
+const LEAVES = ['#6d9a46', '#7fa64e', '#5c8a40', '#8aa552', '#668f48'];
 
 export function StreetFurniture({ district }: { district: District }) {
   const parts = useMemo(() => {
@@ -28,8 +32,17 @@ export function StreetFurniture({ district }: { district: District }) {
       }
     }
     return {
-      trunks: at(district.trees, 1.4),
-      crowns: at(district.trees, 3.9),
+      trunks: at(district.trees, 0),
+      // Each tree is turned and sized a little differently.
+      crowns: district.trees.map((t, i): Placement => {
+        const scale = 1.05 + ((i * 37) % 11) / 40;
+        return {
+          position: [t.x, 3.95 + ((i * 13) % 5) / 14, t.z],
+          heading: i * 2.4,
+          scale: [scale, scale * (0.95 + ((i * 7) % 4) / 20), scale],
+          tint: LEAVES[(i * 3) % LEAVES.length]!,
+        };
+      }),
       posts: at(district.lamps, 2.75),
       heads,
       boards,
@@ -37,15 +50,18 @@ export function StreetFurniture({ district }: { district: District }) {
     };
   }, [district]);
 
+  const crown = useMemo(() => crownGeometry(), []);
+  const trunk = useMemo(() => trunkGeometry(), []);
+
   return (
     <group>
       <Instanced items={parts.trunks} castShadow>
-        <cylinderGeometry args={[0.13, 0.18, 2.8, 8]} />
-        <meshStandardMaterial color="#5b4634" />
+        <primitive object={trunk} attach="geometry" />
+        <meshStandardMaterial color="#6e5844" map={textures.plaster()} />
       </Instanced>
       <Instanced items={parts.crowns} castShadow>
-        <icosahedronGeometry args={[1.25, 1]} />
-        <meshStandardMaterial color="#4f7a3a" flatShading />
+        <primitive object={crown} attach="geometry" />
+        <meshStandardMaterial vertexColors roughness={1} />
       </Instanced>
       <Instanced items={parts.posts} castShadow>
         <cylinderGeometry args={[0.07, 0.1, 5.5, 8]} />

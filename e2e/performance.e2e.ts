@@ -2,7 +2,8 @@ import { expect, open, test } from './helpers';
 
 /**
  * A budget on work per frame. Frame rate depends on the machine, the number of draw calls
- * (the main view and three mirrors) does not, much. About 385 when this was written.
+ * (the main view and three mirrors) does not, much. About 520: it was 385 before
+ * the visual upgrade added textured surfaces, building detail and a many-part car.
  */
 test('stays within the draw-call budget', async ({ page }) => {
   await page.addInitScript(() => {
@@ -26,5 +27,5 @@ test('stays within the draw-call budget', async ({ page }) => {
     return counter.draws / 60;
   });
   expect(perFrame).toBeGreaterThan(50);
-  expect(perFrame).toBeLessThan(500);
+  expect(perFrame).toBeLessThan(650);
 });

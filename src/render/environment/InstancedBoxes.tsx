@@ -1,3 +1,4 @@
+import type { Material } from 'three';
 import { Instanced, type Placement } from './Instanced';
 
 export interface Box {
@@ -9,12 +10,15 @@ export interface Box {
 /** Many boxes of one material in a single draw call. */
 export function InstancedBoxes({
   boxes,
-  color,
+  color = '#ffffff',
+  material,
   roughness = 0.9,
   castShadow = false,
 }: {
   boxes: Box[];
-  color: string;
+  color?: string;
+  /** A prepared material, used instead of colour and roughness. */
+  material?: Material;
   roughness?: number;
   castShadow?: boolean;
 }) {
@@ -26,7 +30,11 @@ export function InstancedBoxes({
   return (
     <Instanced items={items} castShadow={castShadow}>
       <boxGeometry />
-      <meshStandardMaterial color={color} roughness={roughness} />
+      {material ? (
+        <primitive object={material} attach="material" />
+      ) : (
+        <meshStandardMaterial color={color} roughness={roughness} />
+      )}
     </Instanced>
   );
 }

@@ -30,11 +30,16 @@ Measured 2026-12-18 on an Apple M4, Chrome, 1440×900 at device scale 2:
 
 | Measure | Result |
 |---|---|
-| Frame time | 16.7 ms median, about 17 ms at the 95th percentile (60 fps, the display limit) |
-| First 3D draw from a local server | about 0.3 s |
-| Draw calls per frame, main view and three mirrors | about 385 |
-| 20 rounds between practice ground and district | no growth in GPU objects; JS heap levelled at 16 MB |
+| Frame time, frame rate capped as normal | 16.7 ms median and 95th percentile (60 fps), also at 1920×1200 |
+| Frame time, uncapped, 1440×900 | 5 ms median, 8 ms at the 95th percentile (3 ms before the visual upgrade) |
+| Frame time, uncapped, 1920×1200 | 8 ms median, 10 ms at the 95th percentile |
+| First frame, which prepares textures and shaders | about 0.45 s |
+| Draw calls per frame, main view and three mirrors | about 520 (385 before) |
+| Triangles per frame, including mirrors and shadows | about 2.3 million (0.6 million before) |
 
-No rendering changes were made, since there was nothing to fix on this machine. Slower computers
-have not been measured. Likely first steps there: draw mirrors every other frame, merge the meshes
-of moving cars, lower the shadow map size. The bundle is one file, about 370 kB gzipped.
+Slower computers have not been measured. Likely first steps there: draw mirrors every other frame,
+lower the shadow map size, drop window detail in the mirrors. Memory growth over repeated rounds was
+last measured before the visual upgrade. The bundle is one file, about 380 kB gzipped.
+
+## Visual comparison
+[Before and after the visual upgrade](screenshots/phase1/), from the same positions.

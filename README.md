@@ -14,6 +14,7 @@ with a report. Interface in English or German. It is an early version, not a fin
 - One small district, town driving only: no country roads or Autobahn.
 - Error detection is simplified and can be wrong. It does not reproduce an examiner's judgement.
 - No safety check or technical questions, no manual gearbox, no engine or road sounds.
+- Stylised graphics: textures and models are made in code. People and cyclists are very simple.
 - Keyboard and on-screen controls only; no wheel, pedals or game controller.
 - Tested in Chrome on an Apple M4 desktop only.
 - Exam rules reflect what was checked on 2026-12-18. A reform is planned; see

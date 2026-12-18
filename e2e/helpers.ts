@@ -21,6 +21,17 @@ export { expect };
 export async function open(page: Page) {
   await page.goto('/');
   await expect(page.locator('canvas')).toBeVisible();
+  // The first frame prepares textures and shaders and takes a moment. Keys pressed during it
+  // would be down and up again before the simulation saw them.
+  await page.evaluate(async () => {
+    let smooth = 0;
+    let last = performance.now();
+    while (smooth < 5) {
+      const now = await new Promise<number>(requestAnimationFrame);
+      smooth = now - last < 100 ? smooth + 1 : 0;
+      last = now;
+    }
+  });
 }
 
 export const button = (page: Page, name: string | RegExp) =>

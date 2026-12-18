@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { InstancedMesh, Object3D } from 'three';
+import { Color, InstancedMesh, Object3D } from 'three';
 
 export interface Placement {
   position: [number, number, number];
@@ -8,6 +8,8 @@ export interface Placement {
   /** Radians around the object's own z axis. */
   roll?: number;
   scale?: [number, number, number];
+  /** Multiplies the material colour, for variety between copies. */
+  tint?: string;
 }
 
 /** Many copies of one shape and material in a single draw call. */
@@ -32,7 +34,9 @@ export function Instanced({
       dummy.scale.set(...(item.scale ?? [1, 1, 1]));
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (item.tint) mesh.setColorAt(i, new Color(item.tint));
     });
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
   }, [items]);

@@ -1,48 +1,46 @@
-/** The simple car shape of CarShell, instanced because there are many parked cars. */
+/** The same car as CarShell, instanced because there are many parked ones. */
 import { useMemo } from 'react';
 import type { ParkedCar } from '../../content/maps/district';
+import { carParts, paintMaterial } from '../vehicle/carModel';
+import { contactGeometry, contactMaterial } from './contactShadows';
 import { Instanced, type Placement } from './Instanced';
-import { InstancedBoxes, type Box } from './InstancedBoxes';
 
 export function ParkedCars({ cars }: { cars: ParkedCar[] }) {
-  const parts = useMemo(() => {
-    const offset = (c: ParkedCar, x: number, y: number, z: number): [number, number, number] => [
-      c.x + x * Math.cos(c.heading) + z * Math.sin(c.heading),
-      y,
-      c.z - x * Math.sin(c.heading) + z * Math.cos(c.heading),
-    ];
-    const box = (c: ParkedCar, y: number, z: number, size: Box['size']): Box => ({
-      position: offset(c, 0, y, z),
-      size,
-      heading: c.heading,
-    });
-    const paint = new Map<string, Box[]>();
-    for (const c of cars) {
-      const list = paint.get(c.color) ?? [];
-      list.push(box(c, 0.66, 0, [1.8, 0.62, 4.35]), box(c, 1.5, 0.4, [1.6, 0.07, 1.8]));
-      paint.set(c.color, list);
-    }
-    const wheels: Placement[] = cars.flatMap((c) =>
-      [-0.82, 0.82].flatMap((x) =>
-        [-1.4, 1.4].map((z) => ({
-          position: offset(c, x, 0.33, z),
-          heading: c.heading,
-          roll: Math.PI / 2,
-        })),
-      ),
-    );
-    return { paint: [...paint], glass: cars.map((c) => box(c, 1.22, 0.35, [1.62, 0.5, 2.1])), wheels };
+  const layout = useMemo(() => {
+    const place = (list: ParkedCar[]): Placement[] =>
+      list.map((c) => ({ position: [c.x, 0, c.z], heading: c.heading }));
+    const colors = [...new Set(cars.map((c) => c.color))];
+    return {
+      all: place(cars),
+      painted: colors.map((color) => ({
+        color,
+        material: paintMaterial(color),
+        items: place(cars.filter((c) => c.color === color)),
+      })),
+      shadows: cars.map((c): Placement => ({ position: [c.x, 0.016, c.z], heading: c.heading, scale: [2.5, 1, 5.1] })),
+    };
   }, [cars]);
 
   return (
     <group>
-      {parts.paint.map(([color, boxes]) => (
-        <InstancedBoxes key={color} boxes={boxes} color={color} roughness={0.35} castShadow />
-      ))}
-      <InstancedBoxes boxes={parts.glass} color="#6d8494" roughness={0.15} castShadow />
-      <Instanced items={parts.wheels}>
-        <cylinderGeometry args={[0.33, 0.33, 0.24, 18]} />
-        <meshStandardMaterial color="#151515" roughness={0.9} />
+      {carParts().map((part) =>
+        part.material ? (
+          <Instanced key={part.name} items={layout.all} castShadow={part.shadow}>
+            <primitive object={part.geometry} attach="geometry" dispose={null} />
+            <primitive object={part.material} attach="material" dispose={null} />
+          </Instanced>
+        ) : (
+          layout.painted.map(({ color, material, items }) => (
+            <Instanced key={color} items={items} castShadow>
+              <primitive object={part.geometry} attach="geometry" dispose={null} />
+              <primitive object={material} attach="material" />
+            </Instanced>
+          ))
+        ),
+      )}
+      <Instanced items={layout.shadows}>
+        <primitive object={contactGeometry} attach="geometry" dispose={null} />
+        <primitive object={contactMaterial()} attach="material" dispose={null} />
       </Instanced>
     </group>
   );

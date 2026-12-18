@@ -15,6 +15,11 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | 9 | Mock exam | **Done 2026-12-18** (see [mock exam](mock-exam.md)) |
 | 10 | Hardening | **Done 2026-12-18** (see [testing](testing.md), [accessibility](accessibility.md)) |
 
+## After the milestones
+| Phase | Scope | State |
+|---|---|---|
+| 1 | Visual foundation: lighting, sky, materials, cars, trees, buildings, cockpit | **Built 2026-12-18**, awaiting review |
+
 Recommended change: draft the scenario and rule-event formats during M4-M5, so M7 does not
 force a rewrite. Manual gearbox is a later addition after M6.
 

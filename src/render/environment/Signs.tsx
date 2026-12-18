@@ -30,7 +30,8 @@ export function Signs({ signs }: { signs: Sign[] }) {
             <group key={code} position={[0, TOP - i * PLATE, 0.05]}>
               <mesh>
                 <planeGeometry args={[PLATE, PLATE]} />
-                <meshBasicMaterial map={texture(code)} alphaTest={0.5} color="#e4e4e4" />
+                {/* Unlit and not tone mapped, so a sign is as legible from any side of the sun. */}
+                <meshBasicMaterial map={texture(code)} alphaTest={0.5} color="#e8e8e8" toneMapped={false} />
               </mesh>
               {/* grey back */}
               <mesh>

@@ -65,7 +65,8 @@ The renderer only reads state: `VehiclePose` and `HeadPose`. Replaceable on thei
 | Cockpit | `render/vehicle/CockpitShell` | glTF model, instruments, mirrors |
 | Car body | `render/vehicle/CarShell` | glTF model |
 | Light and sky | `render/lighting/Daylight` | time of day, weather |
-| Environment | `render/environment/*`, fed by `content/maps` | textures, props, lane graph |
+| Environment | `render/environment/*`, fed by `content/maps` | props, lane graph |
+| Surfaces | `render/materials/*`: textures painted in code, laid out in world metres | image textures |
 
 ## Vehicle model
 See [vehicle-physics.md](vehicle-physics.md). Kinematic bicycle model with a speed-dependent

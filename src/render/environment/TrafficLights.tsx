@@ -29,6 +29,13 @@ function Head({ head }: { head: SignalHead }) {
         <boxGeometry args={[0.36, 0.98, 0.24]} />
         <meshStandardMaterial color="#15171a" roughness={0.7} />
       </mesh>
+      {/* a hood over each lamp */}
+      {LAMPS.map((lamp, i) => (
+        <mesh key={`hood-${lamp.on}`} position={[0, 3.775 - i * 0.3, 0.17]}>
+          <boxGeometry args={[0.28, 0.03, 0.12]} />
+          <meshStandardMaterial color="#101113" roughness={0.8} />
+        </mesh>
+      ))}
       {LAMPS.map((lamp, i) => (
         <mesh key={lamp.on} position={[0, 3.65 - i * 0.3, 0.125]}>
           <circleGeometry args={[0.11, 24]} />
