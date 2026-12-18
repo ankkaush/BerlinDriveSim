@@ -24,7 +24,7 @@ const chance = (a: number, b: number) => {
 const from = <T,>(list: readonly T[], roll: number) => list[Math.floor(roll * list.length)]!;
 
 /** A wall of a building, described as "along" it and "out" from it. */
-function face(b: Building, normal: { x: number; z: number }) {
+export function face(b: Building, normal: { x: number; z: number }) {
   const facesX = normal.x !== 0;
   const length = facesX ? b.depth : b.width;
   const half = (facesX ? b.width : b.depth) / 2;
@@ -38,7 +38,7 @@ function face(b: Building, normal: { x: number; z: number }) {
 }
 
 /** The end walls with no neighbour against them, which would otherwise be blank. */
-function openEnds(b: Building, all: Building[]) {
+export function openEnds(b: Building, all: Building[]) {
   const sideways = b.front.x !== 0 ? { x: 0, z: 1 } : { x: 1, z: 0 };
   return [-1, 1]
     .map((sign) => ({ x: sideways.x * sign, z: sideways.z * sign }))
@@ -49,7 +49,14 @@ function openEnds(b: Building, all: Building[]) {
     });
 }
 
-export function Buildings({ buildings }: { buildings: Building[] }) {
+export function Buildings({
+  buildings,
+  neighbours = buildings,
+}: {
+  buildings: Building[];
+  /** All houses, including ones drawn elsewhere, so that shared walls are recognised. */
+  neighbours?: Building[];
+}) {
   const parts = useMemo(() => {
     const walls = new Map<string, Box[]>();
     const roofs = new Map<string, Box[]>();
@@ -96,7 +103,7 @@ export function Buildings({ buildings }: { buildings: Building[] }) {
       trims.push(place(0, b.height - 0.12, 0.22, length, 0.28, 0.5));
       trims.push(place(0, b.height - 0.45, 0.1, length - 0.1, 0.14, 0.2));
 
-      for (const normal of openEnds(b, buildings)) {
+      for (const normal of openEnds(b, neighbours)) {
         const end = face(b, normal);
         const wide = end.length - 0.1;
         plinths.push(end.place(0, 1.6, 0.03, wide, 3.2, 0.06));
@@ -153,7 +160,7 @@ export function Buildings({ buildings }: { buildings: Building[] }) {
       }
     }
     return { walls: [...walls], roofs: [...roofs], windows, frames, bars, trims, plinths, bases, balconies, rails, shops, awnings, doors, chimneys };
-  }, [buildings]);
+  }, [buildings, neighbours]);
 
   return (
     <group>

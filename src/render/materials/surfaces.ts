@@ -62,7 +62,17 @@ export const surfaces = {
   kerb: () => once('kerb', () => ({ color: '#cfccc4', map: textures.granite(), tile: 2, roughness: 0.8 })),
   gutter: () => once('gutter', () => ({ color: '#77756f', map: textures.setts(), tile: 1.4, bump: 0.8 })),
   marking: () => once('marking', () => ({ color: '#f4f3ec', map: textures.worn(), tile: 2.5, roughness: 0.6 })),
-  wall: (color: string) => once(`wall${color}`, () => ({ color, map: textures.plaster(), tile: 6, bump: 0.4 })),
+  wall: (color: string) => {
+    const material = once(`wall${color}`, () => ({ color, map: textures.plaster(), tile: 6, bump: 0.4 }));
+    // Lets merged scenery draw every plaster colour in one go.
+    const base = once('wall-any', () => ({ color: '#ffffff', map: textures.plaster(), tile: 6, bump: 0.4 }));
+    base.vertexColors = true;
+    material.userData.tint = { base, color };
+    return material;
+  },
+  mosaic: () => once('mosaic', () => ({ color: '#a39c90', map: textures.mosaic(), tile: 2.2, bump: 1 })),
+  granite: () => once('granite', () => ({ color: '#c3bdb1', map: textures.slabs(), tile: 2.6, bump: 0.8 })),
+  brick: () => once('brick', () => ({ color: '#a05a43', map: textures.brick(), tile: 1.7, bump: 1 })),
   plinth: () => once('plinth', () => ({ color: '#8d857a', map: textures.slabs(), tile: 2.2, bump: 1.5 })),
   stone: () => once('stone', () => ({ color: '#ece6da', map: textures.plaster(), tile: 3 })),
   roof: (color: string) => once(`roof${color}`, () => ({ color, map: textures.roof(), tile: 3, bump: 1 })),

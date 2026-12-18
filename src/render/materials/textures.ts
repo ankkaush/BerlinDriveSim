@@ -98,6 +98,10 @@ export const textures = {
   slabs: () => make('slabs', (g, random) => courses(g, random, 3, 4, 2.5, 34)),
   /** Small setts. */
   setts: () => make('setts', (g, random) => courses(g, random, 10, 20, 2, 52)),
+  /** Small irregular stones. */
+  mosaic: () => make('mosaic', (g, random) => courses(g, random, 24, 24, 2, 70)),
+  /** Clinker brick. */
+  brick: () => make('brick', (g, random) => courses(g, random, 8, 22, 2, 60)),
   granite: () =>
     make('granite', (g, random) => {
       fill(g, grey(225));

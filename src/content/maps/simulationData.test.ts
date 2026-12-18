@@ -10,7 +10,10 @@ describe('simulation data', () => {
   it('keeps lanes, obstacles, signs and manoeuvre grounds where they are', () => {
     const d = buildDistrict();
     expect(round(lanes)).toMatchSnapshot('lanes');
-    expect(round(districtObstacles(d))).toMatchSnapshot('obstacles');
+    // Street furniture came later and is listed last; everything before it is unchanged.
+    const obstacles = districtObstacles(d);
+    expect(round(obstacles.slice(0, -d.furniture.length))).toMatchSnapshot('obstacles');
+    expect(round(d.furniture)).toMatchSnapshot('furniture');
     expect(round([d.signs, d.signals, START_POSE])).toMatchSnapshot('signs, signals, start');
     for (const [id, layout] of Object.entries(LAYOUTS)) {
       expect(round([layout.start, carObstacles(layout)])).toMatchSnapshot(id);

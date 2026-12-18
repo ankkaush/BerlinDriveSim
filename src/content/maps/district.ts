@@ -72,6 +72,14 @@ export interface ParkedCar {
   heading: number;
   color: string;
 }
+export type FurnitureKind = 'column' | 'cabinet' | 'stands';
+export interface Furniture {
+  kind: FurnitureKind;
+  x: number;
+  z: number;
+  /** Along the street it stands on. */
+  heading: number;
+}
 export interface Point {
   x: number;
   z: number;
@@ -79,6 +87,33 @@ export interface Point {
 
 const CAR_COLORS = ['#2f3b4c', '#8b1e1e', '#d8d8d4', '#1d1f22', '#5b6b73', '#2d5a78'];
 const FACADES = ['#d9cdb4', '#c7a98b', '#e3ded3', '#b9b4aa', '#a9665a', '#cfd3cc', '#d8b978'];
+
+/** Half extents of each solid object, across the pavement and along the street. */
+export const FURNITURE_SIZE: Record<FurnitureKind, { halfWidth: number; halfLength: number }> = {
+  column: { halfWidth: 0.55, halfLength: 0.55 },
+  cabinet: { halfWidth: 0.22, halfLength: 0.65 },
+  stands: { halfWidth: 0.45, halfLength: 1.05 },
+};
+/** Centre line to the strip for street furniture, leaving the pavement behind it clear. */
+export const FURNITURE_X = 7.6;
+
+/**
+ * Around the first junction only: which arm (the road from A towards this node), how far
+ * from the junction, which side as seen going away from it, and what.
+ */
+const FURNITURE: readonly (readonly [arm: string, along: number, side: 1 | -1, kind: FurnitureKind])[] = [
+  ['S', 16, 1, 'column'],
+  ['S', 25, -1, 'stands'],
+  ['S', 38, 1, 'cabinet'],
+  ['S', 57, -1, 'stands'],
+  ['B', 17, -1, 'stands'],
+  ['B', 26, 1, 'cabinet'],
+  ['B', 39, -1, 'column'],
+  ['WA', 24, -1, 'stands'],
+  ['WA', 41, 1, 'cabinet'],
+  ['D', 22, 1, 'stands'],
+  ['D', 36, -1, 'cabinet'],
+];
 
 /** Small seeded generator so the district is identical on every run. */
 function seeded(seed: number): () => number {
@@ -305,7 +340,13 @@ export function buildDistrict(seed = 7) {
   }
 
   const roundabouts: Point[] = map.nodes.filter((n) => n.type === 'roundabout');
+  const furniture: Furniture[] = FURNITURE.map(([arm, along, side, kind]) => {
+    const l = lane('A', arm);
+    return { kind, ...pointOn(l, along, side * FURNITURE_X), heading: l.heading };
+  });
+
   return {
+    furniture,
     asphalt,
     surfaces,
     signs,
@@ -349,5 +390,10 @@ export function districtObstacles(d: District): Obb[] {
         return box(r.x, r.z, half, half, (i * Math.PI) / 8);
       }),
     ),
+    // Last, so that the rest of the list stays as it was.
+    ...d.furniture.map((f) => {
+      const size = FURNITURE_SIZE[f.kind];
+      return box(f.x, f.z, size.halfWidth, size.halfLength, f.heading);
+    }),
   ];
 }

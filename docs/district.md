@@ -17,6 +17,15 @@ Roads are straight and run north-south or east-west.
 | North end (C) | Roundabout, signs 205 + 215 | Giving way, going round |
 | East of the main road | 30 zone, signs 274.1 / 274.2 | Right before left, no signs or lines |
 
+## The Berlin slice
+The first junction and its blocks are drawn in more detail (`src/render/slice/`); the rest of the
+district keeps the plainer look. The area is set in `slice/area.ts`.
+
+Its solid street furniture (advertising columns, cabinets, bicycle stands) is listed in
+`district.ts`, in the strip between the cycle track and the walkway. Tests check that it stays off
+the road, leaves at least 2.5 m of pavement, keeps clear of the junction and stops a car.
+Shop and street names are made up.
+
 ## Lane graph
 Each road has one lane each way, with its speed limit and what applies at its end: signal,
 priority, yield, stop or right-before-left. `successors` gives the reachable lanes and the turn;
@@ -33,4 +42,4 @@ priority, yield, stop or right-before-left. `successors` gives the reachable lan
 - Road users and rule checks are described in [traffic and rules](traffic-and-rules.md).
 - No routes, destinations, map display or instructions.
 - No pedestrian lights, turn arrows or lane markings at junctions.
-- Lamps, trees and sign posts are solid; kerbs are not.
+- Lamps, trees, sign posts and street furniture are solid; kerbs are not.

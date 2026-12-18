@@ -31,10 +31,10 @@ Measured 2026-12-18 on an Apple M4, Chrome, 1440×900 at device scale 2:
 | Measure | Result |
 |---|---|
 | Frame time, frame rate capped as normal | 16.7 ms median and 95th percentile (60 fps), also at 1920×1200 |
-| Frame time, uncapped, 1440×900 | 5 ms median, 8 ms at the 95th percentile (3 ms before the visual upgrade) |
-| Frame time, uncapped, 1920×1200 | 8 ms median, 10 ms at the 95th percentile |
-| First frame, which prepares textures and shaders | about 0.45 s |
-| Draw calls per frame, main view and three mirrors | about 520 (385 before) |
+| Frame time, uncapped, 1440×900 | 6 ms median, 9 ms at the 95th percentile (3 ms before the visual upgrades) |
+| Frame time, uncapped, 1920×1200 | 9 ms median, 11 ms at the 95th percentile |
+| First frame, which prepares textures and shaders | about 0.6 s |
+| Draw calls per frame, main view and three mirrors | about 615 at the start (385 before the upgrades); the test limit is 650 |
 | Triangles per frame, including mirrors and shadows | about 2.3 million (0.6 million before) |
 
 Slower computers have not been measured. Likely first steps there: draw mirrors every other frame,

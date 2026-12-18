@@ -1,6 +1,10 @@
 # Phase 2 plan: the Berlin slice
 
-Status: **proposed 2026-12-18, not approved, nothing built.**
+Status: **approved and built 2026-12-18, awaiting review.** [Before and after](screenshots/phase2/).
+
+Differences from the plan below: no bollards or litter bins (they were not among the approved solid
+objects, and the street did not need them). Houses in the slice are also taller (four or five
+storeys), which changes their look only; their footprints are unchanged.
 
 ## Goal
 The first junction (traffic lights, at the start) and the blocks around it should read as Berlin,
