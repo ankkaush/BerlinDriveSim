@@ -12,6 +12,10 @@ Accessed 2026-12-18. Source keys are in [README.md](README.md).
 There is **no official points system**. XP in the app is a game mechanic and must be
 shown as separate from the exam verdict.
 
+**Provenance warning (2026-12-18):** the two PRL rows above come from a text extraction of a
+copy that is marked as not allowing copying. It has not been re-opened. Treat them as
+unconfirmed; the app does not rely on them for any stop condition.
+
 ## Exam-ending errors (selection, FAK, GUIDE)
 - Running a red light
 - Ignoring mandatory signs (e.g. stop sign)
@@ -22,6 +26,9 @@ shown as separate from the exam verdict.
 - Overtaking in an unclear situation or where forbidden, including at a pedestrian crossing
 - Turning from a lane marked for another direction
 - Driving a roundabout the wrong way
+
+The speeding figures are orientation values ("Orientierungswerte"), as the catalogue says of its
+distances, speeds and times. The app labels its stop threshold a simulator rule.
 
 ## Orientation values (FAK, GUIDE; these are indicators, not law)
 - Following distance: below half the speedometer value in metres is slight; below a quarter is considerable. Severity depends on correction within 3 s.

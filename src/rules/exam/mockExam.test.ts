@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { lanes } from '../../content/maps/district';
 import { zebras } from '../../content/maps/traffic';
 import { pointOn, successors } from '../../sim/world/roadNetwork';
-import { examManoeuvres, ExamDrive, examRoute, verdict } from './mockExam';
+import { examManoeuvres, ExamDrive, examRoute } from './mockExam';
 
 const lane = (id: string) => lanes.find((l) => l.id === id)!;
 const seeded = () => {
@@ -57,15 +57,5 @@ describe('mock exam', () => {
     exam.update(1, on('S>A', 40, 5), [{ id: 2, type: 'redLight', time: 1 }]);
     expect(exam.over).toBe('terminated');
     expect(exam.events.map((e) => e.type)).toEqual(['noIndicator', 'redLight']);
-  });
-
-  it('never reports a pass, and fails damage and serious errors', () => {
-    const ok = { id: 'bayPark', checks: [{ id: 'contact', ok: true, basis: 'official' }] } as const;
-    const list = (m: object) => [m as Parameters<typeof verdict>[1][number]];
-    expect(verdict([], list(ok))).toBe('clean');
-    expect(verdict([{ type: 'noIndicator', count: 1 }], list(ok))).toBe('errors');
-    expect(verdict([{ type: 'stopSign', count: 1 }], list(ok))).toBe('failed');
-    expect(verdict([], list({ id: 'bayPark', checks: null }))).toBe('errors');
-    expect(verdict([], list({ id: 'bayPark', checks: [{ id: 'contact', ok: false }] }))).toBe('failed');
   });
 });

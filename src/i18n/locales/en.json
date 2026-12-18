@@ -116,7 +116,7 @@
     },
     "speedingSerious": {
       "title": "Much too fast",
-      "detail": "More than 5 km/h over the limit for over 3 seconds. The task catalogue counts this as exam-ending."
+      "detail": "More than 5 km/h over the limit for over 3 seconds."
     }
   },
   "severity": {
@@ -126,7 +126,7 @@
   },
   "log": {
     "empty": "Nothing noted yet.",
-    "note": "These checks are limited and are not an examiner. An empty log does not mean a drive would pass."
+    "note": "These checks are limited and are not an examiner. An empty log only means no configured errors were detected."
   },
   "practice": {
     "title": "Basic manoeuvres",
@@ -135,7 +135,7 @@
     "restart": "Start again",
     "exit": "Leave practice",
     "moving": "Stop the car first",
-    "clean": "No errors found by these checks",
+    "clean": "No configured errors detected",
     "errors": "Errors found: {{count}}",
     "own": "simulator rule",
     "brake": "Brake now!",
@@ -203,7 +203,7 @@
   "coach": {
     "signal": "Lights ahead. Stop before the line on red or red-amber.",
     "priority": "You are on the priority road. Still watch the junction.",
-    "yield": "Give way: slow down and let priority traffic pass. Do not indicate when entering a roundabout.",
+    "yield": "Give way: slow down and let priority traffic go first. Do not indicate when entering a roundabout.",
     "stop": "STOP sign: come to a complete standstill before the line.",
     "rightBeforeLeft": "No signs: traffic from the right goes first. Slow down and look right.",
     "turn": "Turning: mirror, indicate early, shoulder check. Let cyclists and pedestrians go.",
@@ -228,7 +228,7 @@
     "done": "Mission complete",
     "time": "Time: {{seconds}} s",
     "detours": "Other turns than asked: {{count}}",
-    "clean": "Nothing was noted by these checks.",
+    "clean": "No configured errors detected",
     "serious": "At least one of these kinds of error can end a real exam.",
     "note": "This is not an exam result. The checks are limited, and there is no official score.",
     "lightsAndStop": {
@@ -262,11 +262,11 @@
     },
     "cleanDrive": {
       "title": "Clean drive",
-      "how": "Finish a mission with nothing noted."
+      "how": "Finish a mission with no configured errors detected."
     },
     "examClean": {
       "title": "Calm under exam rules",
-      "how": "A clean drive in exam style."
+      "how": "Finish an exam-style mission with no configured errors detected."
     },
     "observer": {
       "title": "Eyes everywhere",
@@ -282,17 +282,17 @@
     },
     "firstManoeuvre": {
       "title": "First manoeuvre",
-      "how": "Complete a manoeuvre with no errors found."
+      "how": "Complete a manoeuvre with no configured errors detected."
     },
     "allManoeuvres": {
       "title": "All five",
-      "how": "Complete all five manoeuvres with no errors found."
+      "how": "Complete all five manoeuvres with no configured errors detected."
     }
   },
   "exam": {
     "menu": "Mock exam",
     "title": "Mock exam, class B",
-    "intro": "The examiner speaks German. No tips and no alerts until the report. You drive first, then do three basic manoeuvres.",
+    "intro": "The examiner speaks German. No tips and no alerts until the report. You drive first, then do three basic manoeuvres. It gives no examination result.",
     "rules": "Current law: at least {{total}} minutes in total, {{driving}} of them driving (FeV Anlage 7).",
     "reform": "A change to 40 / 25 minutes is planned for 1 July 2027. It was not yet law when checked.",
     "missing": "Not included: safety check, driving outside town and on the Autobahn, and technical questions.",
@@ -306,18 +306,33 @@
     "timeLeft": "Driving time left: {{time}}",
     "part": "Manoeuvre {{n}} of 3",
     "report": "Report",
-    "failed": "Not passed: an error that ends an exam",
-    "errors": "No exam-ending error found, but there were errors. A real examiner might not pass this.",
-    "clean": "These checks found no errors. That is not a pass.",
-    "endedEarly": "The exam ended early.",
     "drove": "Drove {{time}} of {{planned}}",
-    "driving": "Driving",
-    "manoeuvres": "Basic manoeuvres",
     "notReached": "Not reached",
-    "ok": "No errors found",
-    "observation": "The guideline treats missing traffic observation as exam-ending. The shoulder-check detection here is too rough to decide that.",
-    "note": "A practice aid, not an examination. The checks are limited. It does not replace driving lessons.",
+    "note": "This is not an examination result. The simulator checks only some things, and it does not replace driving lessons.",
     "close": "Back to free driving",
-    "again": "New mock exam"
+    "again": "New mock exam",
+    "critical": "Examination ended — critical error",
+    "recorded": "Errors recorded",
+    "noneDetected": "No configured errors detected",
+    "criticalTitle": "Critical error — examination stopped",
+    "recordedTitle": "Recorded errors — these do not stop the examination here",
+    "notAssessedTitle": "Not assessed",
+    "unreliable": "Noticed by a detector too rough to count:",
+    "canEnd": "The task catalogue ends an exam for a clear failure to give priority here. The simulator cannot judge how serious it was, so it only records it.",
+    "basis": {
+      "catalogue": "Exam-ending in the task catalogue (guideline). Detection is the simulator's.",
+      "severity": "Exam-ending in the task catalogue when serious. The simulator cannot tell a milder case apart and stops for both.",
+      "orientation": "Simulator rule, based on an orientation value in the task catalogue (guideline, not law; 2021 copy): more than 5 km/h over for 3 s.",
+      "simulator": "Simulator rule."
+    },
+    "area": {
+      "observation": "Traffic observation (mirrors and shoulder checks)",
+      "distance": "Following distance and side clearance",
+      "lane": "Lane keeping, keeping right, leaving the road",
+      "overtaking": "Overtaking and going round obstacles",
+      "communication": "Communication with others, beyond the indicator at turns",
+      "safetyCheck": "Safety check and technical questions",
+      "outsideTown": "Driving outside town and on the Autobahn"
+    }
   }
 }

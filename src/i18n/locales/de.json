@@ -116,7 +116,7 @@
     },
     "speedingSerious": {
       "title": "Deutlich zu schnell",
-      "detail": "Über 3 Sekunden mehr als 5 km/h zu schnell. Laut Fahraufgabenkatalog beendet das die Prüfung."
+      "detail": "Über 3 Sekunden mehr als 5 km/h zu schnell."
     }
   },
   "severity": {
@@ -126,7 +126,7 @@
   },
   "log": {
     "empty": "Noch nichts vermerkt.",
-    "note": "Diese Prüfungen sind begrenzt und ersetzen keinen Prüfer. Ein leeres Protokoll heißt nicht, dass die Fahrt bestanden wäre."
+    "note": "Diese Prüfungen sind begrenzt und ersetzen keinen Prüfer. Ein leeres Protokoll heißt nur, dass keine konfigurierten Fehler erkannt wurden."
   },
   "practice": {
     "title": "Grundfahraufgaben",
@@ -135,7 +135,7 @@
     "restart": "Neu beginnen",
     "exit": "Übung verlassen",
     "moving": "Erst anhalten",
-    "clean": "Diese Prüfungen fanden keine Fehler",
+    "clean": "Keine konfigurierten Fehler erkannt",
     "errors": "Gefundene Fehler: {{count}}",
     "own": "Simulator-Regel",
     "brake": "Jetzt bremsen!",
@@ -228,7 +228,7 @@
     "done": "Mission beendet",
     "time": "Zeit: {{seconds}} s",
     "detours": "Anders abgebogen als verlangt: {{count}}",
-    "clean": "Diese Prüfungen haben nichts vermerkt.",
+    "clean": "Keine konfigurierten Fehler erkannt",
     "serious": "Mindestens eine dieser Fehlerarten kann eine echte Prüfung beenden.",
     "note": "Das ist kein Prüfungsergebnis. Die Prüfungen sind begrenzt, und es gibt keine offizielle Punktzahl.",
     "lightsAndStop": {
@@ -262,11 +262,11 @@
     },
     "cleanDrive": {
       "title": "Saubere Fahrt",
-      "how": "Eine Mission ohne Vermerk beenden."
+      "how": "Eine Mission ohne erkannten konfigurierten Fehler beenden."
     },
     "examClean": {
       "title": "Ruhig wie in der Prüfung",
-      "how": "Saubere Fahrt wie in der Prüfung."
+      "how": "Eine Mission im Prüfungsstil ohne erkannten konfigurierten Fehler beenden."
     },
     "observer": {
       "title": "Alles im Blick",
@@ -282,17 +282,17 @@
     },
     "firstManoeuvre": {
       "title": "Erste Grundfahraufgabe",
-      "how": "Eine Aufgabe ohne gefundenen Fehler."
+      "how": "Eine Aufgabe ohne erkannten konfigurierten Fehler."
     },
     "allManoeuvres": {
       "title": "Alle fünf",
-      "how": "Alle fünf Aufgaben ohne gefundenen Fehler."
+      "how": "Alle fünf Aufgaben ohne erkannten konfigurierten Fehler."
     }
   },
   "exam": {
     "menu": "Probeprüfung",
     "title": "Probeprüfung Klasse B",
-    "intro": "Keine Tipps und keine Hinweise bis zum Bericht. Zuerst die Prüfungsfahrt, dann drei Grundfahraufgaben.",
+    "intro": "Keine Tipps und keine Hinweise bis zum Bericht. Zuerst die Prüfungsfahrt, dann drei Grundfahraufgaben. Es gibt kein Prüfungsergebnis.",
     "rules": "Geltendes Recht: mindestens {{total}} Minuten insgesamt, davon {{driving}} Minuten Fahrzeit (FeV Anlage 7).",
     "reform": "Eine Änderung auf 40 / 25 Minuten ist zum 1. Juli 2027 geplant. Beim Prüfen war sie noch kein geltendes Recht.",
     "missing": "Nicht enthalten: Sicherheitskontrolle, Fahrten außerorts und auf der Autobahn, technische Fragen.",
@@ -306,18 +306,33 @@
     "timeLeft": "Restliche Fahrzeit: {{time}}",
     "part": "Grundfahraufgabe {{n}} von 3",
     "report": "Bericht",
-    "failed": "Nicht bestanden: ein Fehler, der die Prüfung beendet",
-    "errors": "Kein prüfungsbeendender Fehler gefunden, aber es gab Fehler. Ein Prüfer könnte das als nicht bestanden werten.",
-    "clean": "Diese Prüfungen fanden keine Fehler. Das ist kein „bestanden“.",
-    "endedEarly": "Die Prüfung wurde vorzeitig beendet.",
     "drove": "Gefahren: {{time}} von {{planned}}",
-    "driving": "Prüfungsfahrt",
-    "manoeuvres": "Grundfahraufgaben",
     "notReached": "Nicht erreicht",
-    "ok": "Keine Fehler gefunden",
-    "observation": "Laut Richtlinie beendet fehlende Verkehrsbeobachtung die Prüfung. Die Schulterblick-Erkennung hier ist dafür zu grob.",
-    "note": "Eine Übungshilfe, keine Prüfung. Die Prüfungen sind begrenzt. Sie ersetzt keine Fahrstunden.",
+    "note": "Das ist kein Prüfungsergebnis. Der Simulator prüft nur einen Teil und ersetzt keine Fahrstunden.",
     "close": "Zurück zum freien Fahren",
-    "again": "Neue Probeprüfung"
+    "again": "Neue Probeprüfung",
+    "critical": "Prüfung beendet – kritischer Fehler",
+    "recorded": "Fehler erfasst",
+    "noneDetected": "Keine konfigurierten Fehler erkannt",
+    "criticalTitle": "Kritischer Fehler – Prüfung abgebrochen",
+    "recordedTitle": "Erfasste Fehler – sie brechen die Prüfung hier nicht ab",
+    "notAssessedTitle": "Nicht bewertet",
+    "unreliable": "Von einer zu groben Erkennung bemerkt, zählt nicht:",
+    "canEnd": "Laut Fahraufgabenkatalog beendet ein klares Missachten des Vorrangs hier die Prüfung. Der Simulator kann die Schwere nicht beurteilen und erfasst es nur.",
+    "basis": {
+      "catalogue": "Laut Fahraufgabenkatalog (Richtlinie) prüfungsbeendend. Die Erkennung stammt vom Simulator.",
+      "severity": "Laut Fahraufgabenkatalog in schwerer Form prüfungsbeendend. Der Simulator kann leichtere Fälle nicht unterscheiden und bricht in beiden ab.",
+      "orientation": "Simulator-Regel nach einem Orientierungswert des Fahraufgabenkatalogs (Richtlinie, kein Gesetz; Stand 2021): über 3 s mehr als 5 km/h zu schnell.",
+      "simulator": "Simulator-Regel."
+    },
+    "area": {
+      "observation": "Verkehrsbeobachtung (Spiegel und Schulterblick)",
+      "distance": "Abstand nach vorn und zur Seite",
+      "lane": "Spurhalten, Rechtsfahren, Verlassen der Fahrbahn",
+      "overtaking": "Überholen und Vorbeifahren an Hindernissen",
+      "communication": "Verständigung mit anderen, außer Blinken beim Abbiegen",
+      "safetyCheck": "Sicherheitskontrolle und technische Fragen",
+      "outsideTown": "Fahren außerorts und auf der Autobahn"
+    }
   }
 }

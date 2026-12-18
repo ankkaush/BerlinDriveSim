@@ -8,6 +8,12 @@ import { speakGerman } from '../app/voice';
 import classB from '../content/exam/classB.json';
 import { examRulesOn, parseExamRules } from '../rules/exam/examRules';
 import { SHORT_DRIVE_MINUTES } from '../rules/exam/mockExam';
+import {
+  CATALOGUE_CAN_END,
+  CRITICAL_BASIS,
+  NOT_ASSESSED_AREAS,
+  type Finding,
+} from '../rules/exam/report';
 import { keepFocus } from './controls/press';
 
 const BUTTON = 'rounded-md border border-white/20 px-2 py-1 text-left text-sm hover:bg-white/10';
@@ -44,49 +50,90 @@ function Intro() {
   );
 }
 
+const sameManoeuvre = (a: Finding | undefined, b: Finding & { kind: 'check' }) =>
+  a?.kind === 'check' && a.manoeuvre === b.manoeuvre;
+
+function Findings({ list }: { list: Finding[] }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="space-y-1">
+      {list.map((f, i) =>
+        f.kind === 'event' ? (
+          <li key={f.type}>
+            <span className="font-semibold">
+              {f.count} × {t(`event.${f.type}.title`)}
+            </span>
+            <span className="block text-white/70">{t(`event.${f.type}.detail`)}</span>
+            {CRITICAL_BASIS[f.type] && (
+              <span className="block text-white/50">{t(`exam.basis.${CRITICAL_BASIS[f.type]!}`)}</span>
+            )}
+            {CATALOGUE_CAN_END.includes(f.type) && (
+              <span className="block text-white/50">{t('exam.canEnd')}</span>
+            )}
+            {f.type === 'speeding' && (
+              <span className="block text-white/50">{t('exam.basis.simulator')}</span>
+            )}
+          </li>
+        ) : (
+          <li key={`${f.manoeuvre}-${f.check}`}>
+            {!sameManoeuvre(list[i - 1], f) && (
+              <span className="block font-semibold">{t(`manoeuvre.${f.manoeuvre}.title`)}</span>
+            )}
+            <span className="block text-white/70">
+              ✗ {t(`check.${f.check}`, { value: f.value })}
+              {f.simulator && <span className="text-white/50"> ({t('practice.own')})</span>}
+            </span>
+            {f.check === 'contact' && (
+              <span className="block text-white/50">{t('exam.basis.simulator')}</span>
+            )}
+          </li>
+        ),
+      )}
+    </ul>
+  );
+}
+
 function Report({ report }: { report: ExamReport }) {
   const { t } = useTranslation();
-  const tone = { failed: 'text-red-300', errors: 'text-amber-300', clean: 'text-emerald-300' }[report.verdict];
+  const tone = { critical: 'text-red-300', recorded: 'text-amber-300', noneDetected: 'text-sky-200' }[report.outcome];
   return (
-    <div role="status" className={`${PANEL} max-h-[65vh] w-96 text-xs`}>
+    <div role="status" className={`${PANEL} max-h-[52vh] w-96 text-xs`}>
       <p className="text-sm font-semibold">{t('exam.report')}</p>
-      <p className={`text-sm font-semibold ${tone}`}>{t(`exam.${report.verdict}`)}</p>
-      {report.endedEarly && <p>{t('exam.endedEarly')}</p>}
-      <p className="font-semibold">{t('exam.driving')}</p>
+      <p className={`text-sm font-semibold ${tone}`}>{t(`exam.${report.outcome}`)}</p>
+      <p className="text-white/70">{t('exam.note')}</p>
       <p className="text-white/70">
         {t('exam.drove', { time: clock(report.drivenSeconds), planned: clock(report.plannedSeconds) })}
       </p>
-      {report.events.length === 0 && <p className="text-emerald-300">{t('exam.ok')}</p>}
-      <ul className="space-y-1">
-        {report.events.map(({ type, count }) => (
-          <li key={type}>
-            <span className="font-semibold">
-              {count} × {t(`event.${type}.title`)}
-            </span>
-            <span className="block text-white/70">{t(`event.${type}.detail`)}</span>
-          </li>
+      {report.critical.length > 0 && (
+        <section className="space-y-1 border-l-4 border-red-400 pl-2">
+          <p className="font-semibold">{t('exam.criticalTitle')}</p>
+          <Findings list={report.critical} />
+        </section>
+      )}
+      <section className="space-y-1 border-l-4 border-amber-400 pl-2">
+        <p className="font-semibold">{t('exam.recordedTitle')}</p>
+        {report.recorded.length === 0 && <p className="text-white/70">{t('exam.noneDetected')}</p>}
+        <Findings list={report.recorded} />
+      </section>
+      <section className="space-y-1 border-l-4 border-white/30 pl-2">
+        <p className="font-semibold">{t('exam.notAssessedTitle')}</p>
+        {report.unreliable.length > 0 && (
+          <>
+            <p className="text-white/70">{t('exam.unreliable')}</p>
+            <Findings list={report.unreliable} />
+          </>
+        )}
+        <ul className="list-disc pl-4 text-white/70">
+          {NOT_ASSESSED_AREAS.map((area) => (
+            <li key={area}>{t(`exam.area.${area}`)}</li>
+          ))}
+        </ul>
+        {report.notReached.map((id) => (
+          <p key={id} className="text-white/70">
+            {t('exam.notReached')}: {t(`manoeuvre.${id}.title`)}
+          </p>
         ))}
-      </ul>
-      {report.events.some((e) => e.type === 'noShoulderCheck') && <p>{t('exam.observation')}</p>}
-      <p className="font-semibold">{t('exam.manoeuvres')}</p>
-      <ul className="space-y-1">
-        {report.manoeuvres.map(({ id, checks }) => (
-          <li key={id}>
-            <span className="font-semibold">{t(`manoeuvre.${id}.title`)}</span>
-            {!checks && <span className="block text-white/60">{t('exam.notReached')}</span>}
-            {checks?.every((c) => c.ok) && <span className="block text-emerald-300">{t('exam.ok')}</span>}
-            {checks
-              ?.filter((c) => !c.ok)
-              .map((c) => (
-                <span key={c.id} className="block text-amber-300">
-                  ✗ {t(`check.${c.id}`, { value: c.value })}
-                  {c.basis === 'simulator' && <span className="text-white/50"> ({t('practice.own')})</span>}
-                </span>
-              ))}
-          </li>
-        ))}
-      </ul>
-      <p className="text-[11px] text-white/60">{t('exam.note')}</p>
+      </section>
       <div className="flex gap-1">
         <Button onClick={openExam}>{t('exam.again')}</Button>
         <Button onClick={leaveExam}>{t('exam.close')}</Button>

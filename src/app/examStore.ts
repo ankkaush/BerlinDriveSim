@@ -1,15 +1,13 @@
 /** What the mock exam display needs. Kept apart so other modes can clear it. */
 import { create } from 'zustand';
 import type { ManoeuvreId } from '../content/manoeuvres/layouts';
-import type { Count, ManoeuvreResult, Verdict } from '../rules/exam/mockExam';
+import type { ManoeuvreResult } from '../rules/exam/mockExam';
+import type { Classified } from '../rules/exam/report';
 import type { Instruction } from '../rules/scenario/engine';
 
-export interface ExamReport {
-  verdict: Verdict;
-  endedEarly: boolean;
+export interface ExamReport extends Classified {
   drivenSeconds: number;
   plannedSeconds: number;
-  events: Count[];
   manoeuvres: ManoeuvreResult[];
 }
 

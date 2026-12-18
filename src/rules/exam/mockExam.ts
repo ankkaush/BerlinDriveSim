@@ -1,6 +1,6 @@
 /**
- * The mock exam: which route, which manoeuvres, when it ends and what the report may
- * claim. It never says "passed": how many smaller errors fail an exam is not defined.
+ * The mock exam: which route, which manoeuvres and when the drive ends. Reporting is in
+ * report.ts.
  */
 import { MANOEUVRES, type ManoeuvreId } from '../../content/manoeuvres/layouts';
 import type { Zebra } from '../../sim/traffic/traffic';
@@ -84,13 +84,4 @@ export interface ManoeuvreResult {
   id: ManoeuvreId;
   /** null = the exam ended before it. */
   checks: Check[] | null;
-}
-
-export type Verdict = 'failed' | 'errors' | 'clean';
-
-export function verdict(events: readonly Count[], manoeuvres: readonly ManoeuvreResult[]): Verdict {
-  const damaged = manoeuvres.some((m) => m.checks?.some((c) => c.id === 'contact' && !c.ok));
-  if (damaged || events.some((e) => SERIOUS.includes(e.type))) return 'failed';
-  const wrong = manoeuvres.some((m) => !m.checks || m.checks.some((c) => !c.ok));
-  return wrong || events.length > 0 ? 'errors' : 'clean';
 }

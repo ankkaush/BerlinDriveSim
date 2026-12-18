@@ -4,7 +4,8 @@ import { districtObstacles, lanes } from '../content/maps/district';
 import { zebras } from '../content/maps/traffic';
 import { startPose } from '../content/scenarios';
 import { releaseVirtualInput } from '../input/virtualInput';
-import { examManoeuvres, ExamDrive, examRoute, verdict, type ManoeuvreResult } from '../rules/exam/mockExam';
+import { examManoeuvres, ExamDrive, examRoute, type ManoeuvreResult } from '../rules/exam/mockExam';
+import { classify } from '../rules/exam/report';
 import { Attempt } from '../rules/manoeuvres/attempt';
 import type { VehicleState } from '../sim/vehicle/vehicle';
 import type { World } from './driveSession';
@@ -72,7 +73,10 @@ class ManoeuvreWorld implements World {
   }
 
   hit() {
-    this.current.contact();
+    // Touching something ends the exam at once. The unfinished manoeuvre is not judged further.
+    if (useExamStore.getState().phase !== 'manoeuvre') return;
+    results.push({ id: this.current.id, checks: [{ id: 'contact', ok: false, basis: 'official' }] });
+    finishExam();
   }
 
   reset() {}
@@ -101,17 +105,15 @@ function finishExam() {
     phase: 'report',
     instruction: null,
     report: {
-      verdict: verdict(exam.events, all),
-      endedEarly: exam.over === 'terminated' || all.some((m) => !m.checks),
+      ...classify(exam.events, all),
       drivenSeconds: Math.round(Math.min(exam.elapsed, exam.plannedSeconds)),
       plannedSeconds: exam.plannedSeconds,
-      events: exam.events,
       manoeuvres: all,
     },
   });
 }
 
-/** "Done" on a manoeuvre. Touching anything ends the exam at once. */
+/** "Done" on a manoeuvre. */
 export function nextManoeuvre() {
   const state = session.state;
   if (!attempt || useExamStore.getState().phase !== 'manoeuvre') return;
@@ -122,8 +124,7 @@ export function nextManoeuvre() {
   const checks = attempt.finish(state);
   results.push({ id: attempt.id, checks });
   const next = useExamStore.getState().index + 1;
-  const damaged = checks.some((c) => c.id === 'contact' && !c.ok);
-  if (damaged || next >= useExamStore.getState().manoeuvres.length) finishExam();
+  if (next >= useExamStore.getState().manoeuvres.length) finishExam();
   else startManoeuvre(next);
 }
 
