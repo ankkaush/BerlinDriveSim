@@ -12,6 +12,7 @@ import { DriveLog, FeedbackToast } from './Feedback';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
 import { MissionMenu, MissionPanel } from './Mission';
+import { ProgressButton, ProgressPanel } from './Progress';
 import { PracticeMenu, PracticePanel } from './Practice';
 
 const HELP = ['drive', 'gears', 'indicators', 'look', 'view', 'reset'] as const;
@@ -39,19 +40,23 @@ export function Overlay() {
   const [log, setLog] = useState(false);
   const [alerts, setAlerts] = useState(true);
   const count = useHudStore((s) => s.events.length);
-  const [menu, setMenu] = useState<'practice' | 'missions' | null>(null);
+  const [menu, setMenu] = useState<'practice' | 'missions' | 'progress' | null>(null);
   const mission = useMissionStore((s) => s.active !== null);
   // In exam style nothing is pointed out until the end.
   const silent = useMissionStore((s) => s.active !== null && s.mode === 'exam' && !s.debrief);
   const practising = usePracticeStore((s) => s.active !== null);
   return (
     <>
-      {/* Stacked on narrow windows; from xl the readout sits between the two header panels. */}
+      {/* Stacked on narrow windows; on very wide ones the readout sits between the two header panels. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-2 sm:p-3">
         <header className="flex flex-wrap items-start justify-between gap-2">
           <div className="max-w-56 rounded-lg bg-slate-950/70 px-3 py-1.5">
             <h1 className="text-sm font-semibold text-white">{t('app.name')}</h1>
             <p className="hidden text-xs text-amber-300 sm:block">{t('app.stage')}</p>
+            <ProgressButton
+              pressed={menu === 'progress'}
+              onClick={() => setMenu(menu === 'progress' ? null : 'progress')}
+            />
           </div>
           <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg bg-slate-950/70 p-1.5">
             <HeaderButton pressed={help} onClick={() => setHelp(!help)}>
@@ -77,7 +82,7 @@ export function Overlay() {
           </div>
         </header>
 
-        <div className="flex flex-col items-center gap-1 xl:absolute xl:inset-x-0 xl:top-3">
+        <div className="flex flex-col items-center gap-1 min-[1600px]:absolute min-[1600px]:inset-x-0 min-[1600px]:top-3">
           <Instruments />
           <LookButtons />
           {help && (
@@ -94,6 +99,7 @@ export function Overlay() {
 
         {/* Feedback sits at the left, clear of the road ahead. */}
         <div className="flex max-w-full flex-col gap-2 self-start">
+          {menu === 'progress' && <ProgressPanel />}
           {menu === 'practice' && <PracticeMenu onChoose={() => setMenu(null)} />}
           {menu === 'missions' && <MissionMenu onChoose={() => setMenu(null)} />}
           {mission && <MissionPanel />}

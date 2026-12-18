@@ -6,6 +6,7 @@ import { useMissionStore, type MissionMode } from '../app/missionStore';
 import { canSpeak, onVoicesChanged, speakGerman } from '../app/voice';
 import { SCENARIOS } from '../content/scenarios';
 import { keepFocus } from './controls/press';
+import { AwardNote } from './Progress';
 
 const BUTTON = 'rounded-md border border-white/20 px-2 py-1 text-left text-sm hover:bg-white/10';
 const PANEL = 'pointer-events-auto w-80 max-w-full rounded-lg bg-slate-950/90 p-2 text-white';
@@ -115,6 +116,7 @@ export function MissionPanel() {
               </li>
             ))}
           </ul>
+          <AwardNote />
           <p className="text-[11px] text-white/60">{t('mission.note')}</p>
         </div>
       )}

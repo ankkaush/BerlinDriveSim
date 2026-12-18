@@ -8,6 +8,7 @@ import type { VehicleState } from '../sim/vehicle/vehicle';
 import type { World } from './driveSession';
 import { NO_MISSION, useMissionStore, type MissionMode } from './missionStore';
 import { leavePractice } from './practice';
+import { clearLastAward, record } from './progressStore';
 import { district, observation, session, world } from './session';
 
 class MissionWorld implements World {
@@ -31,6 +32,10 @@ class MissionWorld implements World {
     // The engine makes a new object whenever something changes.
     if (run.instruction !== shown.instruction || run.debrief !== shown.debrief) {
       useMissionStore.setState({ instruction: run.instruction, coach: run.coach, debrief: run.debrief });
+      if (run.debrief && !shown.debrief) {
+        const events = run.debrief.events.map((e) => e.type);
+        record({ kind: 'mission', id: this.id, mode: shown.mode, events });
+      }
     }
   }
 
@@ -42,6 +47,7 @@ class MissionWorld implements World {
     world.reset();
     this.run = new MissionRun(lanes, zebras, scenario(this.id).route);
     useMissionStore.setState({ instruction: null, coach: [], debrief: null });
+    clearLastAward();
   }
 }
 

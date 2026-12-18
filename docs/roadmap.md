@@ -11,7 +11,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | 5 | Traffic and rules | **Done 2026-12-18** (see [traffic and rules](traffic-and-rules.md)) |
 | 6 | Manoeuvres | **Done 2026-12-18** (see [manoeuvres](manoeuvres.md)) |
 | 7 | Scenarios and feedback | **Done 2026-12-18** (see [missions](missions.md)) |
-| 8 | Gamification | XP, badges, local progress |
+| 8 | Gamification | **Done 2026-12-18** (see [progress](progress.md)) |
 | 9 | Mock exam | German instructions, no hints, report |
 | 10 | Hardening | Performance, accessibility, E2E, documentation |
 

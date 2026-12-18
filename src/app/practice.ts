@@ -7,6 +7,7 @@ import { Attempt, type Check } from '../rules/manoeuvres/attempt';
 import type { VehicleState } from '../sim/vehicle/vehicle';
 import type { World } from './driveSession';
 import { NO_MISSION, useMissionStore } from './missionStore';
+import { clearLastAward, record } from './progressStore';
 import { district, observation, session, world } from './session';
 
 interface PracticeState {
@@ -44,7 +45,7 @@ class PracticeWorld implements World {
     const { result, braking } = usePracticeStore.getState();
     if (attempt.cue && !attempt.complete && !braking) usePracticeStore.setState({ braking: true });
     if (attempt.complete && !result) {
-      usePracticeStore.setState({ result: attempt.finish(state), braking: false });
+      this.conclude(state);
     }
   }
 
@@ -55,11 +56,18 @@ class PracticeWorld implements World {
   reset() {
     this.attempt = new Attempt(this.attempt.id);
     usePracticeStore.setState(CLEAR);
+    clearLastAward();
   }
 
   finish(state: VehicleState) {
     if (Math.abs(state.speed) > 0.15) usePracticeStore.setState({ stillMoving: true });
-    else usePracticeStore.setState({ result: this.attempt.finish(state), stillMoving: false });
+    else this.conclude(state);
+  }
+
+  private conclude(state: VehicleState) {
+    const result = this.attempt.finish(state);
+    usePracticeStore.setState({ result, braking: false, stillMoving: false });
+    record({ kind: 'manoeuvre', id: this.attempt.id, clean: result.every((c) => c.ok) });
   }
 }
 

@@ -239,5 +239,50 @@
       "title": "Kreisverkehr und Überweg",
       "goal": "Ein- und Ausfahren im Kreisverkehr, dann ein Zebrastreifen."
     }
+  },
+  "progress": {
+    "button": "Level {{level}} · {{xp}} XP",
+    "note": "Spielpunkte für sicheres Fahren, keine Prüfungswertung. Nur in diesem Browser gespeichert. Nur eine neue Bestleistung bringt XP.",
+    "columns": "Missionen zeigen die Bestleistung: Lernen / Prüfungsstil.",
+    "erase": "Fortschritt löschen",
+    "eraseConfirm": "Nochmal klicken, um alles zu löschen",
+    "gained": "+{{xp}} XP",
+    "noBetter": "Nicht besser als deine Bestleistung: keine neuen XP",
+    "none": "Keine XP: es gab Fehler",
+    "newBadge": "Neues Abzeichen"
+  },
+  "badge": {
+    "firstMission": {
+      "title": "Erste Mission",
+      "how": "Eine Mission beenden."
+    },
+    "cleanDrive": {
+      "title": "Saubere Fahrt",
+      "how": "Eine Mission ohne Vermerk beenden."
+    },
+    "examClean": {
+      "title": "Ruhig wie in der Prüfung",
+      "how": "Saubere Fahrt wie in der Prüfung."
+    },
+    "observer": {
+      "title": "Alles im Blick",
+      "how": "Mission ohne fehlenden Schulterblick und ohne schweren Fehler."
+    },
+    "fullStop": {
+      "title": "Ganz angehalten",
+      "how": "„Ampel und STOP-Schild“ ohne schweren Fehler."
+    },
+    "allMissions": {
+      "title": "Alle Strecken",
+      "how": "Alle drei Missionen ohne schweren Fehler."
+    },
+    "firstManoeuvre": {
+      "title": "Erste Grundfahraufgabe",
+      "how": "Eine Aufgabe ohne gefundenen Fehler."
+    },
+    "allManoeuvres": {
+      "title": "Alle fünf",
+      "how": "Alle fünf Aufgaben ohne gefundenen Fehler."
+    }
   }
 }

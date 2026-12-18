@@ -239,5 +239,50 @@
       "title": "Roundabout and crossing",
       "goal": "Entering and leaving the roundabout, then a zebra crossing."
     }
+  },
+  "progress": {
+    "button": "Level {{level}} · {{xp}} XP",
+    "note": "Game points for safe driving, not an exam score. Saved only in this browser. Only improving on your best adds XP.",
+    "columns": "Missions show best XP: learning / exam style.",
+    "erase": "Erase progress",
+    "eraseConfirm": "Click again to erase everything",
+    "gained": "+{{xp}} XP",
+    "noBetter": "No better than your best: no new XP",
+    "none": "No XP: there were errors",
+    "newBadge": "New badge"
+  },
+  "badge": {
+    "firstMission": {
+      "title": "First mission",
+      "how": "Finish any mission."
+    },
+    "cleanDrive": {
+      "title": "Clean drive",
+      "how": "Finish a mission with nothing noted."
+    },
+    "examClean": {
+      "title": "Calm under exam rules",
+      "how": "A clean drive in exam style."
+    },
+    "observer": {
+      "title": "Eyes everywhere",
+      "how": "A mission with no missed shoulder check and no serious error."
+    },
+    "fullStop": {
+      "title": "Full stop",
+      "how": "\"Lights and a STOP sign\" without a serious error."
+    },
+    "allMissions": {
+      "title": "All routes",
+      "how": "All three missions without a serious error."
+    },
+    "firstManoeuvre": {
+      "title": "First manoeuvre",
+      "how": "Complete a manoeuvre with no errors found."
+    },
+    "allManoeuvres": {
+      "title": "All five",
+      "how": "Complete all five manoeuvres with no errors found."
+    }
   }
 }

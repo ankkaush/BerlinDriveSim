@@ -31,7 +31,7 @@ On the last road it asks you to stop, and the debrief appears when the car is st
 not used). The button is hidden if there is none. It is off until switched on.
 
 ## Limits
-- Routes are fixed; there is no random route and no saved progress yet.
+- Routes are fixed; there is no random route. Results are saved only as [XP and badges](progress.md).
 - Instructions come only as "next junction" or a roundabout exit number; no lane-choice or parking requests.
 - You must be in a right-hand lane for the engine to see which road you are on.
 - Traffic is not scripted, so a given situation may not occur on a given run.
