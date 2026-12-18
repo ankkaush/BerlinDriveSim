@@ -337,5 +337,9 @@
       "safetyCheck": "Safety check and technical questions",
       "outsideTown": "Driving outside town and on the Autobahn"
     }
+  },
+  "demo": {
+    "start": "Start the city tour",
+    "hint": "The car drives itself for about 4 minutes. Reload the page to start over."
   }
 }

@@ -4,6 +4,7 @@ import { mergeControls, virtualInput } from '../input/virtualInput';
 import type { GlanceTarget } from '../sim/observation/glance';
 import { secondsSinceCheck } from '../sim/observation/tracker';
 import { indicatorLit } from '../sim/vehicle/indicators';
+import { demoPilot } from './demo';
 import { useHudStore } from './hudStore';
 import { observation, session, world } from './session';
 import { useViewStore } from './viewStore';
@@ -36,6 +37,10 @@ export function SimDriver() {
     if (head !== view.head && (head.yaw !== view.head.yaw || head.pitch !== view.head.pitch)) {
       view.setHead(head);
     }
+
+    // The demo driver turns its head into corners, so that the film is not a fixed stare ahead.
+    const pilot = demoPilot();
+    if (pilot?.running) useViewStore.setState({ head: { yaw: pilot.lookYaw, pitch: 0 }, looking: true });
 
     const hud = useHudStore.getState();
     if (hit) hud.show('collision');

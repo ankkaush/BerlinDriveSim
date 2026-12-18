@@ -337,5 +337,9 @@
       "safetyCheck": "Sicherheitskontrolle und technische Fragen",
       "outsideTown": "Fahren außerorts und auf der Autobahn"
     }
+  },
+  "demo": {
+    "start": "Stadtrundfahrt starten",
+    "hint": "Das Auto fährt etwa 4 Minuten von selbst. Neu laden, um von vorn zu beginnen."
   }
 }

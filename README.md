@@ -50,6 +50,9 @@ Open http://localhost:5173. After installation it works without an internet conn
 | Hold ↑ | Rear-view mirror |
 | Hold ← / → | Left / right side mirror |
 | **Mirrors** button | Mirror pictures on screen (on by default, larger in reverse) |
+
+**Self-driving tour** (for showing or filming the district): add `?demo` to the address, for
+example http://localhost:5173/?demo, and press Start.
 | Hold , / . | Left / right shoulder check |
 | Mouse drag | Look around |
 | C | Driver's view / outside view |

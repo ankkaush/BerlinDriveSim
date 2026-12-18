@@ -56,6 +56,8 @@ export interface Pedestrian {
 
 export interface Player extends VehiclePose {
   speed: number;
+  /** Set only by the self-driving demo: the junction it is taking and which way. */
+  claim?: { node: MapNode; movement: Movement } | undefined;
 }
 
 export const SIZES = {
@@ -310,8 +312,12 @@ export class Traffic {
         others.push({ movement: movementFor(o.lane!, o.next!), inside });
       }
     }
-    const theirs = this.playerMovement(node, player);
-    if (theirs) others.push({ movement: theirs, inside: false });
+    if (player.claim?.node === node) {
+      others.push({ movement: player.claim.movement, inside: true });
+    } else {
+      const theirs = this.playerMovement(node, player);
+      if (theirs) others.push({ movement: theirs, inside: false });
+    }
 
     const occupied = others.some((o) => o.inside && pathsConflict(me, o.movement));
     if (occupied) return false;

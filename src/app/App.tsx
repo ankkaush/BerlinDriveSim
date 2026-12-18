@@ -1,9 +1,13 @@
 import { useTranslation } from 'react-i18next';
+import { DemoOverlay } from '../ui/DemoOverlay';
+import { isDemo } from './demo';
 import { useDrivingKeys } from '../input/useDrivingKeys';
 import { useDragLook, useViewKeys } from '../input/useViewControls';
 import { Scene } from '../render/Scene';
 import { Overlay } from '../ui/Overlay';
 import { SceneBoundary } from '../ui/SceneBoundary';
+
+const demo = isDemo();
 
 export function App() {
   const { t } = useTranslation();
@@ -28,7 +32,7 @@ export function App() {
           <Scene />
         </SceneBoundary>
       </div>
-      <Overlay />
+      {demo ? <DemoOverlay /> : <Overlay />}
     </main>
   );
 }
