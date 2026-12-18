@@ -2,6 +2,7 @@
  * Longitudinal forces plus a kinematic bicycle model. Tyres do not slip: cornering
  * is kept believable by limiting the steering angle with speed.
  */
+import { INDICATORS_OFF, stepIndicator, type IndicatorState } from './indicators';
 import type { VehicleParams } from './params';
 import type { VehiclePose } from './pose';
 
@@ -17,7 +18,7 @@ export interface ControlInput {
   steer: number;
 }
 
-export interface VehicleState extends VehiclePose {
+export interface VehicleState extends VehiclePose, IndicatorState {
   /** Signed, m/s. Positive is forwards. */
   speed: number;
   /** Steering wheel position, -1..1. */
@@ -47,6 +48,7 @@ export function createVehicle(pose: VehiclePose): VehicleState {
     brake: 0,
     gear: 'P',
     handbrake: true,
+    ...INDICATORS_OFF,
   };
 }
 
@@ -132,6 +134,7 @@ export function stepVehicle(
 
   return {
     ...state,
+    ...stepIndicator(state, steering, dt),
     x: rearX - Math.sin(heading) * half,
     z: rearZ - Math.cos(heading) * half,
     heading,

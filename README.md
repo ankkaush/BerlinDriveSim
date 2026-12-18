@@ -6,9 +6,9 @@ A browser-based 3D practice simulator for the German Class B practical driving e
 > and it is not an official examination tool.
 
 ## Status
-Milestone 2: a drivable automatic car on one street, with speedometer, collisions, look-around,
-an outside view and an English/German interface. There are no road signs, traffic, rules or
-scoring yet.
+Milestone 3: a drivable automatic car on one street with indicators, working mirrors, shoulder
+checks, on-screen controls, an observation log and an English/German interface. There are no road
+signs, traffic, rules or scoring yet.
 
 ## Run it
 Needs Node.js 22.12 or newer.
@@ -33,18 +33,23 @@ Open http://localhost:5173. After installation it works without an internet conn
 | W / S | Accelerate / brake (partial pedal) |
 | Shift + W / S | Full throttle / emergency brake |
 | A / D | Steer left / right |
+| Q / E | Left / right indicator (again to cancel) |
 | 1 2 3 4 | Gear P R N D |
 | Space | Handbrake on / off |
-| Backspace | Back to the start |
-| C | Driver's view / outside view |
+| Hold ↑ | Rear-view mirror |
+| Hold ← / → | Left / right side mirror |
+| Hold , / . | Left / right shoulder check |
 | Mouse drag | Look around |
+| C | Driver's view / outside view |
+| Backspace | Back to the start |
 
-To drive off: hold S, press 4, press Space, release S, then W. Indicators (Q/E) and on-screen
-controls come in Milestone 3.
+To drive off: hold S, press 4, press Space, release S, then W. Every action also has an on-screen
+control; pressing lower on a pedal presses it further.
 
 ## Documentation
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
 - [Vehicle physics](docs/vehicle-physics.md)
+- [Controls, mirrors and observation](docs/controls-and-observation.md)
 - [Research](docs/research/README.md)
 - [Assets and licences](docs/ASSETS.md)

@@ -1,5 +1,6 @@
 /** Owns the live simulation. No React and no Three.js, so it can be tested headless. */
 import { advanceFixedStep, SIM_STEP_SECONDS } from '../sim/loop/fixedStep';
+import { toggleIndicator } from '../sim/vehicle/indicators';
 import type { VehicleParams } from '../sim/vehicle/params';
 import type { VehiclePose } from '../sim/vehicle/pose';
 import {
@@ -71,6 +72,10 @@ export class DriveSession {
 
   toggleHandbrake() {
     this.current = { ...this.current, handbrake: !this.current.handbrake };
+  }
+
+  toggleIndicator(side: 'left' | 'right') {
+    this.current = toggleIndicator(this.current, side);
   }
 
   reset() {

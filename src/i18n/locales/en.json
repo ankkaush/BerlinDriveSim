@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Early preview: free driving on one street"
+    "stage": "Early preview: controls and observation practice. A practice aid, not a replacement for driving lessons."
   },
   "language": {
     "label": "Interface language"
@@ -15,7 +15,9 @@
     "drive": "W accelerate · S brake · Shift + W/S pedal fully · A/D steer",
     "gears": "Gears: 1 P · 2 R · 3 N · 4 D · Space handbrake",
     "view": "Drag to look around · C change view",
-    "reset": "Backspace: back to the start"
+    "reset": "Backspace: back to the start",
+    "indicators": "Indicators: Q left · E right (press again to cancel)",
+    "look": "Hold to look: ↑ rear-view mirror · ← → side mirrors · , . shoulder checks"
   },
   "disclaimer": "A practice aid. It does not replace professional driving lessons or real driving practice.",
   "error": {
@@ -27,12 +29,32 @@
     "handbrake": "Handbrake on"
   },
   "hint": {
-    "selectGear": "Hold S and press 4 to select D",
-    "releaseHandbrake": "Press Space to release the handbrake"
+    "selectGear": "Hold the brake (S) and select D (4)",
+    "releaseHandbrake": "Release the handbrake (Space)"
   },
   "message": {
-    "needBrake": "Hold the brake (S) to leave P",
+    "needBrake": "Hold the brake to leave P",
     "stillMoving": "Stop the car before selecting this gear",
     "collision": "You hit an obstacle"
+  },
+  "menu": {
+    "help": "Keys",
+    "controls": "On-screen controls"
+  },
+  "control": {
+    "wheel": "Steering wheel",
+    "indicatorLeft": "Left indicator",
+    "indicatorRight": "Right indicator",
+    "brake": "Brake",
+    "throttle": "Gas",
+    "handbrake": "Handbrake",
+    "look": "Observation checks"
+  },
+  "look": {
+    "shoulderLeft": "Left shoulder",
+    "mirrorLeft": "Left mirror",
+    "mirrorInterior": "Rear-view",
+    "mirrorRight": "Right mirror",
+    "shoulderRight": "Right shoulder"
   }
 }

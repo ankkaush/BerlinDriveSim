@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Frühe Vorschau: freies Fahren auf einer Straße"
+    "stage": "Frühe Vorschau: Bedienung und Verkehrsbeobachtung. Eine Übungshilfe, kein Ersatz für Fahrstunden."
   },
   "language": {
     "label": "Sprache der Oberfläche"
@@ -15,7 +15,9 @@
     "drive": "W Gas · S Bremse · Umschalt + W/S ganz durchtreten · A/D lenken",
     "gears": "Gänge: 1 P · 2 R · 3 N · 4 D · Leertaste Feststellbremse",
     "view": "Ziehen zum Umsehen · C Ansicht wechseln",
-    "reset": "Rücktaste: zurück zum Start"
+    "reset": "Rücktaste: zurück zum Start",
+    "indicators": "Blinker: Q links · E rechts (erneut drücken zum Ausschalten)",
+    "look": "Zum Schauen halten: ↑ Innenspiegel · ← → Außenspiegel · , . Schulterblick"
   },
   "disclaimer": "Eine Übungshilfe. Sie ersetzt weder den Fahrunterricht noch die Fahrpraxis im echten Verkehr.",
   "error": {
@@ -27,12 +29,32 @@
     "handbrake": "Feststellbremse angezogen"
   },
   "hint": {
-    "selectGear": "S gedrückt halten und 4 drücken, um D einzulegen",
-    "releaseHandbrake": "Leertaste drücken, um die Feststellbremse zu lösen"
+    "selectGear": "Bremse halten (S) und D wählen (4)",
+    "releaseHandbrake": "Handbremse lösen (Leertaste)"
   },
   "message": {
-    "needBrake": "Zum Verlassen von P die Bremse (S) treten",
+    "needBrake": "Zum Verlassen von P die Bremse treten",
     "stillMoving": "Vor diesem Gangwechsel erst anhalten",
     "collision": "Sie haben ein Hindernis berührt"
+  },
+  "menu": {
+    "help": "Tasten",
+    "controls": "Bedienelemente"
+  },
+  "control": {
+    "wheel": "Lenkrad",
+    "indicatorLeft": "Blinker links",
+    "indicatorRight": "Blinker rechts",
+    "brake": "Bremse",
+    "throttle": "Gas",
+    "handbrake": "Feststellbremse",
+    "look": "Verkehrsbeobachtung"
+  },
+  "look": {
+    "shoulderLeft": "Schulterblick links",
+    "mirrorLeft": "Spiegel links",
+    "mirrorInterior": "Innenspiegel",
+    "mirrorRight": "Spiegel rechts",
+    "shoulderRight": "Schulterblick rechts"
   }
 }

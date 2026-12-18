@@ -45,9 +45,9 @@ Looking is graded in the real exam, so head direction is simulation data.
 
 - `sim/observation/gaze.ts` holds the head pose, its limits and the zones for road, interior mirror,
   side mirrors and both shoulder checks. Zones are data, supplied per cockpit model.
-- Built: drag-to-look and the zone classification with tests. The zones are provisional.
-- Later: working mirrors (M3), keys for quick glances (M3), a time-stamped glance history that the
-  rules read, for example "shoulder check within a few seconds before turning" (M5).
+- Built: drag-to-look, deliberate glances, working mirrors and a time-stamped check log that the
+  rules can read later. See [controls and observation](controls-and-observation.md).
+- Later: rules such as "shoulder check within a few seconds before turning" (M5).
 - A glance counts only if it was really performed; no rule may infer it from other input.
 
 ## Exam requirements

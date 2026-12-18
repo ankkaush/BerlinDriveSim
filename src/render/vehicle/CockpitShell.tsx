@@ -2,11 +2,13 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { Quaternion, Vector3, type Group } from 'three';
 import { params, session } from '../../app/session';
+import { DashLamps } from './DashLamps';
+import { Mirrors } from './Mirrors';
 import { Speedometer } from './Speedometer';
 
 /**
- * Simple interior with a working speedometer and steering wheel. No mirrors or
- * other instruments yet; a detailed cockpit model replaces this in Milestone 3.
+ * Simple interior with a working speedometer, steering wheel, warning lamps and
+ * mirrors. A detailed cockpit model can replace the shapes later.
  */
 const TRIM = '#444a53';
 
@@ -56,6 +58,13 @@ export function CockpitShell({ paint }: { paint: string }) {
       <Panel position={[0, 0.86, -0.66]} size={[1.7, 0.2, 0.34]} />
       <Panel position={[-0.36, 0.975, -0.6]} size={[0.42, 0.05, 0.16]} color="#262a30" />
       <Speedometer position={[-0.36, 0.912, -0.46]} />
+      <DashLamps position={[-0.36, 0.912, -0.46]} />
+      <Mirrors />
+      {/* rear body, seen in the side mirrors */}
+      {[-1, 1].map((s) => (
+        <Panel key={s} position={[s * 0.86, 0.66, 1.86]} size={[0.08, 0.6, 0.62]} color={paint} />
+      ))}
+      <Panel position={[0, 0.82, 1.98]} size={[1.7, 0.2, 0.4]} color={paint} />
       {/* steering wheel */}
       <group position={[-0.36, 0.86, -0.34]} rotation-x={-0.38}>
         <group ref={wheel}>
@@ -74,7 +83,7 @@ export function CockpitShell({ paint }: { paint: string }) {
       {[-1, 1].map((s) => (
         <group key={s}>
           <Strut from={v(s * 0.82, 0.95, -0.78)} to={v(s * 0.66, 1.54, -0.12)} />
-          <Strut from={v(s * 0.82, 0.95, 0.62)} to={v(s * 0.68, 1.55, 0.62)} width={0.1} />
+          <Strut from={v(s * 0.82, 0.95, 0.92)} to={v(s * 0.68, 1.55, 0.92)} width={0.09} />
           <Strut from={v(s * 0.8, 0.95, 1.55)} to={v(s * 0.66, 1.54, 1.15)} width={0.12} />
           <Strut from={v(s * 0.66, 1.54, -0.12)} to={v(s * 0.66, 1.55, 1.15)} />
           <Panel position={[s * 0.86, 0.66, 0.37]} size={[0.08, 0.6, 2.35]} />

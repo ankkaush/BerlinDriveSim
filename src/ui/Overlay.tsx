@@ -1,43 +1,80 @@
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useViewStore } from '../app/viewStore';
+import { DriveControls } from './controls/DriveControls';
+import { LookButtons } from './controls/LookButtons';
+import { keepFocus } from './controls/press';
+import { SteeringControl } from './controls/SteeringControl';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
+
+const HELP = ['drive', 'gears', 'indicators', 'look', 'view', 'reset'] as const;
+
+function HeaderButton(props: { pressed?: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={props.pressed}
+      onMouseDown={keepFocus}
+      onClick={props.onClick}
+      className="rounded-md border border-white/20 px-2 py-1 text-sm text-white hover:bg-white/10"
+    >
+      {props.children}
+    </button>
+  );
+}
 
 export function Overlay() {
   const { t } = useTranslation();
   const mode = useViewStore((s) => s.cameraMode);
   const toggleCamera = useViewStore((s) => s.toggleCamera);
+  const [help, setHelp] = useState(false);
+  const [controls, setControls] = useState(true);
   return (
     <>
-      <header className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4">
-        <div className="rounded-lg bg-slate-950/70 px-4 py-2 backdrop-blur">
-          <h1 className="text-base font-semibold text-white">{t('app.name')}</h1>
-          <p className="text-xs text-amber-300">{t('app.stage')}</p>
+      {/* Stacked on narrow windows; from xl the readout sits between the two header panels. */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-2 sm:p-3">
+        <header className="flex flex-wrap items-start justify-between gap-2">
+          <div className="max-w-56 rounded-lg bg-slate-950/70 px-3 py-1.5">
+            <h1 className="text-sm font-semibold text-white">{t('app.name')}</h1>
+            <p className="hidden text-xs text-amber-300 sm:block">{t('app.stage')}</p>
+          </div>
+          <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-lg bg-slate-950/70 p-1.5">
+            <HeaderButton pressed={help} onClick={() => setHelp(!help)}>
+              {t('menu.help')}
+            </HeaderButton>
+            <HeaderButton pressed={controls} onClick={() => setControls(!controls)}>
+              {t('menu.controls')}
+            </HeaderButton>
+            <HeaderButton onClick={toggleCamera}>{t(`camera.${mode}`)}</HeaderButton>
+            <LanguageSwitch />
+          </div>
+        </header>
+
+        <div className="flex flex-col items-center gap-1 xl:absolute xl:inset-x-0 xl:top-3">
+          <Instruments />
+          <LookButtons />
+          {help && (
+            <div className="pointer-events-auto mt-1 max-w-lg rounded-lg bg-slate-950/90 px-4 py-3 text-xs text-white">
+              <ul className="space-y-1">
+                {HELP.map((key) => (
+                  <li key={key}>{t(`help.${key}`)}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-white/70">{t('disclaimer')}</p>
+            </div>
+          )}
         </div>
-        <div className="pointer-events-auto flex items-center gap-3 rounded-lg bg-slate-950/70 p-2 backdrop-blur">
-          <button
-            type="button"
-            onClick={(e) => {
-              toggleCamera();
-              e.currentTarget.blur();
-            }}
-            title={t('camera.toggle')}
-            className="rounded-md border border-white/20 px-3 py-1 text-sm text-white hover:bg-white/10"
-          >
-            {t(`camera.${mode}`)}
-          </button>
-          <LanguageSwitch />
-        </div>
-      </header>
-      <Instruments />
-      <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-4 text-xs text-white/85">
-        <ul className="rounded-md bg-slate-950/70 px-3 py-1.5">
-          {(['drive', 'gears', 'view', 'reset'] as const).map((key) => (
-            <li key={key}>{t(`help.${key}`)}</li>
-          ))}
-        </ul>
-        <p className="max-w-md rounded-md bg-slate-950/70 px-3 py-1.5">{t('disclaimer')}</p>
-      </footer>
+      </div>
+
+      {controls && (
+        <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-2 sm:p-3">
+          <SteeringControl />
+          <div className="ml-auto">
+            <DriveControls />
+          </div>
+        </footer>
+      )}
     </>
   );
 }
