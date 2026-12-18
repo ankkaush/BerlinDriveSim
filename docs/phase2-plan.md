@@ -1,6 +1,6 @@
 # Phase 2 plan: the Berlin slice
 
-Status: **approved and built 2026-12-18, awaiting review.** [Before and after](screenshots/phase2/).
+Status: **built and approved 2026-12-18.** [Before and after](screenshots/phase2/).
 
 Differences from the plan below: no bollards or litter bins (they were not among the approved solid
 objects, and the street did not need them). Houses in the slice are also taller (four or five
