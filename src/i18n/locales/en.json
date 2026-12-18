@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Early preview: free driving in a small district. A practice aid, not a replacement for driving lessons."
+    "stage": "Early preview: a small district with traffic. A practice aid, not a replacement for driving lessons."
   },
   "language": {
     "label": "Interface language"
@@ -39,7 +39,10 @@
   },
   "menu": {
     "help": "Keys",
-    "controls": "On-screen controls"
+    "controls": "On-screen controls",
+    "log": "Driving log",
+    "alertsOn": "Alerts on",
+    "alertsOff": "Alerts off"
   },
   "control": {
     "wheel": "Steering wheel",
@@ -56,5 +59,68 @@
     "mirrorInterior": "Rear-view",
     "mirrorRight": "Right mirror",
     "shoulderRight": "Right shoulder"
+  },
+  "event": {
+    "redLight": {
+      "title": "Red light",
+      "detail": "You crossed the stop line on red or red-amber. Stop before the line and wait for green (StVO §37)."
+    },
+    "stopSign": {
+      "title": "No full stop",
+      "detail": "At a STOP sign the wheels must stop completely before the line, even with nothing coming (sign 206)."
+    },
+    "rightOfWay": {
+      "title": "Right of way",
+      "detail": "You did not give way to traffic that had priority. Signs first; without signs, right before left (StVO §8)."
+    },
+    "speeding": {
+      "title": "Too fast",
+      "detail": "You were more than 3 km/h over the limit here. The margin is the simulator's, not a legal allowance."
+    },
+    "zebra": {
+      "title": "Pedestrian at the crossing",
+      "detail": "Someone was waiting or crossing. Slow down early and let them cross (StVO §26)."
+    },
+    "cyclist": {
+      "title": "Cyclist on your right",
+      "detail": "You turned right in front of a cyclist going straight on. Wait for them (StVO §9)."
+    },
+    "noIndicator": {
+      "title": "No indicator",
+      "detail": "Signal in good time before turning (StVO §9)."
+    },
+    "indicatedOnEntry": {
+      "title": "Indicated into the roundabout",
+      "detail": "Do not indicate when entering a roundabout (StVO §8)."
+    },
+    "noShoulderCheck": {
+      "title": "No shoulder check seen",
+      "detail": "Before turning, check over your shoulder on the side you turn to. The law requires watching traffic behind; the shoulder check is the usual way."
+    },
+    "collisionObstacle": {
+      "title": "Collision",
+      "detail": "You hit something at the roadside."
+    },
+    "collisionCar": {
+      "title": "Collision with a car",
+      "detail": "Keep a distance that lets you stop in time (StVO §4)."
+    },
+    "collisionBike": {
+      "title": "Collision with a cyclist",
+      "detail": "Cyclists need space. Look and wait before crossing their path."
+    },
+    "collisionPedestrian": {
+      "title": "Collision with a pedestrian",
+      "detail": "Always be ready to stop near people."
+    }
+  },
+  "severity": {
+    "collision": "Collision",
+    "violation": "Rule",
+    "advice": "Tip"
+  },
+  "log": {
+    "empty": "Nothing noted yet.",
+    "note": "These checks are limited and are not an examiner. An empty log does not mean a drive would pass."
   }
 }

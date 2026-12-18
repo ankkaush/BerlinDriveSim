@@ -5,7 +5,7 @@ import type { GlanceTarget } from '../sim/observation/glance';
 import { secondsSinceCheck } from '../sim/observation/tracker';
 import { indicatorLit } from '../sim/vehicle/indicators';
 import { useHudStore } from './hudStore';
-import { observation, session } from './session';
+import { observation, session, world } from './session';
 import { useViewStore } from './viewStore';
 
 /** How long a zone stays marked as checked on screen. A display choice, not a rule. */
@@ -39,6 +39,7 @@ export function SimDriver() {
 
     const hud = useHudStore.getState();
     if (hit) hud.show('collision');
+    if (world.events !== hud.events) useHudStore.setState({ events: world.events });
     const recentlyChecked = Object.fromEntries(
       TARGETS.map((t) => {
         const age = secondsSinceCheck(observation.log, t);

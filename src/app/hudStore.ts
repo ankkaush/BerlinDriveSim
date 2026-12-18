@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { DrivingEvent } from '../rules/driving/monitor';
 import type { GlanceTarget } from '../sim/observation/glance';
 import type { Indicator } from '../sim/vehicle/indicators';
 import type { Gear, ShiftRefusal } from '../sim/vehicle/vehicle';
@@ -20,6 +21,7 @@ export interface HudReadout {
 
 interface HudState extends HudReadout {
   message: HudMessage | null;
+  events: readonly DrivingEvent[];
   show: (message: HudMessage) => void;
 }
 
@@ -37,6 +39,7 @@ export const useHudStore = create<HudState>((set) => ({
   steering: 0,
   recentlyChecked: {},
   message: null,
+  events: [],
   show: (message) => {
     clearTimeout(timer);
     set({ message });

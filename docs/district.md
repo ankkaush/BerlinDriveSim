@@ -20,7 +20,7 @@ Roads are straight and run north-south or east-west.
 ## Lane graph
 Each road has one lane each way, with its speed limit and what applies at its end: signal,
 priority, yield, stop or right-before-left. `successors` gives the reachable lanes and the turn;
-`locateLane` says which lane the car is in. Nothing judges the driver yet (Milestone 5).
+`locateLane` says which lane the car is in. Rule checks read it.
 
 ## Simulator choices, not official values
 - Light timing: red-amber 1 s, amber 3 s, all red 2 s, green 20 s (north-south) and 14 s
@@ -30,7 +30,7 @@ priority, yield, stop or right-before-left. `successors` gives the reachable lan
 - Signs are drawn in code from their descriptions and are simplified.
 
 ## Limits
-- No traffic, pedestrians or cyclists.
+- Road users and rule checks are described in [traffic and rules](traffic-and-rules.md).
 - No routes, destinations, map display or instructions.
 - No pedestrian lights, turn arrows or lane markings at junctions.
 - Lamps, trees and sign posts are solid; kerbs are not.

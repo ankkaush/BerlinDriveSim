@@ -14,6 +14,7 @@ import {
   pointOn,
   ROAD_HALF_WIDTH,
   ROUNDABOUT,
+  stopLineAt,
   type Lane,
   type MapNode,
 } from '../../sim/world/roadNetwork';
@@ -26,8 +27,6 @@ export const DIMENSIONS = {
   dashLength: 3,
   dashGap: 6,
   stopLineWidth: 0.5,
-  /** Stop and wait lines sit this far before the junction. */
-  stopLineSetback: 2,
   buildingDepth: 10,
   zebraLength: 4,
 } as const;
@@ -222,7 +221,7 @@ export function buildDistrict(seed = 7) {
   for (const l of lanes) {
     if (l.to.type === 'end') continue;
     const edge = l.length - nodeRadius(l.to);
-    const line = edge - DIMENSIONS.stopLineSetback;
+    const line = stopLineAt(l);
     const post = (codes: SignCode[], at: number) =>
       signs.push({ codes, ...pointOn(l, at, SIGN_X), heading: l.heading });
     const across = (width: number, at: number) =>
@@ -240,7 +239,7 @@ export function buildDistrict(seed = 7) {
     } else if (l.control === 'priority') {
       post(['306'], line - 4);
     } else if (l.control === 'stop') {
-      across(DIMENSIONS.stopLineWidth, edge - 0.4);
+      across(DIMENSIONS.stopLineWidth, line);
       post(['206'], edge - 0.8);
     } else if (l.control === 'yield') {
       // Wait line (341): broad dashes.

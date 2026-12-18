@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Frühe Vorschau: freies Fahren in einem kleinen Viertel. Eine Übungshilfe, kein Ersatz für Fahrstunden."
+    "stage": "Frühe Vorschau: kleines Viertel mit Verkehr. Eine Übungshilfe, kein Ersatz für Fahrstunden."
   },
   "language": {
     "label": "Sprache der Oberfläche"
@@ -39,7 +39,10 @@
   },
   "menu": {
     "help": "Tasten",
-    "controls": "Bedienelemente"
+    "controls": "Bedienelemente",
+    "log": "Fahrprotokoll",
+    "alertsOn": "Hinweise an",
+    "alertsOff": "Hinweise aus"
   },
   "control": {
     "wheel": "Lenkrad",
@@ -56,5 +59,68 @@
     "mirrorInterior": "Innenspiegel",
     "mirrorRight": "Spiegel rechts",
     "shoulderRight": "Schulterblick rechts"
+  },
+  "event": {
+    "redLight": {
+      "title": "Rotlicht",
+      "detail": "Sie sind bei Rot oder Rot-Gelb über die Haltlinie gefahren. Vor der Linie halten und auf Grün warten (§ 37 StVO)."
+    },
+    "stopSign": {
+      "title": "Nicht angehalten",
+      "detail": "Am STOP-Schild muss das Fahrzeug vor der Linie vollständig stehen, auch wenn niemand kommt (Zeichen 206)."
+    },
+    "rightOfWay": {
+      "title": "Vorfahrt missachtet",
+      "detail": "Sie haben die Vorfahrt nicht gewährt. Zuerst gelten die Schilder, ohne Schilder rechts vor links (§ 8 StVO)."
+    },
+    "speeding": {
+      "title": "Zu schnell",
+      "detail": "Sie waren hier mehr als 3 km/h schneller als erlaubt. Dieser Spielraum gilt nur im Simulator, nicht rechtlich."
+    },
+    "zebra": {
+      "title": "Fußgänger am Überweg",
+      "detail": "Jemand wartete oder ging gerade hinüber. Frühzeitig bremsen und queren lassen (§ 26 StVO)."
+    },
+    "cyclist": {
+      "title": "Radfahrer rechts",
+      "detail": "Sie sind vor einem geradeaus fahrenden Radfahrer rechts abgebogen. Erst durchfahren lassen (§ 9 StVO)."
+    },
+    "noIndicator": {
+      "title": "Nicht geblinkt",
+      "detail": "Vor dem Abbiegen rechtzeitig blinken (§ 9 StVO)."
+    },
+    "indicatedOnEntry": {
+      "title": "Beim Einfahren geblinkt",
+      "detail": "Beim Einfahren in den Kreisverkehr nicht blinken (§ 8 StVO)."
+    },
+    "noShoulderCheck": {
+      "title": "Kein Schulterblick erkannt",
+      "detail": "Vor dem Abbiegen auf der Abbiegeseite über die Schulter schauen. Gesetzlich ist die Beobachtung des nachfolgenden Verkehrs verlangt; der Schulterblick ist der übliche Weg."
+    },
+    "collisionObstacle": {
+      "title": "Kollision",
+      "detail": "Sie sind gegen ein Hindernis am Rand gefahren."
+    },
+    "collisionCar": {
+      "title": "Zusammenstoß mit einem Auto",
+      "detail": "Genug Abstand halten, um rechtzeitig anhalten zu können (§ 4 StVO)."
+    },
+    "collisionBike": {
+      "title": "Zusammenstoß mit einem Radfahrer",
+      "detail": "Radfahrer brauchen Platz. Vor dem Kreuzen ihres Weges schauen und warten."
+    },
+    "collisionPedestrian": {
+      "title": "Zusammenstoß mit einem Fußgänger",
+      "detail": "In der Nähe von Menschen immer bremsbereit sein."
+    }
+  },
+  "severity": {
+    "collision": "Kollision",
+    "violation": "Regel",
+    "advice": "Tipp"
+  },
+  "log": {
+    "empty": "Noch nichts vermerkt.",
+    "note": "Diese Prüfungen sind begrenzt und ersetzen keinen Prüfer. Ein leeres Protokoll heißt nicht, dass die Fahrt bestanden wäre."
   }
 }

@@ -9,6 +9,7 @@ import { Signs } from './environment/Signs';
 import { StreetFurniture } from './environment/StreetFurniture';
 import { TrafficLights } from './environment/TrafficLights';
 import { Daylight } from './lighting/Daylight';
+import { RoadUsers } from './traffic';
 import { PlayerCar } from './vehicle/PlayerCar';
 
 export function Scene() {
@@ -22,6 +23,7 @@ export function Scene() {
       <StreetFurniture district={district} />
       <Signs signs={district.signs} />
       <TrafficLights signals={district.signals} />
+      <RoadUsers />
       <PlayerCar />
       <CameraRig />
     </Canvas>

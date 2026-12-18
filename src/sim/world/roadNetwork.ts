@@ -49,6 +49,10 @@ export const ROUNDABOUT = { outer: 13, island: 6.5 } as const;
 export const nodeRadius = (node: MapNode) =>
   node.type === 'end' ? 0 : node.type === 'roundabout' ? 12 : ROAD_HALF_WIDTH;
 
+/** Where a lane's stop line is, measured from its start. */
+export const stopLineAt = (lane: Lane) =>
+  lane.length - nodeRadius(lane.to) - (lane.control === 'signal' ? 2 : 0.4);
+
 /** A point `along` a lane from its starting node, `right` metres right of the road's centre. */
 export function pointOn(lane: Lane, along: number, right: number) {
   return {

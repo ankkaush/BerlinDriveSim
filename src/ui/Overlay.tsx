@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useHudStore } from '../app/hudStore';
 import { useViewStore } from '../app/viewStore';
 import { DriveControls } from './controls/DriveControls';
 import { LookButtons } from './controls/LookButtons';
 import { keepFocus } from './controls/press';
 import { SteeringControl } from './controls/SteeringControl';
+import { DriveLog, FeedbackToast } from './Feedback';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
 
@@ -30,6 +32,9 @@ export function Overlay() {
   const toggleCamera = useViewStore((s) => s.toggleCamera);
   const [help, setHelp] = useState(false);
   const [controls, setControls] = useState(true);
+  const [log, setLog] = useState(false);
+  const [alerts, setAlerts] = useState(true);
+  const count = useHudStore((s) => s.events.length);
   return (
     <>
       {/* Stacked on narrow windows; from xl the readout sits between the two header panels. */}
@@ -64,6 +69,19 @@ export function Overlay() {
               <p className="mt-2 text-white/70">{t('disclaimer')}</p>
             </div>
           )}
+        </div>
+
+        {/* Feedback sits at the left, clear of the road ahead. */}
+        <div className="flex max-w-full flex-col gap-2 self-start">
+          <div className="pointer-events-auto flex gap-1 self-start rounded-lg bg-slate-950/70 p-1">
+            <HeaderButton pressed={log} onClick={() => setLog(!log)}>
+              {t('menu.log')} ({count})
+            </HeaderButton>
+            <HeaderButton pressed={alerts} onClick={() => setAlerts(!alerts)}>
+              {t(alerts ? 'menu.alertsOn' : 'menu.alertsOff')}
+            </HeaderButton>
+          </div>
+          {log ? <DriveLog /> : alerts && <FeedbackToast />}
         </div>
       </div>
 

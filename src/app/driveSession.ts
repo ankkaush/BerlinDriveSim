@@ -17,6 +17,15 @@ import { driveStep } from '../sim/world/drive';
 /** Below this an obstacle contact is a touch, not worth announcing again. */
 const IMPACT_REPORT_SPEED = 0.15;
 
+/** The other road users and whatever watches the driving. */
+export interface World {
+  /** Moving things near a point, solid for this step. */
+  near(x: number, z: number): Obb[];
+  step(dt: number, time: number, state: VehicleState): void;
+  hit(state: VehicleState, time: number): void;
+  reset(): void;
+}
+
 export class DriveSession {
   private previous: VehicleState;
   private current: VehicleState;
@@ -29,8 +38,15 @@ export class DriveSession {
   private readonly params: VehicleParams;
   private readonly obstacles: readonly Obb[];
   private readonly start: VehiclePose;
+  private readonly world: World | null;
 
-  constructor(params: VehicleParams, obstacles: readonly Obb[], start: VehiclePose) {
+  constructor(
+    params: VehicleParams,
+    obstacles: readonly Obb[],
+    start: VehiclePose,
+    world: World | null = null,
+  ) {
+    this.world = world;
     this.params = params;
     this.obstacles = obstacles;
     this.start = start;
@@ -49,9 +65,15 @@ export class DriveSession {
     for (let i = 0; i < steps; i++) {
       this.previous = this.current;
       this.time += SIM_STEP_SECONDS;
-      const result = driveStep(this.current, input, this.params, this.obstacles, SIM_STEP_SECONDS);
+      const moving = this.world?.near(this.current.x, this.current.z) ?? [];
+      const solid = moving.length > 0 ? this.obstacles.concat(moving) : this.obstacles;
+      const result = driveStep(this.current, input, this.params, solid, SIM_STEP_SECONDS);
       this.current = result.state;
-      if (result.impact !== null && result.impact > IMPACT_REPORT_SPEED) hit = true;
+      if (result.impact !== null && result.impact > IMPACT_REPORT_SPEED) {
+        hit = true;
+        this.world?.hit(this.current, this.time);
+      }
+      this.world?.step(SIM_STEP_SECONDS, this.time, this.current);
     }
     const a = this.previous;
     const b = this.current;
@@ -85,5 +107,6 @@ export class DriveSession {
     this.previous = this.current = this.view = createVehicle(this.start);
     this.accumulator = 0;
     this.time = 0;
+    this.world?.reset();
   }
 }
