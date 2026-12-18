@@ -18,6 +18,7 @@ the car at 120 Hz. Cars never move into the player.
 | No full stop | Crosses a STOP line without having stopped within 6 m of it | Sign 206 |
 | Right of way | Drove into a junction while traffic with priority was in it or under 3.5 s away | §8, §9 |
 | Speeding | More than 3 km/h over the limit for over 1 s | §3; margin is a simulator choice |
+| Much too fast | More than 5 km/h over for over 3 s; counts as exam-ending | Task catalogue (guideline) |
 | Zebra crossing | Reaches the crossing while someone waits or crosses | §26 |
 | Cyclist | Turns right across a cyclist going straight on | §9 |
 | No indicator | Turned at a junction without signalling | §9 |

@@ -14,7 +14,7 @@ Reached with **Missions** in the header. Three routes through the district, each
 | Exam style | German only | None until the debrief |
 
 Choosing English or German for the interface gives the English-learning and German-learning
-experiences. Exam style is a preview, not the mock exam (Milestone 9): no timing, manoeuvres or verdict.
+experiences. Exam style is not the [mock exam](mock-exam.md): no timing, manoeuvres or verdict.
 
 ## Writing a mission
 A JSON file in `src/content/scenarios`: a `start.distance` along the first lane, and `route`, the

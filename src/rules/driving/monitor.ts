@@ -25,6 +25,7 @@ export const EVENT_SEVERITY = {
   stopSign: 'violation',
   rightOfWay: 'violation',
   speeding: 'violation',
+  speedingSerious: 'violation',
   zebra: 'violation',
   cyclist: 'violation',
   noIndicator: 'violation',
@@ -49,6 +50,9 @@ export interface DrivingEvent {
 export const THRESHOLDS = {
   speedMarginKmh: 3,
   speedSeconds: 1,
+  /** Exam-ending per the task catalogue (guideline): this far over in town, not corrected in time. */
+  seriousMarginKmh: 5,
+  seriousSeconds: 3,
   /** A crossing vehicle this many seconds from the junction had to be waited for. */
   gapSeconds: 3.5,
   shoulderCheckSeconds: 6,
@@ -85,6 +89,8 @@ export class DrivingMonitor {
   private limitKmh = 50;
   private speedingFor = 0;
   private speedingReported = false;
+  private seriousFor = 0;
+  private seriousReported = false;
   private lastSignal = { left: -Infinity, right: -Infinity };
   private zebraDistance = new Map<Zebra, number>();
   private lastHit = -Infinity;
@@ -155,7 +161,12 @@ export class DrivingMonitor {
     if (road) this.limitKmh = road.speedLimitKmh;
     const kmh = Math.abs(player.speed) * 3.6;
     this.speedingFor = kmh > this.limitKmh + THRESHOLDS.speedMarginKmh ? this.speedingFor + dt : 0;
-    if (kmh <= this.limitKmh) this.speedingReported = false;
+    if (kmh <= this.limitKmh) this.speedingReported = this.seriousReported = false;
+    this.seriousFor = kmh > this.limitKmh + THRESHOLDS.seriousMarginKmh ? this.seriousFor + dt : 0;
+    if (this.seriousFor > THRESHOLDS.seriousSeconds && !this.seriousReported) {
+      this.seriousReported = true;
+      events.push(this.event('speedingSerious', time));
+    }
     if (this.speedingFor > THRESHOLDS.speedSeconds && !this.speedingReported) {
       this.speedingReported = true;
       events.push(this.event('speeding', time));

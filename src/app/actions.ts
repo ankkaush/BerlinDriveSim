@@ -2,6 +2,7 @@
 import { releaseVirtualInput } from '../input/virtualInput';
 import type { GlanceTarget } from '../sim/observation/glance';
 import type { Gear } from '../sim/vehicle/vehicle';
+import { useExamStore } from './examStore';
 import { useHudStore } from './hudStore';
 import { observation, session } from './session';
 import { useViewStore } from './viewStore';
@@ -23,6 +24,8 @@ export function lookAt(target: GlanceTarget) {
 export const lookAway = (target?: GlanceTarget) => observation.release(target);
 
 export function reset() {
+  // An exam cannot be restarted part-way; it can only be abandoned.
+  if (useExamStore.getState().phase !== 'off') return;
   releaseVirtualInput();
   observation.reset();
   session.reset();

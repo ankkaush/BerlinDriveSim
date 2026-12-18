@@ -93,6 +93,8 @@ describe('driving rules', () => {
     const zone = [{ x: 20, z: 1.6 }, { x: 80, z: 1.6 }];
     expect(drive(zone, { speed: 40 / 3.6 })).toContain('speeding');
     expect(drive(zone, { speed: 31 / 3.6 })).toEqual([]);
+    expect(drive(zone, { speed: 34 / 3.6 })).toEqual(['speeding']);
+    expect(drive(zone, { speed: 40 / 3.6 })).toContain('speedingSerious');
     const main = [{ x: 1.6, z: -20 }, { x: 1.6, z: -55 }];
     expect(drive(main, { speed: 49 / 3.6 })).toEqual([]);
   });

@@ -32,6 +32,7 @@ export const SERIOUS: readonly EventType[] = [
   'redLight',
   'stopSign',
   'rightOfWay',
+  'speedingSerious',
   'collisionObstacle',
   'collisionCar',
   'collisionBike',
@@ -75,6 +76,9 @@ export class MissionRun {
   private expected: Lane | null = null;
   private index = 1;
   private stopping = false;
+  /** A car already standing when asked to stop has to move off first. */
+  private moved = false;
+  private ending = false;
   private detours = 0;
   private started: number | null = null;
   private counts = new Map<EventType, number>();
@@ -88,6 +92,11 @@ export class MissionRun {
     this.lanes = lanes;
     this.zebras = zebras;
     this.route = route;
+  }
+
+  /** The examiner ends the drive wherever it has got to. */
+  requestStop() {
+    this.ending = true;
   }
 
   update(time: number, state: VehiclePose & { speed: number }, events: readonly DrivingEvent[]) {
@@ -106,6 +115,7 @@ export class MissionRun {
   private enter(lane: Lane) {
     if (this.expected && lane !== this.expected) this.detours++;
     this.lane = lane;
+    if (this.stopping) return;
     if (lane.id === this.route[this.index]) this.index++;
     const goal = this.route[this.index];
     if (goal === undefined) {
@@ -145,14 +155,23 @@ export class MissionRun {
 
   private checkFinish(time: number, state: VehiclePose & { speed: number }) {
     const lane = this.lane;
-    if (!lane || this.index < this.route.length || lane.id !== this.route[this.route.length - 1]) return;
-    const along = (state.x - lane.from.x) * lane.dir.x + (state.z - lane.from.z) * lane.dir.z;
-    if (!this.stopping && along >= FINISH_AT) {
+    if (!lane) return;
+    const moving = Math.abs(state.speed) > 0.15;
+    if (!this.stopping) {
+      const along = (state.x - lane.from.x) * lane.dir.x + (state.z - lane.from.z) * lane.dir.z;
+      const arrived =
+        this.index >= this.route.length &&
+        lane.id === this.route[this.route.length - 1] &&
+        along >= FINISH_AT;
+      if (!arrived && !this.ending) return;
       this.stopping = true;
+      this.moved = moving;
       this.instruction = { say: 'stopRight' };
       this.coach = ['finish'];
+      return;
     }
-    if (!this.stopping || Math.abs(state.speed) > 0.15) return;
+    this.moved ||= moving;
+    if (moving || !this.moved) return;
     const events = [...this.counts].map(([type, count]) => ({ type, count }));
     this.instruction = null;
     this.coach = [];

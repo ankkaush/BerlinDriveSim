@@ -113,6 +113,10 @@
     "collisionPedestrian": {
       "title": "Zusammenstoß mit einem Fußgänger",
       "detail": "In der Nähe von Menschen immer bremsbereit sein."
+    },
+    "speedingSerious": {
+      "title": "Deutlich zu schnell",
+      "detail": "Über 3 Sekunden mehr als 5 km/h zu schnell. Laut Fahraufgabenkatalog beendet das die Prüfung."
     }
   },
   "severity": {
@@ -284,5 +288,36 @@
       "title": "Alle fünf",
       "how": "Alle fünf Aufgaben ohne gefundenen Fehler."
     }
+  },
+  "exam": {
+    "menu": "Probeprüfung",
+    "title": "Probeprüfung Klasse B",
+    "intro": "Keine Tipps und keine Hinweise bis zum Bericht. Zuerst die Prüfungsfahrt, dann drei Grundfahraufgaben.",
+    "rules": "Geltendes Recht: mindestens {{total}} Minuten insgesamt, davon {{driving}} Minuten Fahrzeit (FeV Anlage 7).",
+    "reform": "Eine Änderung auf 40 / 25 Minuten ist zum 1. Juli 2027 geplant. Beim Prüfen war sie noch kein geltendes Recht.",
+    "missing": "Nicht enthalten: Sicherheitskontrolle, Fahrten außerorts und auf der Autobahn, technische Fragen.",
+    "full": "Ganze Fahrt ({{driving}} Min.)",
+    "short": "Kurze Fahrt (5 Min., nur im Simulator)",
+    "begin": "Start",
+    "cancel": "Schließen",
+    "abandon": "Prüfung abbrechen",
+    "next": "Fertig",
+    "moving": "Erst anhalten",
+    "timeLeft": "Restliche Fahrzeit: {{time}}",
+    "part": "Grundfahraufgabe {{n}} von 3",
+    "report": "Bericht",
+    "failed": "Nicht bestanden: ein Fehler, der die Prüfung beendet",
+    "errors": "Kein prüfungsbeendender Fehler gefunden, aber es gab Fehler. Ein Prüfer könnte das als nicht bestanden werten.",
+    "clean": "Diese Prüfungen fanden keine Fehler. Das ist kein „bestanden“.",
+    "endedEarly": "Die Prüfung wurde vorzeitig beendet.",
+    "drove": "Gefahren: {{time}} von {{planned}}",
+    "driving": "Prüfungsfahrt",
+    "manoeuvres": "Grundfahraufgaben",
+    "notReached": "Nicht erreicht",
+    "ok": "Keine Fehler gefunden",
+    "observation": "Laut Richtlinie beendet fehlende Verkehrsbeobachtung die Prüfung. Die Schulterblick-Erkennung hier ist dafür zu grob.",
+    "note": "Eine Übungshilfe, keine Prüfung. Die Prüfungen sind begrenzt. Sie ersetzt keine Fahrstunden.",
+    "close": "Zurück zum freien Fahren",
+    "again": "Neue Probeprüfung"
   }
 }

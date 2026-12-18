@@ -6,6 +6,7 @@ import { releaseVirtualInput } from '../input/virtualInput';
 import { Attempt, type Check } from '../rules/manoeuvres/attempt';
 import type { VehicleState } from '../sim/vehicle/vehicle';
 import type { World } from './driveSession';
+import { NO_EXAM, useExamStore } from './examStore';
 import { NO_MISSION, useMissionStore } from './missionStore';
 import { clearLastAward, record } from './progressStore';
 import { district, observation, session, world } from './session';
@@ -81,6 +82,7 @@ function arrive() {
 export function startPractice(id: ManoeuvreId) {
   arrive();
   useMissionStore.setState(NO_MISSION);
+  useExamStore.setState(NO_EXAM);
   practice = new PracticeWorld(id);
   usePracticeStore.setState({ active: id });
   session.load(carObstacles(LAYOUTS[id]), LAYOUTS[id].start, practice);
@@ -89,6 +91,7 @@ export function startPractice(id: ManoeuvreId) {
 export function leavePractice() {
   arrive();
   useMissionStore.setState(NO_MISSION);
+  useExamStore.setState(NO_EXAM);
   practice = null;
   usePracticeStore.setState({ active: null, ...CLEAR });
   session.load(districtObstacles(district), START_POSE, world);

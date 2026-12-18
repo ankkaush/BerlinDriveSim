@@ -113,6 +113,10 @@
     "collisionPedestrian": {
       "title": "Collision with a pedestrian",
       "detail": "Always be ready to stop near people."
+    },
+    "speedingSerious": {
+      "title": "Much too fast",
+      "detail": "More than 5 km/h over the limit for over 3 seconds. The task catalogue counts this as exam-ending."
     }
   },
   "severity": {
@@ -284,5 +288,36 @@
       "title": "All five",
       "how": "Complete all five manoeuvres with no errors found."
     }
+  },
+  "exam": {
+    "menu": "Mock exam",
+    "title": "Mock exam, class B",
+    "intro": "The examiner speaks German. No tips and no alerts until the report. You drive first, then do three basic manoeuvres.",
+    "rules": "Current law: at least {{total}} minutes in total, {{driving}} of them driving (FeV Anlage 7).",
+    "reform": "A change to 40 / 25 minutes is planned for 1 July 2027. It was not yet law when checked.",
+    "missing": "Not included: safety check, driving outside town and on the Autobahn, and technical questions.",
+    "full": "Full drive ({{driving}} min)",
+    "short": "Short drive (5 min, simulator only)",
+    "begin": "Start",
+    "cancel": "Close",
+    "abandon": "Abandon exam",
+    "next": "Done",
+    "moving": "Stop the car first",
+    "timeLeft": "Driving time left: {{time}}",
+    "part": "Manoeuvre {{n}} of 3",
+    "report": "Report",
+    "failed": "Not passed: an error that ends an exam",
+    "errors": "No exam-ending error found, but there were errors. A real examiner might not pass this.",
+    "clean": "These checks found no errors. That is not a pass.",
+    "endedEarly": "The exam ended early.",
+    "drove": "Drove {{time}} of {{planned}}",
+    "driving": "Driving",
+    "manoeuvres": "Basic manoeuvres",
+    "notReached": "Not reached",
+    "ok": "No errors found",
+    "observation": "The guideline treats missing traffic observation as exam-ending. The shoulder-check detection here is too rough to decide that.",
+    "note": "A practice aid, not an examination. The checks are limited. It does not replace driving lessons.",
+    "close": "Back to free driving",
+    "again": "New mock exam"
   }
 }

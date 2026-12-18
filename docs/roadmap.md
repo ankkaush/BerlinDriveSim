@@ -12,7 +12,7 @@ Each milestone ends with: type check, tests, run in a browser, docs update, comm
 | 6 | Manoeuvres | **Done 2026-12-18** (see [manoeuvres](manoeuvres.md)) |
 | 7 | Scenarios and feedback | **Done 2026-12-18** (see [missions](missions.md)) |
 | 8 | Gamification | **Done 2026-12-18** (see [progress](progress.md)) |
-| 9 | Mock exam | German instructions, no hints, report |
+| 9 | Mock exam | **Done 2026-12-18** (see [mock exam](mock-exam.md)) |
 | 10 | Hardening | Performance, accessibility, E2E, documentation |
 
 Recommended change: draft the scenario and rule-event formats during M4-M5, so M7 does not

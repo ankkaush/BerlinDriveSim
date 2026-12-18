@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { openExam } from '../app/exam';
+import { useExamStore } from '../app/examStore';
 import { useHudStore } from '../app/hudStore';
 import { useMissionStore } from '../app/missionStore';
 import { usePracticeStore } from '../app/practice';
@@ -8,6 +10,7 @@ import { DriveControls } from './controls/DriveControls';
 import { LookButtons } from './controls/LookButtons';
 import { keepFocus } from './controls/press';
 import { SteeringControl } from './controls/SteeringControl';
+import { ExamPanel } from './Exam';
 import { DriveLog, FeedbackToast } from './Feedback';
 import { Instruments } from './Instruments';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -45,6 +48,7 @@ export function Overlay() {
   // In exam style nothing is pointed out until the end.
   const silent = useMissionStore((s) => s.active !== null && s.mode === 'exam' && !s.debrief);
   const practising = usePracticeStore((s) => s.active !== null);
+  const exam = useExamStore((s) => s.phase !== 'off');
   return (
     <>
       {/* Stacked on narrow windows; on very wide ones the readout sits between the two header panels. */}
@@ -77,6 +81,15 @@ export function Overlay() {
             >
               {t('menu.practice')}
             </HeaderButton>
+            <HeaderButton
+              pressed={exam}
+              onClick={() => {
+                setMenu(null);
+                if (!exam) openExam();
+              }}
+            >
+              {t('exam.menu')}
+            </HeaderButton>
             <HeaderButton onClick={toggleCamera}>{t(`camera.${mode}`)}</HeaderButton>
             <LanguageSwitch />
           </div>
@@ -103,7 +116,9 @@ export function Overlay() {
           {menu === 'practice' && <PracticeMenu onChoose={() => setMenu(null)} />}
           {menu === 'missions' && <MissionMenu onChoose={() => setMenu(null)} />}
           {mission && <MissionPanel />}
-          {practising ? (
+          {exam ? (
+            <ExamPanel />
+          ) : practising ? (
             <PracticePanel />
           ) : silent ? null : (
             <>
