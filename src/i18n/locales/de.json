@@ -141,7 +141,7 @@
     "errors": "Gefundene Fehler: {{count}}",
     "own": "Simulator-Regel",
     "brake": "Jetzt bremsen!",
-    "note": "Übungshilfe. Ein Prüfer bewertet mehr, und einige Grenzwerte hier sind unsere eigenen.",
+    "note": "Übungshilfe. Ein Prüfer bewertet mehr. Wie jede Prüfung hier gemessen wird, legt der Simulator selbst fest.",
     "examiner": "Prüfer"
   },
   "manoeuvre": {
@@ -187,10 +187,10 @@
     "inGap": "Rückwärts vollständig in der Lücke",
     "kerbDistance": "Höchstens 30 cm vom Bordstein ({{value}} cm)",
     "inBay": "Fahrzeug vollständig in der Parkfläche",
-    "turned": "In Gegenrichtung",
+    "turned": "In Gegenrichtung (auf 15° genau)",
     "keepRight": "Auf der rechten Seite angehalten",
     "startSpeed": "Mindestens 30 km/h beim Bremsen ({{value}} km/h)",
-    "abrupt": "Schlagartig gebremst",
+    "abrupt": "Schlagartig gebremst (voll innerhalb von 0,4 s)",
     "deceleration": "Ausreichende Verzögerung ({{value}} m/s²)",
     "line": "Fahrlinie gehalten"
   },

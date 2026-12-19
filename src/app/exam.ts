@@ -75,7 +75,7 @@ class ManoeuvreWorld implements World {
   hit() {
     // Touching something ends the exam at once. The unfinished manoeuvre is not judged further.
     if (useExamStore.getState().phase !== 'manoeuvre') return;
-    results.push({ id: this.current.id, checks: [{ id: 'contact', ok: false, basis: 'official' }] });
+    results.push({ id: this.current.id, checks: [{ id: 'contact', ok: false, basis: 'simulator' }] });
     finishExam();
   }
 

@@ -3,8 +3,8 @@
 Accessed 2026-12-18. Facts are restated in our own words; the source text is not copied.
 
 Source: Fahraufgabenkatalog, Grundfahraufgaben Klasse B, Verkehrsblatt-Dokument S 3210, version
-01|21, as hosted by DEKRA:
-https://dekraprod-media.e-spirit.cloud/578b2cd5-7629-485e-a4b6-6c4e73f71231/media/dekra-few-grundfahraufgaben-b.pdf
+01|21. It was read from a copy on a DEKRA media server, which is not linked here: the terms for
+reusing it are not established. Nothing from the document is included beyond the facts below.
 Legal hook: FeV Anlage 7 Nr. 2.1.4 (the catalogue is part of the Prüfungsrichtlinie).
 Whether a newer version exists is UNVERIFIED.
 

@@ -42,7 +42,7 @@ describe('mock exam flow', () => {
     expect(phase).toBe('report');
     expect(report?.outcome).toBe('critical');
     expect(report?.critical).toEqual([
-      { kind: 'check', manoeuvre: 'parallelPark', check: 'contact', simulator: false },
+      { kind: 'check', manoeuvre: 'parallelPark', check: 'contact', simulator: true },
     ]);
     expect(report?.recorded).toEqual([]);
     expect(report?.notReached).toHaveLength(2);

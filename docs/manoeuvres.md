@@ -8,7 +8,8 @@ The exam tests three: one of the two reversing tasks, and two of the other three
 
 ## How an attempt is judged
 The car must be stationary; press **Finish and check** (braking is judged by itself). The result
-lists each check. Checks labelled "simulator rule" are our reading of criteria the catalogue leaves open:
+lists each check. The tasks follow the catalogue, but how each check is detected is the simulator's
+own. Checks labelled "simulator rule" also use a threshold or rule the catalogue does not give:
 
 | Criterion | Simulator rule |
 |---|---|
@@ -20,6 +21,7 @@ lists each check. Checks labelled "simulator rule" are our reading of criteria t
 | Enough deceleration | Average at least 7 m/s² |
 | Keeping the line | At most 0.5 m sideways |
 | Turned around | Within 15° of the opposite direction |
+| Contact | Touching anything fails the check, and ends a mock exam |
 
 ## Limits
 - "No errors found" is not a pass. An examiner also judges how the manoeuvre was done.

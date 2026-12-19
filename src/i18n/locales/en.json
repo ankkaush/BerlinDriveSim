@@ -141,7 +141,7 @@
     "errors": "Errors found: {{count}}",
     "own": "simulator rule",
     "brake": "Brake now!",
-    "note": "Practice aid. An examiner judges more than this, and some limits here are our own.",
+    "note": "Practice aid. An examiner judges more than this. How each check is measured is the simulator's own.",
     "examiner": "Examiner"
   },
   "manoeuvre": {
@@ -187,10 +187,10 @@
     "inGap": "Reversed fully into the gap",
     "kerbDistance": "At most 30 cm from the kerb ({{value}} cm)",
     "inBay": "Whole car inside the bay",
-    "turned": "Facing the opposite direction",
+    "turned": "Facing the opposite direction (within 15°)",
     "keepRight": "Finished on the right-hand side",
     "startSpeed": "At least 30 km/h when braking ({{value}} km/h)",
-    "abrupt": "Brake applied at once",
+    "abrupt": "Brake applied at once (fully within 0.4 s)",
     "deceleration": "Strong enough deceleration ({{value}} m/s²)",
     "line": "Kept the line"
   },

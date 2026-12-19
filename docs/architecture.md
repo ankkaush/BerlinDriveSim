@@ -45,8 +45,7 @@ Looking is graded in the real exam, so head direction is simulation data.
 
 - `sim/observation/gaze.ts` holds the head pose, its limits and the zones for road, interior mirror,
   side mirrors and both shoulder checks. Zones are data, supplied per cockpit model.
-- Built: drag-to-look, deliberate glances, working mirrors and a time-stamped check log that the
-  rules can read later. See [controls and observation](controls-and-observation.md).
+- Built: drag-to-look, deliberate glances, working mirrors and a time-stamped check log. See [controls and observation](controls-and-observation.md).
 - Rules such as "shoulder check before turning" read this log (see [traffic and rules](traffic-and-rules.md)).
 - A glance counts only if it was really performed; no rule may infer it from other input.
 
@@ -98,9 +97,9 @@ Unit tests sit next to the code they test.
 | Keyboard driving feels twitchy | High | Input ramping, speed-sensitive steering, tune early in M2 |
 | Shoulder checks and mirror use awkward on desktop | High | Glance keys plus mouse look; prototype in M3 |
 | Mirrors add three extra scene renders | High | Low-resolution targets and a reused shadow map; measured at 60 fps on an M4 |
-| Traffic AI grows without bound | High | Scripted, deterministic actors on lane graphs |
+| Traffic AI grows without bound | High | Deterministic actors on lane graphs |
 | Cockpit and car assets | Medium | Build simple original geometry; CC0 assets only after per-file check |
-| German signs and DIN 1451 lettering | Medium | Draw SVGs from official definitions; verify each file and font licence |
+| German signs and lettering | Medium | Signs are drawn on a canvas from their descriptions, with system fonts; no external artwork or font files |
 | Road and lane data model is hard to change later | Medium | Lane graph with stop lines and priority designed in M4 before content |
 | Exam reform in 2027 | Medium | Versioned exam config |
 | Outdated or unofficial scoring sources | Medium | Source labels; never claim official scoring |

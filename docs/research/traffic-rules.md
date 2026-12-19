@@ -1,6 +1,9 @@
-# StVO rules to encode
+# StVO rules behind the simulator
 
 Accessed 2026-12-18. All rows are LAW from https://www.gesetze-im-internet.de/stvo_2013/
+
+This is background research. Not every rule listed is checked: see
+[traffic and rules](../traffic-and-rules.md).
 
 | Topic | Rule (paraphrased) | Ref |
 |---|---|---|

@@ -35,13 +35,21 @@ indicator and source.
 | `freeLook` | Dragging the view around |
 
 A zone counts after the gaze has rested on it for 0.3 s, so sweeping past does not count. A
-mirror visible at the edge of the forward view is not a check. Nothing is judged or penalised yet.
+mirror visible at the edge of the forward view is not a check.
+
+## What the checks are used for
+| Where | What is looked for | Effect |
+|---|---|---|
+| Turning left or right at a junction (not roundabouts or bends) | A check over the shoulder on that side, no more than 6 s before entering the junction, or in it | A tip in the driving log; lowers mission XP. The mock exam lists it but it never changes the outcome |
+| Reversing, parking and turning-round practice | A shoulder check at most 8 s before reversing or moving off, and a further shoulder or mirror check while manoeuvring | Part of the manoeuvre result, labelled a simulator rule |
+
+Mirror checks are not judged while driving.
 
 The 0.3 s dwell, the gaze zones, head speed and the 4 s on-screen tick are simulator choices, not
 official examination values.
 
 ## Limits
 - A tick confirms that the head turned, not that the driver saw or understood anything.
-- A free look and a glance both register; later rules decide whether a free look is enough.
+- A free look and a glance both register, and both count for these checks.
 - The log is kept in memory only and is cleared by Backspace or a reload.
 - Touch multi-press (wheel and pedal together) has not been tested on a touch device.

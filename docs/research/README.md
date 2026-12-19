@@ -12,7 +12,7 @@ Accessed: **2026-12-18**. Labels used in every file:
 
 - [exam-structure.md](exam-structure.md) - format, duration, safety checks, basic manoeuvres
 - [assessment-and-errors.md](assessment-and-errors.md) - scoring and exam-ending errors
-- [traffic-rules.md](traffic-rules.md) - StVO rules the simulator will encode
+- [traffic-rules.md](traffic-rules.md) - StVO rules behind the simulator (not all are checked)
 - [reform-2027.md](reform-2027.md) - pending changes
 
 ## Sources

@@ -1,7 +1,7 @@
 /**
- * One attempt at a basic manoeuvre. The listed errors come from the task catalogue
- * (docs/research/manoeuvres.md); the numbers marked 'simulator' are our own, because
- * the catalogue does not give them.
+ * One attempt at a basic manoeuvre. The tasks and listed errors come from a 2021 copy of the
+ * task catalogue (docs/research/manoeuvres.md). How each one is detected is the simulator's,
+ * and checks whose threshold or consequence the catalogue does not give are marked 'simulator'.
  */
 import {
   BAY,
@@ -16,7 +16,7 @@ import { secondsSinceCheck, type ObservationLog } from '../../sim/observation/tr
 import type { GlanceTarget } from '../../sim/observation/glance';
 import type { VehicleState } from '../../sim/vehicle/vehicle';
 
-/** 'official' = stated in the catalogue; 'simulator' = our reading of a vague criterion. */
+/** 'official' = criterion stated in the catalogue; 'simulator' = our own threshold or rule. */
 export type Basis = 'official' | 'simulator';
 export type CheckId =
   | 'observation'
@@ -189,7 +189,7 @@ export class Attempt {
       ...official(id, ok, value),
       basis: 'simulator',
     });
-    const noContact = official('contact', !this.contacted);
+    const noContact = chosen('contact', !this.contacted);
 
     if (this.id === 'hardBrake') {
       const kmh = Math.round(this.startSpeed * 3.6);
@@ -197,7 +197,7 @@ export class Attempt {
       const deceleration = braking > 0 ? this.startSpeed / braking : 0;
       return [
         official('startSpeed', kmh >= LIMITS.startSpeedKmh, kmh),
-        official(
+        chosen(
           'abrupt',
           this.pedalAt !== null && this.fullAt !== null && this.fullAt - this.pedalAt <= LIMITS.abruptSeconds,
         ),
@@ -252,7 +252,7 @@ export class Attempt {
     const wheels = points(state, WHEEL.x, WHEEL.z);
     return [
       observation,
-      official('turned', degreesFrom(state.heading, Math.PI) <= LIMITS.turnedDegrees),
+      chosen('turned', degreesFrom(state.heading, Math.PI) <= LIMITS.turnedDegrees),
       // Heading south, the right-hand side is the western half.
       official('keepRight', wheels.every((p) => p.x < 0 && p.x > -EDGE)),
       chosen('kerb', !this.kerb),

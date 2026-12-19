@@ -12,7 +12,7 @@ Roads are straight and run north-south or east-west.
 |---|---|---|
 | Start, south end of the main road | | Moving off |
 | First junction (A) | Traffic lights | Red, red-amber, green, amber; stop line |
-| Main road, after A | Zebra crossing, sign 350 | Approaching a crossing (no pedestrians yet) |
+| Main road, after A | Zebra crossing, sign 350 | Approaching a crossing; pedestrians step up as you approach |
 | Second junction (B) | Priority road (306), side road has STOP (206) | Priority and stopping |
 | North end (C) | Roundabout, signs 205 + 215 | Giving way, going round |
 | East of the main road | 30 zone, signs 274.1 / 274.2 | Right before left, no signs or lines |
@@ -46,6 +46,7 @@ priority, yield, stop or right-before-left. `successors` gives the reachable lan
 
 ## Limits
 - Road users and rule checks are described in [traffic and rules](traffic-and-rules.md).
-- No routes, destinations, map display or instructions.
+- No destinations or map display. Routes and instructions come only from [missions](missions.md) and
+  the [mock exam](mock-exam.md).
 - No pedestrian lights, turn arrows or lane markings at junctions.
 - Lamps, trees, sign posts and street furniture are solid; kerbs are not.

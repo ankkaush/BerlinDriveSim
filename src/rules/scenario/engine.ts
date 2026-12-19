@@ -27,7 +27,12 @@ export type Coach =
 const FINISH_AT = 30;
 const TURN_AROUND_COST = 6;
 const EXIT: Record<Turn, number> = { right: 1, straight: 2, left: 3, uTurn: 4 };
-/** Errors of a kind that ends a real exam (PRL 1.7, Fahraufgabenkatalog; guideline). */
+/**
+ * What ends a mock exam here, and counts as serious in missions. This is the simulator's
+ * decision, not a statement of law. Lights, signs, right of way and speed draw on a 2021 copy
+ * of the task catalogue (a guideline, not confirmed as current) and are judged more simply than
+ * it describes. Stopping for any collision is the simulator's own, conservative rule.
+ */
 export const SERIOUS: readonly EventType[] = [
   'redLight',
   'stopSign',

@@ -17,7 +17,8 @@ It runs locally on your own computer, with an English or German interface.
 - Driver's view and outside view, working mirrors, shoulder checks and indicators
 - Simplified driving-rule checks with a driving log
 - Three missions with a German examiner (text, and speech if your computer has a German voice)
-- Practice grounds for the five Class B basic manoeuvres
+- Practice grounds for the five Class B basic manoeuvres. Bay parking covers perpendicular parking
+  only, not angled bays
 - A mock exam with a report. It never says that you passed or failed
 - XP and badges, saved only in your browser
 

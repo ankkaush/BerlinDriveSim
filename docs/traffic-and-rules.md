@@ -36,5 +36,5 @@ indicating for lane changes or moving off, mirror checks, and hesitating or bloc
 - A turn is judged when the car leaves the junction, so its alerts come then.
 - Other drivers assume the learner goes straight on.
 - A driver that has waited 6 s at a junction goes if nothing is inside it, to avoid deadlock.
-- Meeting crossing traffic at a particular junction is left to chance; scripted situations come
-  with the scenario engine (Milestone 7).
+- Whether crossing traffic meets the learner at a particular junction is left to chance. Cars are
+  not scripted to create situations, in missions or elsewhere.

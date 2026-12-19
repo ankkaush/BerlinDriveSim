@@ -83,9 +83,6 @@ function Findings({ list }: { list: Finding[] }) {
               ✗ {t(`check.${f.check}`, { value: f.value })}
               {f.simulator && <span className="text-white/50"> ({t('practice.own')})</span>}
             </span>
-            {f.check === 'contact' && (
-              <span className="block text-white/50">{t('exam.basis.simulator')}</span>
-            )}
           </li>
         ),
       )}

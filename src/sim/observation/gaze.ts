@@ -36,7 +36,7 @@ export function classifyGaze(pose: HeadPose, zones: readonly GazeZone[]): Observ
   return zones.find((z) => inRange(pose.yaw, z.yaw) && inRange(pose.pitch, z.pitch))?.target ?? null;
 }
 
-/** Provisional zones for a left-hand-drive car; to be tuned when mirrors exist. */
+/** Zones for the left-hand-drive compact car, matching its mirrors. Simulator choices. */
 export const DEFAULT_GAZE_ZONES: readonly GazeZone[] = [
   { target: 'road', yaw: [-20, 20], pitch: [-15, 15] },
   { target: 'mirrorInterior', yaw: [-45, -22], pitch: [0, 25] },

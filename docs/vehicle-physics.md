@@ -33,5 +33,5 @@ A dynamic tyre model, mentioned in the first architecture proposal, has been def
 urban exam driving needs it yet.
 
 ## Tuning notes
-Judged so far by tests and scripted browser driving only. Steering feel, pedal ramps and
-self-centring need a person at the keyboard.
+Tuned with tests and scripted browser driving. Steering feel, pedal ramps and self-centring have
+not been compared with a real car.
