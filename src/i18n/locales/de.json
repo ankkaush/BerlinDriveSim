@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Frühe Vorschau: kleines Viertel mit Verkehr. Eine Übungshilfe, kein Ersatz für Fahrstunden.",
+    "stage": "Frühe Vorschau: kleines Viertel mit Verkehr. Unabhängige Übungshilfe, keine Fahrschule und kein Ersatz für Fahrstunden.",
     "scene": "3D-Ansicht vom Fahrersitz"
   },
   "language": {
@@ -20,7 +20,7 @@
     "indicators": "Blinker: Q links · E rechts (erneut drücken zum Ausschalten)",
     "look": "Zum Schauen halten: ↑ Innenspiegel · ← → Außenspiegel · , . Schulterblick"
   },
-  "disclaimer": "Eine Übungshilfe. Sie ersetzt weder den Fahrunterricht noch die Fahrpraxis im echten Verkehr.",
+  "disclaimer": "BerlinDriveSim ist ein unabhängiges Softwareprojekt, keine Fahrschule und kein professioneller Fahrunterricht. Es ersetzt weder Fahrstunden noch die Fahrpraxis im echten Verkehr.",
   "error": {
     "webgl": "Die 3D-Ansicht konnte nicht gestartet werden. Prüfen Sie, ob Ihr Browser WebGL 2 unterstützt und die Hardwarebeschleunigung aktiviert ist."
   },
@@ -218,7 +218,7 @@
   "mission": {
     "menu": "Missionen",
     "learn": "Lernen",
-    "exam": "Wie in der Prüfung",
+    "exam": "Prüfungsstil",
     "learnNote": "Tipps und Hinweise.",
     "examNote": "Nur Anweisungen. Keine Tipps oder Hinweise bis zum Ende.",
     "free": "Zurück zum freien Fahren",
@@ -232,7 +232,7 @@
     "time": "Zeit: {{seconds}} s",
     "detours": "Anders abgebogen als verlangt: {{count}}",
     "clean": "Keine konfigurierten Fehler erkannt",
-    "serious": "Mindestens eine dieser Fehlerarten kann eine echte Prüfung beenden.",
+    "serious": "Laut einer Kopie der Prüfungsrichtlinien von 2021 kann mindestens eine dieser Fehlerarten eine echte Prüfung beenden. Dies ist keine Prüferentscheidung.",
     "note": "Das ist kein Prüfungsergebnis. Die Prüfungen sind begrenzt, und es gibt keine offizielle Punktzahl.",
     "lightsAndStop": {
       "title": "Ampel und STOP-Schild",
@@ -268,7 +268,7 @@
       "how": "Eine Mission ohne erkannten konfigurierten Fehler beenden."
     },
     "examClean": {
-      "title": "Ruhig wie in der Prüfung",
+      "title": "Ruhig im Prüfungsstil",
       "how": "Eine Mission im Prüfungsstil ohne erkannten konfigurierten Fehler beenden."
     },
     "observer": {
@@ -297,7 +297,7 @@
     "title": "Probeprüfung Klasse B",
     "intro": "Keine Tipps und keine Hinweise bis zum Bericht. Zuerst die Prüfungsfahrt, dann drei Grundfahraufgaben. Es gibt kein Prüfungsergebnis.",
     "rules": "Geltendes Recht: mindestens {{total}} Minuten insgesamt, davon {{driving}} Minuten Fahrzeit (FeV Anlage 7).",
-    "reform": "Eine Änderung auf 40 / 25 Minuten ist zum 1. Juli 2027 geplant. Beim Prüfen war sie noch kein geltendes Recht.",
+    "reform": "Eine Reform, die diese Zeiten ändern könnte, wurde am 18. Dezember 2026 mit Maßgaben beschlossen. Endgültige Zeiten und Beginn waren noch nicht bestätigt (Stand: 19. Dezember 2026).",
     "missing": "Nicht enthalten: Sicherheitskontrolle, Fahrten außerorts und auf der Autobahn, technische Fragen.",
     "full": "Ganze Fahrt ({{driving}} Min.)",
     "short": "Kurze Fahrt (5 Min., nur im Simulator)",
@@ -314,17 +314,17 @@
     "note": "Das ist kein Prüfungsergebnis. Der Simulator prüft nur einen Teil und ersetzt keine Fahrstunden.",
     "close": "Zurück zum freien Fahren",
     "again": "Neue Probeprüfung",
-    "critical": "Prüfung beendet – kritischer Fehler",
+    "critical": "Probeprüfung beendet – kritischer Fehler",
     "recorded": "Fehler erfasst",
     "noneDetected": "Keine konfigurierten Fehler erkannt",
-    "criticalTitle": "Kritischer Fehler – Prüfung abgebrochen",
-    "recordedTitle": "Erfasste Fehler – sie brechen die Prüfung hier nicht ab",
+    "criticalTitle": "Kritischer Fehler – Probeprüfung abgebrochen",
+    "recordedTitle": "Erfasste Fehler – sie brechen die Probeprüfung hier nicht ab",
     "notAssessedTitle": "Nicht bewertet",
     "unreliable": "Von einer zu groben Erkennung bemerkt, zählt nicht:",
-    "canEnd": "Laut Fahraufgabenkatalog beendet ein klares Missachten des Vorrangs hier die Prüfung. Der Simulator kann die Schwere nicht beurteilen und erfasst es nur.",
+    "canEnd": "Laut einer Kopie des Fahraufgabenkatalogs von 2021 beendet ein klares Missachten des Vorrangs eine echte Prüfung. Der Simulator kann die Schwere nicht beurteilen und erfasst es nur.",
     "basis": {
-      "catalogue": "Laut Fahraufgabenkatalog (Richtlinie) prüfungsbeendend. Die Erkennung stammt vom Simulator.",
-      "severity": "Laut Fahraufgabenkatalog in schwerer Form prüfungsbeendend. Der Simulator kann leichtere Fälle nicht unterscheiden und bricht in beiden ab.",
+      "catalogue": "Laut Fahraufgabenkatalog (Richtlinie, Kopie von 2021) prüfungsbeendend. Die Erkennung stammt vom Simulator, es ist keine Prüferentscheidung.",
+      "severity": "Laut Fahraufgabenkatalog (Kopie von 2021) in schwerer Form prüfungsbeendend. Der Simulator kann leichtere Fälle nicht unterscheiden und bricht in beiden ab.",
       "orientation": "Simulator-Regel nach einem Orientierungswert des Fahraufgabenkatalogs (Richtlinie, kein Gesetz; Stand 2021): über 3 s mehr als 5 km/h zu schnell.",
       "simulator": "Simulator-Regel."
     },
@@ -340,6 +340,7 @@
   },
   "demo": {
     "start": "Stadtrundfahrt starten",
-    "hint": "Das Auto fährt etwa 4 Minuten von selbst. Neu laden, um von vorn zu beginnen."
+    "hint": "Das Auto fährt etwa 4 Minuten von selbst. Neu laden, um von vorn zu beginnen.",
+    "notice": "Vorprogrammierte Demonstrationsfahrt. Kein Beispiel für korrektes Fahren in der Prüfung."
   }
 }

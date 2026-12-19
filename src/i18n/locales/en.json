@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "BerlinDriveSim",
-    "stage": "Early preview: a small district with traffic. A practice aid, not a replacement for driving lessons.",
+    "stage": "Early preview: a small district with traffic. An independent practice aid, not a driving school or a replacement for lessons.",
     "scene": "3D view from the driving seat"
   },
   "language": {
@@ -20,7 +20,7 @@
     "indicators": "Indicators: Q left · E right (press again to cancel)",
     "look": "Hold to look: ↑ rear-view mirror · ← → side mirrors · , . shoulder checks"
   },
-  "disclaimer": "A practice aid. It does not replace professional driving lessons or real driving practice.",
+  "disclaimer": "BerlinDriveSim is an independent software project, not a driving school or a professional driving instruction service. It does not replace driving lessons or real driving practice.",
   "error": {
     "webgl": "The 3D view could not start. Check that your browser supports WebGL 2 and hardware acceleration is on."
   },
@@ -232,7 +232,7 @@
     "time": "Time: {{seconds}} s",
     "detours": "Other turns than asked: {{count}}",
     "clean": "No configured errors detected",
-    "serious": "At least one of these kinds of error can end a real exam.",
+    "serious": "According to a 2021 copy of the exam guidelines, at least one of these kinds of error can end a real exam. This is not an examiner's decision.",
     "note": "This is not an exam result. The checks are limited, and there is no official score.",
     "lightsAndStop": {
       "title": "Lights and a STOP sign",
@@ -268,7 +268,7 @@
       "how": "Finish a mission with no configured errors detected."
     },
     "examClean": {
-      "title": "Calm under exam rules",
+      "title": "Calm in exam style",
       "how": "Finish an exam-style mission with no configured errors detected."
     },
     "observer": {
@@ -297,7 +297,7 @@
     "title": "Mock exam, class B",
     "intro": "The examiner speaks German. No tips and no alerts until the report. You drive first, then do three basic manoeuvres. It gives no examination result.",
     "rules": "Current law: at least {{total}} minutes in total, {{driving}} of them driving (FeV Anlage 7).",
-    "reform": "A change to 40 / 25 minutes is planned for 1 July 2027. It was not yet law when checked.",
+    "reform": "A reform that could change these times was approved with conditions on 18 December 2026. The final times and start date were not yet confirmed (checked 19 December 2026).",
     "missing": "Not included: safety check, driving outside town and on the Autobahn, and technical questions.",
     "full": "Full drive ({{driving}} min)",
     "short": "Short drive (5 min, simulator only)",
@@ -314,17 +314,17 @@
     "note": "This is not an examination result. The simulator checks only some things, and it does not replace driving lessons.",
     "close": "Back to free driving",
     "again": "New mock exam",
-    "critical": "Examination ended — critical error",
+    "critical": "Mock exam ended — critical error",
     "recorded": "Errors recorded",
     "noneDetected": "No configured errors detected",
-    "criticalTitle": "Critical error — examination stopped",
-    "recordedTitle": "Recorded errors — these do not stop the examination here",
+    "criticalTitle": "Critical error — mock exam stopped",
+    "recordedTitle": "Recorded errors — these do not stop the mock exam here",
     "notAssessedTitle": "Not assessed",
     "unreliable": "Noticed by a detector too rough to count:",
-    "canEnd": "The task catalogue ends an exam for a clear failure to give priority here. The simulator cannot judge how serious it was, so it only records it.",
+    "canEnd": "A 2021 copy of the task catalogue ends a real exam for a clear failure to give priority. The simulator cannot judge how serious this was, so it only records it.",
     "basis": {
-      "catalogue": "Exam-ending in the task catalogue (guideline). Detection is the simulator's.",
-      "severity": "Exam-ending in the task catalogue when serious. The simulator cannot tell a milder case apart and stops for both.",
+      "catalogue": "Exam-ending in a 2021 copy of the task catalogue (guideline). Detection is the simulator's, not an examiner's decision.",
+      "severity": "Exam-ending in a 2021 copy of the task catalogue when serious. The simulator cannot tell a milder case apart and stops for both.",
       "orientation": "Simulator rule, based on an orientation value in the task catalogue (guideline, not law; 2021 copy): more than 5 km/h over for 3 s.",
       "simulator": "Simulator rule."
     },
@@ -340,6 +340,7 @@
   },
   "demo": {
     "start": "Start the city tour",
-    "hint": "The car drives itself for about 4 minutes. Reload the page to start over."
+    "hint": "The car drives itself for about 4 minutes. Reload the page to start over.",
+    "notice": "Scripted demonstration. Not an example of correct exam driving."
   }
 }

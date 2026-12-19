@@ -20,7 +20,7 @@ because the official thresholds for smaller errors cannot be verified.
 
 | Outcome | Meaning |
 |---|---|
-| Examination ended — critical error | A condition below stopped the exam at once |
+| Mock exam ended — critical error | A condition below stopped the exam at once |
 | Errors recorded | Only errors that do not stop the exam here |
 | No configured errors detected | The checks that exist noted nothing. Not a statement about the drive as a whole |
 

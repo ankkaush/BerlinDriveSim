@@ -9,11 +9,11 @@ const strings = (node: object): string[] =>
 describe('report wording', () => {
   it('words the outcomes as agreed, in both languages', () => {
     expect([en.exam.critical, en.exam.noneDetected]).toEqual([
-      'Examination ended — critical error',
+      'Mock exam ended — critical error',
       'No configured errors detected',
     ]);
     expect([de.exam.critical, de.exam.noneDetected]).toEqual([
-      'Prüfung beendet – kritischer Fehler',
+      'Probeprüfung beendet – kritischer Fehler',
       'Keine konfigurierten Fehler erkannt',
     ]);
   });

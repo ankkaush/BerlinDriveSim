@@ -20,9 +20,17 @@ export function DemoOverlay() {
     return () => window.clearInterval(timer);
   }, [driving]);
 
-  if (driving) return <div className="absolute inset-0 cursor-none" />;
+  // On screen before and during the tour, so that it is part of any recording.
+  const notice = (
+    <p className="pointer-events-none absolute inset-x-0 top-3 mx-auto w-fit max-w-[90%] rounded-md bg-slate-950/80 px-3 py-1 text-center text-sm text-white">
+      {t('demo.notice')}
+    </p>
+  );
+
+  if (driving) return <div className="absolute inset-0 cursor-none">{notice}</div>;
   return (
     <div className="absolute inset-0 grid place-items-center">
+      {notice}
       <button
         type="button"
         autoFocus

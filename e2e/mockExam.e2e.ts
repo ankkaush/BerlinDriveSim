@@ -21,7 +21,7 @@ test('a critical error stops the exam, and the report declares no result', async
   await setOff(page);
   await page.keyboard.down('KeyW');
   const report = page.getByRole('status').filter({ hasText: 'Report' });
-  await expect(report).toContainText('Examination ended — critical error', { timeout: 90_000 });
+  await expect(report).toContainText('Mock exam ended — critical error', { timeout: 90_000 });
   await page.keyboard.up('KeyW');
   await expect(report).toContainText('This is not an examination result');
   await expect(report).toContainText('Not assessed');
@@ -36,6 +36,6 @@ test('a critical error stops the exam, and the report declares no result', async
 
   await button(page, /^de$/i).click();
   const bericht = page.getByRole('status').filter({ hasText: 'Bericht' });
-  await expect(bericht).toContainText('Prüfung beendet – kritischer Fehler');
+  await expect(bericht).toContainText('Probeprüfung beendet – kritischer Fehler');
   await expect(page.locator('body')).not.toContainText(/bestanden|durchgefallen/i);
 });

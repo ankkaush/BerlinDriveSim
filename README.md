@@ -10,6 +10,13 @@ It runs locally on your own computer, with an English or German interface.
 > approved by a professional driving instructor or an official driving examination body. It does not
 > replace a qualified instructor, real driving lessons or official exam preparation, and what it says
 > about your driving can be wrong.
+>
+> BerlinDriveSim is an independent software project. It is not a driving school and does not offer
+> professional driving instruction.
+>
+> **Deutsch:** BerlinDriveSim ist ein unabhängiges Softwareprojekt, keine Fahrschule und kein
+> professioneller Fahrunterricht. Es ersetzt weder Fahrstunden noch die offizielle
+> Prüfungsvorbereitung, und seine Bewertungen sind keine Prüfungsentscheidungen.
 
 ## What is in it
 - A small invented town district with traffic lights, a roundabout, right-before-left junctions,
@@ -77,7 +84,8 @@ of correct exam driving:** for instance, it records no shoulder checks.
 - No steering wheel, pedals or game controller. Not designed for phones or tablets.
 - The 3D picture is demanding. Slower computers have not been measured and may run slowly or hot.
 - Exam research reflects what was checked on 2026-12-18 and partly relies on older third-party
-  copies of guidelines. A reform is planned; see [research](docs/research/reform-2027.md).
+  copies of guidelines. A reform was approved with conditions on 18 December 2026; its final terms were not
+  confirmed on 19 December. See [research](docs/research/reform-2027.md).
 - Street, shop and place names are invented or generic. The district is not a map of real places.
 
 ## Development
