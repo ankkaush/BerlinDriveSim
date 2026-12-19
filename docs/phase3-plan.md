@@ -1,5 +1,7 @@
 # Phase 3 plan: the whole district
 
+_A planning record, kept as written apart from wording. "The owner" is the project's author._
+
 Status: **built (with solid furniture) and approved 2026-12-18.**
 [Before and after](screenshots/phase3/).
 
@@ -37,7 +39,7 @@ any new variety, so both will add some cost. Slower computers are still unmeasur
 - **Clean-up:** the old plainer house and pavement code is removed.
 
 ## One decision: solid street furniture everywhere?
-You approved solid columns, cabinets and bicycle stands for the slice only.
+Solid columns, cabinets and bicycle stands were approved for the slice only.
 - **Yes (recommended):** the same three objects across the district, in the same strip beside the
   walkway, with the same tests (off the road, 2.5 m of pavement left, clear of junctions, stops a car).
 - **No:** outside the slice they are left out, and those pavements look emptier.
@@ -58,7 +60,7 @@ You approved solid columns, cabinets and bicycle stands for the slice only.
 5. Before-and-after screenshots, drive, tests, performance
 
 ## Done when
-- You drive the loops and say it reads as one Berlin district.
+- The owner drives the loops and agrees it reads as one Berlin district.
 - Signs and signals are as readable as before, checked at every junction.
 - All tests pass, 60 fps at 1920×1200 on the M4, draw calls within 700, first frame within 1 s.
 
@@ -67,5 +69,5 @@ Cockpit (4), people, cyclists and cars (5), dashboard, voice and later phases. N
 
 ## Risks
 - The limits seen in Phase 2 (flat shop windows, simple trees, crude people) will show everywhere.
-- Repetition is the main visual risk at this size. If it still feels copied after step 4, I will show
-  you and propose alternatives, such as CC0 textures listed for your approval.
+- Repetition is the main visual risk at this size. If it still feels copied after step 4, alternatives
+  will be proposed, such as CC0 textures listed for approval.

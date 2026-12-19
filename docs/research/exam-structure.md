@@ -1,6 +1,7 @@
 # Class B practical exam: structure
 
-Accessed 2026-12-18. Source keys are in [README.md](README.md).
+Accessed 2026-12-18. Source keys are in [README.md](README.md). Rows marked PRL come from an
+unofficial reprint and are **unconfirmed**.
 
 | Rule | Ref | Source | Type |
 |---|---|---|---|

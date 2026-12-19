@@ -1,4 +1,4 @@
-# Architecture (approved 2026-12-18)
+# Architecture
 
 ## Layers
 Dependencies point downwards only. `sim` and `rules` are pure TypeScript with no React, Three.js or DOM.
@@ -25,20 +25,20 @@ React re-renders; Zustand holds only UI-rate state.
 |---|---|---|
 | UI / build | React 19.3, Vite 8, Tailwind 4 | Current and compatible |
 | Language | TypeScript **6.0**, strict | 7.1 exists, but typescript-eslint supports <6.1 |
-| 3D | three 0.187, R3F 9.8 (WebGL2), drei sparingly | R3F 9 requires React <19.4; v10 is pre-release |
+| 3D | three 0.187, R3F 9.8 (WebGL2) | R3F 9 requires React <19.4; v10 is pre-release |
 | Vehicle physics | **Own kinematic bicycle model** (dynamic tyres deferred) | Low-speed parking and creep must be predictable and unit-testable |
 | Collisions | Own 2D box tests first; Rapier only if 3D physics is needed | The world is essentially flat; fewer moving parts |
 | State | Zustand 5 | Small, usable outside React |
 | i18n | i18next + react-i18next, typed keys | EN/DE, UI language separate from examiner language |
 | Tests | Vitest; Playwright in the installed Chrome | Rules and physics are pure functions |
-| Persistence | localStorage / IndexedDB | No backend |
-| Content validation | Hand-written checks now; zod if scenario files need it | Reject bad JSON at load |
+| Persistence | localStorage | No backend |
+| Content validation | Hand-written checks | Reject bad JSON at load |
 
 ### Alternatives rejected
 - **Rapier raycast vehicle:** quick to start and handles collisions and terrain, but tyre tuning is
   indirect, community reports mention creep on slopes while braked, and tests need WASM.
 - **@react-three/rapier:** 2.2.0 pins rapier3d-compat 0.19.2 (core is 0.21.0). Not needed yet.
-- **Game engine (Unity, Godot):** better tooling, but leaves the web stack you asked for.
+- **Game engine (Unity, Godot):** better tooling, but leaves the web stack.
 
 ## Observation system
 Looking is graded in the real exam, so head direction is simulation data.
@@ -47,7 +47,7 @@ Looking is graded in the real exam, so head direction is simulation data.
   side mirrors and both shoulder checks. Zones are data, supplied per cockpit model.
 - Built: drag-to-look, deliberate glances, working mirrors and a time-stamped check log that the
   rules can read later. See [controls and observation](controls-and-observation.md).
-- Later: rules such as "shoulder check within a few seconds before turning" (M5).
+- Rules such as "shoulder check before turning" read this log (see [traffic and rules](traffic-and-rules.md)).
 - A glance counts only if it was really performed; no rule may infer it from other input.
 
 ## Exam requirements

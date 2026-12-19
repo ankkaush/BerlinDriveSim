@@ -11,4 +11,6 @@ Every model, texture, sound, font or image added to the project gets a row here 
 | Windows, shopfronts, doors, posters, name plates, railings; all business and street names | Painted on a canvas (`render/city/art.ts`) | Project's own |
 | Houses and street furniture | Original geometry written in code | Project's own |
 
+Names are invented or generic and are not meant to refer to any real business or place.
+
 No third-party art or fonts are used and nothing was downloaded. Library licences are those of the npm packages.

@@ -1,5 +1,7 @@
 # Phase 2 plan: the Berlin slice
 
+_A planning record, kept as written apart from wording. "The owner" is the project's author._
+
 Status: **built and approved 2026-12-18.** [Before and after](screenshots/phase2/).
 
 Differences from the plan below: no bollards or litter bins (they were not among the approved solid
@@ -8,7 +10,7 @@ storeys), which changes their look only; their footprints are unchanged.
 
 ## Goal
 The first junction (traffic lights, at the start) and the blocks around it should read as Berlin,
-not as a generic European town. You judge it by driving it, before anything goes district-wide.
+not as a generic European town. The owner judges it by driving it, before anything goes district-wide.
 
 Phase 1 already delivered much of the original Phase 2 list (old-building façades, shopfronts,
 paving, kerbs, textures). This plan covers what is left.
@@ -46,9 +48,9 @@ Cars can drive onto the pavement (kerbs are not solid).
 4. Screenshots, drive, performance, tests
 
 ## Done when
-- You drive the junction and say it reads as Berlin.
+- The owner drives the junction and agrees it reads as Berlin.
 - Signs and signals are as readable as now, checked with before and after screenshots.
-- All tests pass. The only simulation change is the added boxes, if you chose solid.
+- All tests pass. The only simulation change is the added boxes, if solid was chosen.
 - 60 fps at 1920×1200 on the M4; draw calls stay within the tested limit of 650 (about 520 now).
 
 ## Not included
@@ -57,6 +59,6 @@ lights, and any new gameplay.
 
 ## Risks
 - Code-made art has a ceiling. If the slice still looks generic, the next step would be sourced
-  CC0 textures or models, each listed for your approval first.
-- People and cyclists will still look simple next to better streets. If that bothers you more than
-  the streets do, Phase 5 could go first.
+  CC0 textures or models, each listed for approval first.
+- People and cyclists will still look simple next to better streets. If that matters more than
+  the streets, Phase 5 could go first.
